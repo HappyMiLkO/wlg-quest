@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 210" width="340" height="210">
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#eef1f6"/>
+      <stop offset="0.8" stop-color="#bcc4d2"/>
+      <stop offset="1" stop-color="#8b94a6"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3f4b"/>
+      <stop offset="0.5" stop-color="#1d2028"/>
+      <stop offset="1" stop-color="#0c0d11"/>
+    </linearGradient>
+    <radialGradient id="stick" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#8a93a6"/>
+      <stop offset="0.5" stop-color="#2c303a"/>
+      <stop offset="1" stop-color="#0b0c10"/>
+    </radialGradient>
+  </defs>
+  <!-- тень -->
+  <ellipse cx="172" cy="168" rx="140" ry="30" fill="#1b1020" opacity="0.45"/>
+  <!-- рукоятки -->
+  <path d="M 52 84 C 30 96 18 126 26 148 C 36 162 62 156 74 136 L 88 108 Z" fill="url(#shell)" stroke="#3c4352" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 288 84 C 310 96 322 126 314 148 C 304 162 278 156 266 136 L 252 108 Z" fill="url(#shell)" stroke="#3c4352" stroke-width="6" stroke-linejoin="round"/>
+  <!-- корпус -->
+  <path d="M 54 92 C 74 56 120 44 170 44 C 220 44 266 56 286 92 L 270 132 C 250 164 212 166 170 166 C 128 166 90 164 70 132 Z" fill="url(#shell)" stroke="#3c4352" stroke-width="6" stroke-linejoin="round"/>
+  <!-- тёмная середина -->
+  <path d="M 96 98 C 118 76 222 76 244 98 C 238 126 210 136 170 136 C 130 136 102 126 96 98 Z" fill="url(#mid)" stroke="#05060a" stroke-width="4"/>
+  <!-- D-pad -->
+  <g fill="#d9dee8" stroke="#20242c" stroke-width="3">
+    <rect x="108" y="84" width="40" height="14" rx="4"/>
+    <rect x="121" y="71" width="14" height="40" rx="4"/>
+  </g>
+  <!-- кнопки -->
+  <g stroke="#20242c" stroke-width="3">
+    <circle cx="222" cy="76" r="8" fill="#3bbf6e"/>
+    <circle cx="238" cy="92" r="8" fill="#f0564a"/>
+    <circle cx="206" cy="92" r="8" fill="#4f9df0"/>
+    <circle cx="222" cy="108" r="8" fill="#f2c84a"/>
+  </g>
+  <!-- стики -->
+  <circle cx="136" cy="118" r="15" fill="url(#stick)" stroke="#05060a" stroke-width="4"/>
+  <circle cx="204" cy="120" r="15" fill="url(#stick)" stroke="#05060a" stroke-width="4"/>
+  <circle cx="132" cy="114" r="4" fill="#c9d1e0" opacity="0.6"/>
+  <circle cx="200" cy="116" r="4" fill="#c9d1e0" opacity="0.6"/>
+  <!-- блики -->
+  <path d="M 82 92 C 96 70 126 58 158 56" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+  <path d="M 258 94 C 254 82 246 72 236 64" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230" width="220" height="230">
+  <defs>
+    <radialGradient id="body" cx="0.35" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#fff3bf"/>
+      <stop offset="0.35" stop-color="#f6c94c"/>
+      <stop offset="0.72" stop-color="#b2731a"/>
+      <stop offset="1" stop-color="#7c4f0e"/>
+    </radialGradient>
+    <linearGradient id="bell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe89a"/>
+      <stop offset="0.5" stop-color="#d69a2e"/>
+      <stop offset="1" stop-color="#8a5a12"/>
+    </linearGradient>
+    <radialGradient id="face" cx="0.45" cy="0.4" r="0.7">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#f0dcae"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- ножки -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M 58 178 L 34 216" stroke="#8a5a12" stroke-width="15"/>
+    <path d="M 58 178 L 34 216" stroke="url(#gold)" stroke-width="10"/>
+    <path d="M 162 178 L 186 216" stroke="#8a5a12" stroke-width="15"/>
+    <path d="M 162 178 L 186 216" stroke="url(#gold)" stroke-width="10"/>
+    <path d="M 24 218 L 46 218" stroke="#6b430c" stroke-width="13"/>
+    <path d="M 174 218 L 196 218" stroke="#6b430c" stroke-width="13"/>
+  </g>
+  <!-- колокольчики -->
+  <g>
+    <circle cx="62" cy="50" r="27" fill="#7c4f0e"/>
+    <circle cx="62" cy="50" r="25" fill="url(#bell)"/>
+    <path d="M 46 40 A 20 20 0 0 1 66 28" fill="none" stroke="url(#shine)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="158" cy="50" r="27" fill="#7c4f0e"/>
+    <circle cx="158" cy="50" r="25" fill="url(#bell)"/>
+    <path d="M 142 40 A 20 20 0 0 1 162 28" fill="none" stroke="url(#shine)" stroke-width="5" stroke-linecap="round"/>
+    <rect x="102" y="18" width="16" height="26" rx="6" fill="#8a5a12"/>
+    <circle cx="110" cy="14" r="10" fill="url(#bell)" stroke="#7c4f0e" stroke-width="3"/>
+  </g>
+  <!-- корпус -->
+  <circle cx="110" cy="122" r="80" fill="#6b430c"/>
+  <circle cx="110" cy="120" r="78" fill="url(#body)"/>
+  <circle cx="110" cy="122" r="62" fill="none" stroke="#7c4f0e" stroke-width="5" opacity="0.7"/>
+  <circle cx="110" cy="122" r="55" fill="url(#face)" stroke="#8a5a12" stroke-width="4"/>
+  <!-- деления -->
+  <g stroke="#5b3a0c" stroke-linecap="round">
+    <path d="M 110 74 V 84" stroke-width="5"/>
+    <path d="M 110 160 V 170" stroke-width="5"/>
+    <path d="M 62 122 H 72" stroke-width="5"/>
+    <path d="M 148 122 H 158" stroke-width="5"/>
+    <path d="M 76 88 L 84 96" stroke-width="4"/>
+    <path d="M 136 148 L 144 156" stroke-width="4"/>
+    <path d="M 144 88 L 136 96" stroke-width="4"/>
+    <path d="M 84 148 L 76 156" stroke-width="4"/>
+  </g>
+  <!-- стрелки -->
+  <g stroke="#3f2506" stroke-linecap="round" fill="none">
+    <path d="M 110 122 L 110 92" stroke-width="7"/>
+    <path d="M 110 122 L 134 134" stroke-width="7"/>
+  </g>
+  <circle cx="110" cy="122" r="7" fill="#3f2506"/>
+  <circle cx="110" cy="122" r="3" fill="#f6c94c"/>
+  <!-- блик -->
+  <path d="M 52 96 A 66 66 0 0 1 96 48" fill="none" stroke="url(#shine)" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+</svg>

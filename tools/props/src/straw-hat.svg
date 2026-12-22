@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <defs>
+    <radialGradient id="brim" cx="0.5" cy="0.45" r="0.62">
+      <stop offset="0" stop-color="#ffe7a6"/>
+      <stop offset="0.45" stop-color="#e8b45a"/>
+      <stop offset="0.8" stop-color="#b97b2c"/>
+      <stop offset="1" stop-color="#7d4d16"/>
+    </radialGradient>
+    <linearGradient id="crown" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9c6624"/>
+      <stop offset="0.3" stop-color="#f3c876"/>
+      <stop offset="0.55" stop-color="#ffe3a1"/>
+      <stop offset="0.8" stop-color="#cf933d"/>
+      <stop offset="1" stop-color="#8a581c"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8c1414"/>
+      <stop offset="0.35" stop-color="#e8382e"/>
+      <stop offset="0.65" stop-color="#ff6a55"/>
+      <stop offset="1" stop-color="#9e1a16"/>
+    </linearGradient>
+  </defs>
+  <!-- тень на столе -->
+  <ellipse cx="152" cy="168" rx="132" ry="26" fill="#2a1606" opacity="0.45"/>
+  <!-- поля -->
+  <ellipse cx="150" cy="138" rx="138" ry="46" fill="#6e4414"/>
+  <ellipse cx="150" cy="134" rx="136" ry="44" fill="url(#brim)" stroke="#6e4414" stroke-width="5"/>
+  <ellipse cx="150" cy="134" rx="104" ry="32" fill="none" stroke="#9a6826" stroke-width="3" opacity="0.6"/>
+  <ellipse cx="150" cy="134" rx="70" ry="21" fill="none" stroke="#9a6826" stroke-width="3" opacity="0.5"/>
+  <!-- тулья -->
+  <path d="M 92 128 C 88 82 108 46 150 44 C 192 46 212 82 208 128 C 186 146 114 146 92 128 Z" fill="url(#crown)" stroke="#6e4414" stroke-width="5" stroke-linejoin="round"/>
+  <!-- плетение -->
+  <g fill="none" stroke="#8a581c" stroke-width="2.6" opacity="0.55" stroke-linecap="round">
+    <path d="M 102 106 C 126 116 174 116 198 106"/>
+    <path d="M 98 86 C 124 98 178 98 202 86"/>
+    <path d="M 104 68 C 128 80 172 80 196 68"/>
+    <path d="M 118 54 C 136 64 164 64 182 54"/>
+    <path d="M 128 60 L 124 128"/>
+    <path d="M 150 52 L 150 138"/>
+    <path d="M 172 60 L 176 128"/>
+  </g>
+  <!-- лента -->
+  <path d="M 93 114 C 118 132 182 132 207 114 L 208 130 C 184 148 116 148 92 130 Z" fill="url(#ribbon)" stroke="#6a0f0f" stroke-width="4" stroke-linejoin="round"/>
+  <!-- кисточки-хвостики ленты -->
+  <path d="M 196 134 L 226 150 L 212 162 L 192 140 Z" fill="#c92a22" stroke="#6a0f0f" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 200 132 L 236 138 L 230 152 L 198 140 Z" fill="#e8382e" stroke="#6a0f0f" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- блик -->
+  <path d="M 112 84 C 116 66 128 56 142 52" fill="none" stroke="#fff6d8" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+</svg>

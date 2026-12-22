@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" width="300" height="220">
+  <defs>
+    <linearGradient id="paperL" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#fff6e6"/>
+      <stop offset="0.6" stop-color="#ffe9c9"/>
+      <stop offset="1" stop-color="#e8c79c"/>
+    </linearGradient>
+    <linearGradient id="paperR" x1="1" y1="0" x2="0" y2="0.4">
+      <stop offset="0" stop-color="#fff6e6"/>
+      <stop offset="0.6" stop-color="#ffe9c9"/>
+      <stop offset="1" stop-color="#e0bd90"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6b6b"/>
+      <stop offset="0.5" stop-color="#e01f2d"/>
+      <stop offset="1" stop-color="#9c0f1a"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="152" cy="204" rx="126" ry="15" fill="#1a0c18" opacity="0.45"/>
+  <!-- задняя створка -->
+  <path d="M 150 34 L 268 28 L 280 190 L 150 200 Z" fill="url(#paperL)" stroke="#7a4c22" stroke-width="6" stroke-linejoin="round"/>
+  <!-- сердечко на обороте -->
+  <path d="M 216 128 C 216 128 186 108 186 90 C 186 78 196 72 204 74 C 210 76 214 82 216 88 C 218 82 222 76 228 74 C 236 72 246 78 246 90 C 246 108 216 128 216 128 Z"
+        fill="url(#heart)" stroke="#7c0c14" stroke-width="5" stroke-linejoin="round" transform="rotate(-4 216 100)"/>
+  <!-- передняя створка -->
+  <path d="M 150 34 L 32 30 L 22 192 L 150 200 Z" fill="url(#paperR)" stroke="#7a4c22" stroke-width="6" stroke-linejoin="round"/>
+  <!-- строчки-поздравление -->
+  <g stroke="#c98f6a" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M 50 76 C 76 68 100 84 128 74"/>
+    <path d="M 48 102 C 80 94 96 108 128 100"/>
+    <path d="M 48 128 C 70 122 86 134 108 128"/>
+  </g>
+  <!-- маленькие сердечки -->
+  <g fill="#e8353c">
+    <path d="M 110 154 c -10 -8 -12 -18 -4 -22 c 3 -1 6 1 7 4 c 2 -3 5 -4 8 -2 c 7 5 3 14 -11 20 z"/>
+    <path d="M 132 168 c -7 -6 -9 -13 -3 -16 c 2 -1 5 1 5 3 c 2 -2 4 -3 6 -1 c 5 3 2 10 -8 14 z"/>
+  </g>
+  <!-- корешок -->
+  <path d="M 150 34 L 150 200" stroke="#7a4c22" stroke-width="6"/>
+  <!-- блик -->
+  <path d="M 44 46 L 36 176" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+</svg>

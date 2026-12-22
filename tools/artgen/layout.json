@@ -1,0 +1,51 @@
+{
+  "portals": {
+    "aqua": [2, 14.5, 29.5, 44],
+    "meetup": [33.5, 14.5, 32, 38],
+    "awards": [29, 55.5, 16, 13],
+    "birthday": [15.5, 72, 27.5, 22]
+  },
+  "eggs": {
+    "mug": [75.5, 45.5, 8, 16.5],
+    "router": [64, 47.5, 14, 12.5],
+    "picture": [88, 2.5, 11.5, 43],
+    "headphones": [93.5, 49, 6.5, 19],
+    "mouse": [58, 60.5, 6.5, 7.5],
+    "boxes": [0.5, 66, 13.5, 23]
+  },
+  "items": {
+    "lifebuoy": { "scene": "zones/aqua/hall", "hotspot": [62, 63, 32, 27], "crop": [57, 49, 42, 46] },
+    "larvae-jar": { "scene": "zones/aqua/bath", "hotspot": [25, 14, 25, 72], "crop": [17, 20, 44, 58] },
+    "wet-monitor": { "scene": "zones/aqua/room", "hotspot": [46, 19, 27, 36], "crop": [38, 12, 42, 46] },
+    "wet-ashtray": { "scene": "zones/aqua/room", "hotspot": [26.5, 38, 12, 9], "crop": [20, 32, 24, 20] },
+    "hotel-suitcase": { "scene": "zones/aqua/bedroom", "hotspot": [21, 17, 27, 64], "crop": [11, 14, 44, 72] },
+    "english-report": { "scene": "zones/aqua/kitchen", "hotspot": [35.5, 48.5, 13, 10.5], "crop": [27, 39, 43, 35] },
+    "paperclip": { "scene": "zones/awards/stage", "hotspot": [42, 24, 25, 37], "crop": [33, 12, 44, 58] },
+    "guest-list": { "scene": "zones/awards/backstage", "hotspot": [26, 52, 23, 11], "crop": [16, 42, 44, 34] },
+    "cursor": { "scene": "zones/awards/makeup", "hotspot": [33.5, 50.5, 8.2, 14.8], "crop": [27, 44, 22, 27] },
+    "alarm-clock": { "scene": "zones/awards/foyer", "hotspot": [54, 49, 8.5, 15.5], "crop": [46, 42, 25, 30] },
+    "microphone": { "scene": "zones/awards/vault", "hotspot": [43, 10, 19, 52], "crop": [34, 3, 38, 66] },
+    "house-key": { "scene": "zones/awards/vault", "hotspot": [42, 79.5, 20, 18], "crop": [36, 73, 32, 27] },
+    "flower-lei": { "scene": "zones/meetup/entrance", "hotspot": [21, 1, 14, 24], "crop": [12, 0, 34, 28] },
+    "dodo-stack": { "scene": "zones/meetup/hall", "hotspot": [72, 44, 20, 44], "crop": [66, 34, 34, 56] },
+    "straw-hat": { "scene": "zones/meetup/stage", "hotspot": [41.5, 47, 22.5, 21], "crop": [32, 38, 42, 38] },
+    "quiz-buzzer": { "scene": "zones/meetup/stage", "hotspot": [33.7, 66, 10.8, 16.2], "crop": [25, 58, 28, 34] },
+    "ps-controller": { "scene": "zones/meetup/playzone", "hotspot": [32, 45, 39, 45], "crop": [22, 33, 58, 58] },
+    "hawaiian-shirt": { "scene": "zones/meetup/lounge", "hotspot": [24, 24, 34, 32], "crop": [14, 12, 54, 54] },
+    "heart-cake": { "scene": "zones/birthday/living", "hotspot": [25.5, 61.5, 22.8, 34], "crop": [19, 56, 34, 42] },
+    "clown-mug": { "scene": "zones/birthday/living", "hotspot": [75.5, 59.5, 13, 29.5], "crop": [67, 50, 26, 42] },
+    "sibir-cassette": { "scene": "zones/birthday/nostalgia", "hotspot": [47.5, 41, 7.5, 11], "crop": [40, 31, 24, 29] },
+    "viewer-parcel": { "scene": "zones/birthday/hallway", "hotspot": [6, 68, 11.5, 21], "crop": [1, 58, 28, 35] },
+    "sword-cupcake": { "scene": "zones/birthday/gifts", "hotspot": [32, 86, 11, 13], "crop": [23, 76, 28, 24] },
+    "birthday-card": { "scene": "zones/birthday/balcony", "hotspot": [74.5, 61.5, 22, 29.5], "crop": [66, 52, 32, 42] }
+  },
+  "props": {
+    "cursor": { "scene": "zones/awards/makeup", "src": "cursor", "rect": [34, 50.5, 6.6, 13.8] },
+    "alarm-clock": { "scene": "zones/awards/foyer", "src": "alarm-clock", "rect": [54.5, 49.5, 7.5, 14] },
+    "house-key": { "scene": "zones/awards/vault", "src": "house-key", "rect": [42, 81, 20, 15] },
+    "quiz-buzzer": { "scene": "zones/meetup/stage", "src": "quiz-buzzer", "rect": [33.8, 66.6, 10.6, 14.6] },
+    "heart-cake": { "scene": "zones/birthday/living", "src": "heart-cake", "rect": [24, 62, 26, 33] },
+    "clown-mug": { "scene": "zones/birthday/living", "src": "clown-mug", "rect": [76, 56, 12, 36] },
+    "birthday-card": { "scene": "zones/birthday/balcony", "src": "birthday-card", "rect": [75, 58, 21, 36] }
+  }
+}

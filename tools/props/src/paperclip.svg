@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 310" width="160" height="310">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0b0"/>
+      <stop offset="0.18" stop-color="#f7c948"/>
+      <stop offset="0.42" stop-color="#b87a1c"/>
+      <stop offset="0.6" stop-color="#f5cf63"/>
+      <stop offset="0.82" stop-color="#9a6414"/>
+      <stop offset="1" stop-color="#f2c14a"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- тень-подложка -->
+    <path d="M 66 246 V 82 A 26 26 0 0 1 118 82 V 238 A 46 46 0 0 1 26 238 V 66 A 66 66 0 0 1 158 66 V 196"
+          stroke="#3b2408" stroke-width="26" transform="translate(3 4)" opacity="0.85"/>
+    <path d="M 59 246 V 82 A 26 26 0 0 1 111 82 V 238 A 46 46 0 0 1 19 238 V 66 A 66 66 0 0 1 151 66 V 196"
+          stroke="url(#gold)" stroke-width="20"/>
+    <!-- блик по внутренней стороне проволоки -->
+    <path d="M 53 240 V 86 A 24 22 0 0 1 96 72"
+          stroke="url(#shine)" stroke-width="4.5" opacity="0.75"/>
+    <path d="M 15 232 V 70 A 58 56 0 0 1 128 48"
+          stroke="url(#shine)" stroke-width="4.5" opacity="0.55"/>
+    <path d="M 145 66 V 190"
+          stroke="url(#shine)" stroke-width="4" opacity="0.5"/>
+  </g>
+</svg>
