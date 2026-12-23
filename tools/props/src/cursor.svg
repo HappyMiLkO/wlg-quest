@@ -1,26 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 190" width="170" height="190">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" width="220" height="300">
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff3bf"/>
-      <stop offset="0.25" stop-color="#f8cc4c"/>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6c9"/>
+      <stop offset="0.22" stop-color="#f8cc4c"/>
       <stop offset="0.5" stop-color="#b0731a"/>
-      <stop offset="0.68" stop-color="#f6d066"/>
-      <stop offset="0.88" stop-color="#8f5c10"/>
-      <stop offset="1" stop-color="#eebc3f"/>
+      <stop offset="0.72" stop-color="#f6d066"/>
+      <stop offset="1" stop-color="#8a5c11"/>
     </linearGradient>
     <linearGradient id="bevel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.15"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b3b44"/>
+      <stop offset="0.45" stop-color="#1a1a20"/>
+      <stop offset="1" stop-color="#0b0b0e"/>
+    </linearGradient>
   </defs>
+  <ellipse cx="110" cy="288" rx="86" ry="11" fill="#140a04" opacity="0.5"/>
+  <!-- основание статуэтки -->
+  <path d="M 62 246 L 158 246 L 178 284 L 42 284 Z" fill="url(#base)" stroke="#050507" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 62 246 L 158 246 L 154 252 L 66 252 Z" fill="#5b5b66"/>
+  <rect x="76" y="260" width="68" height="16" rx="2.5" fill="url(#gold)" stroke="#6b450c" stroke-width="2"/>
+  <path d="M 84 268 H 136" stroke="#fff3c4" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <!-- хвост-пиксели -->
+  <g fill="url(#gold)" stroke="#6b450c" stroke-width="2">
+    <rect x="38" y="66" width="12" height="12" rx="2"/>
+    <rect x="26" y="88" width="9" height="9" rx="1.6"/>
+    <rect x="40" y="108" width="7" height="7" rx="1.4"/>
+  </g>
+  <!-- стрелка -->
   <g stroke-linejoin="round">
-    <path d="M 36 14 L 36 156 L 72 122 L 104 178 L 130 165 L 98 110 L 146 108 Z"
-          fill="url(#gold)" stroke="#4a2c07" stroke-width="9" transform="translate(4 5)"/>
-    <path d="M 36 14 L 36 156 L 72 122 L 104 178 L 130 165 L 98 110 L 146 108 Z"
-          fill="url(#gold)" stroke="#5b360a" stroke-width="6"/>
-    <path d="M 42 30 L 42 132 L 70 105" fill="none" stroke="url(#bevel)" stroke-width="5" stroke-linecap="round"/>
-    <path d="M 108 126 L 132 170" fill="none" stroke="url(#bevel)" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
-    <path d="M 52 132 L 64 120" fill="none" stroke="#3f2506" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 82 42 L 82 226 L 114 190 L 140 246 L 164 234 L 138 180 L 184 176 Z" fill="url(#gold)" stroke="#5b360a" stroke-width="6"/>
+    <path d="M 92 60 L 92 196 L 112 172" fill="none" stroke="url(#bevel)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 146 190 L 158 216" fill="none" stroke="url(#bevel)" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
   </g>
 </svg>

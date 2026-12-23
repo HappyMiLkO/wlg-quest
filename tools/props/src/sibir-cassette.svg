@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170" width="300" height="170">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4a55"/>
+      <stop offset="0.25" stop-color="#33333c"/>
+      <stop offset="1" stop-color="#1b1b22"/>
+    </linearGradient>
+    <linearGradient id="label" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf4"/>
+      <stop offset="1" stop-color="#e6ddc6"/>
+    </linearGradient>
+    <radialGradient id="reel" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#5a4632"/>
+      <stop offset="0.7" stop-color="#2c2118"/>
+      <stop offset="1" stop-color="#14100b"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="152" cy="158" rx="140" ry="9" fill="#0d0a08" opacity="0.45"/>
+  <!-- корпус -->
+  <rect x="8" y="14" width="284" height="136" rx="10" fill="url(#body)" stroke="#08080b" stroke-width="4"/>
+  <rect x="8" y="14" width="284" height="22" rx="9" fill="#55555f" opacity="0.55"/>
+  <!-- окно с катушками -->
+  <rect x="42" y="42" width="216" height="62" rx="9" fill="#101015" stroke="#000" stroke-width="3"/>
+  <circle cx="96" cy="73" r="24" fill="url(#reel)" stroke="#5c4a33" stroke-width="2"/>
+  <circle cx="96" cy="73" r="9" fill="#0d0a07"/>
+  <circle cx="204" cy="73" r="24" fill="url(#reel)" stroke="#5c4a33" stroke-width="2"/>
+  <circle cx="204" cy="73" r="9" fill="#0d0a07"/>
+  <path d="M 120 73 H 180" stroke="#3a2c1e" stroke-width="10" opacity="0.8"/>
+  <!-- наклейка -->
+  <rect x="42" y="112" width="216" height="28" rx="3" fill="url(#label)" stroke="#b9ad93" stroke-width="2"/>
+  <text x="150" y="133" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="17" font-weight="900" fill="#a3202a" letter-spacing="2">СИБИРЬ</text>
+  <path d="M 50 118 H 96" stroke="#9a8f78" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 204 118 H 250" stroke="#9a8f78" stroke-width="2" stroke-linecap="round"/>
+  <!-- винты и вырез -->
+  <g fill="#6d6d78">
+    <circle cx="22" cy="28" r="4"/>
+    <circle cx="278" cy="28" r="4"/>
+    <circle cx="22" cy="136" r="4"/>
+    <circle cx="278" cy="136" r="4"/>
+  </g>
+  <path d="M 120 150 h 60 v 6 h -60 z" fill="#0d0d12"/>
+  <!-- блик -->
+  <path d="M 18 26 H 282" stroke="#9a9aa8" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+</svg>

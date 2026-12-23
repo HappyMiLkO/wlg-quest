@@ -1,36 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" width="320" height="150">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 252" width="340" height="252">
   <defs>
     <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff3bf"/>
-      <stop offset="0.28" stop-color="#f8cc4c"/>
-      <stop offset="0.55" stop-color="#b0731a"/>
-      <stop offset="0.75" stop-color="#f6d066"/>
-      <stop offset="1" stop-color="#7c4f0e"/>
+      <stop offset="0" stop-color="#fff6c9"/>
+      <stop offset="0.22" stop-color="#f8cc4c"/>
+      <stop offset="0.5" stop-color="#b0731a"/>
+      <stop offset="0.72" stop-color="#f6d066"/>
+      <stop offset="1" stop-color="#8a5c11"/>
     </linearGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b3b44"/>
+      <stop offset="0.45" stop-color="#1a1a20"/>
+      <stop offset="1" stop-color="#0b0b0e"/>
+    </linearGradient>
   </defs>
-  <g transform="rotate(-8 160 75)" stroke-linejoin="round">
-    <!-- тень -->
-    <g transform="translate(5 8)" opacity="0.5">
+  <ellipse cx="170" cy="246" rx="106" ry="10" fill="#140a04" opacity="0.5"/>
+  <!-- основание статуэтки -->
+  <path d="M 96 196 L 244 196 L 264 240 L 76 240 Z" fill="url(#base)" stroke="#050507" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 96 196 L 244 196 L 240 202 L 100 202 Z" fill="#5b5b66"/>
+  <rect x="116" y="211" width="108" height="18" rx="2.5" fill="url(#gold)" stroke="#6b450c" stroke-width="2"/>
+  <path d="M 128 220 H 212" stroke="#fff3c4" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+  <!-- ключ -->
+  <g transform="translate(8 66) scale(1.05)" stroke-linejoin="round">
+    <g transform="translate(5 8)" opacity="0.45">
       <path d="M 34 46 L 78 18 L 122 46 L 122 108 L 34 108 Z" fill="#2a1705"/>
       <rect x="118" y="66" width="186" height="22" rx="8" fill="#2a1705"/>
       <path d="M 244 88 h 22 v 34 h -22 z M 282 88 h 22 v 26 h -22 z" fill="#2a1705"/>
     </g>
-    <!-- бородка ключа в форме домика -->
-    <path d="M 34 46 L 78 18 L 122 46 L 122 108 L 34 108 Z" fill="url(#gold)" stroke="#5b360a" stroke-width="7"/>
-    <path d="M 44 50 L 78 28 L 112 50" fill="none" stroke="url(#shine)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 34 46 L 78 18 L 122 46 L 122 108 L 34 108 Z" fill="url(#gold)" stroke="#5b360a" stroke-width="6"/>
+    <path d="M 44 50 L 78 28 L 112 50" fill="none" stroke="url(#shine)" stroke-width="5" stroke-linecap="round"/>
     <rect x="64" y="60" width="28" height="28" rx="5" fill="#3a2206" stroke="#f2c14a" stroke-width="4"/>
     <path d="M 78 60 V 88 M 64 74 H 92" stroke="#f2c14a" stroke-width="4"/>
-    <!-- стержень -->
-    <rect x="116" y="64" width="192" height="26" rx="9" fill="url(#gold)" stroke="#5b360a" stroke-width="7"/>
+    <rect x="116" y="64" width="192" height="26" rx="9" fill="url(#gold)" stroke="#5b360a" stroke-width="6"/>
     <rect x="124" y="70" width="176" height="6" rx="3" fill="url(#shine)"/>
-    <!-- зубцы -->
-    <path d="M 240 88 h 26 v 36 h -26 z" fill="url(#gold)" stroke="#5b360a" stroke-width="7"/>
-    <path d="M 280 88 h 26 v 28 h -26 z" fill="url(#gold)" stroke="#5b360a" stroke-width="7"/>
-    <!-- блик -->
+    <path d="M 240 88 h 26 v 36 h -26 z" fill="url(#gold)" stroke="#5b360a" stroke-width="6"/>
+    <path d="M 280 88 h 26 v 28 h -26 z" fill="url(#gold)" stroke="#5b360a" stroke-width="6"/>
     <path d="M 136 70 H 220" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
   </g>
 </svg>

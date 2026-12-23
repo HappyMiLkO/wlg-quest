@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 270" width="200" height="270">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b8cfd6" stop-opacity="0.85"/>
+      <stop offset="0.2" stop-color="#eef7fa" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#cfe2e8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#8ea6ad" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9b47a" stop-opacity="0.82"/>
+      <stop offset="0.6" stop-color="#8f8c58" stop-opacity="0.86"/>
+      <stop offset="1" stop-color="#55543a" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6d7480"/>
+      <stop offset="0.3" stop-color="#e3e8ee"/>
+      <stop offset="0.6" stop-color="#9aa3af"/>
+      <stop offset="1" stop-color="#5a6170"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="102" cy="252" rx="72" ry="12" fill="#160f0a" opacity="0.45"/>
+  <!-- банка: стекло -->
+  <path d="M 52 50 L 48 226 C 48 244 152 244 152 226 L 148 50 Z" fill="url(#glass)" stroke="#5f7d86" stroke-width="4" stroke-linejoin="round"/>
+  <!-- вода -->
+  <path d="M 52 96 C 70 88 130 88 148 96 L 150 226 C 150 238 50 238 50 226 Z" fill="url(#water)"/>
+  <path d="M 53 96 C 72 90 128 90 147 96" fill="none" stroke="#e7e2b4" stroke-width="4" opacity="0.8"/>
+  <!-- осадок -->
+  <path d="M 54 222 C 74 212 126 212 146 222 C 130 236 70 236 54 222 Z" fill="#3f3b26" opacity="0.75"/>
+  <!-- личинки -->
+  <g fill="none" stroke="#2c2a1c" stroke-width="3.6" stroke-linecap="round" opacity="0.9">
+    <path d="M 74 124 C 82 116 88 132 96 124"/>
+    <path d="M 112 118 C 120 110 126 126 134 118"/>
+    <path d="M 66 152 C 74 144 82 160 90 152"/>
+    <path d="M 104 150 C 112 142 118 158 126 150"/>
+    <path d="M 122 176 C 130 168 136 184 142 176"/>
+    <path d="M 78 180 C 86 172 92 188 100 180"/>
+    <path d="M 96 204 C 104 196 110 212 118 204"/>
+  </g>
+  <g fill="#2c2a1c" opacity="0.8">
+    <circle cx="96" cy="124" r="2.6"/>
+    <circle cx="134" cy="118" r="2.6"/>
+    <circle cx="90" cy="152" r="2.6"/>
+    <circle cx="126" cy="150" r="2.6"/>
+    <circle cx="142" cy="176" r="2.6"/>
+    <circle cx="100" cy="180" r="2.6"/>
+    <circle cx="118" cy="204" r="2.6"/>
+  </g>
+  <!-- крышка -->
+  <rect x="44" y="24" width="112" height="30" rx="8" fill="url(#lid)" stroke="#3e434d" stroke-width="4"/>
+  <path d="M 54 34 H 146 M 54 44 H 146" stroke="#4d535e" stroke-width="2.5" opacity="0.7"/>
+  <!-- блики стекла -->
+  <path d="M 64 62 L 62 216" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 138 70 L 140 150" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+</svg>

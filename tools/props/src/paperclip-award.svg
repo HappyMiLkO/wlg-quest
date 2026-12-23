@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6c9"/>
+      <stop offset="0.2" stop-color="#f8cc4c"/>
+      <stop offset="0.45" stop-color="#b0731a"/>
+      <stop offset="0.62" stop-color="#f6d066"/>
+      <stop offset="0.85" stop-color="#8a5c11"/>
+      <stop offset="1" stop-color="#eebf3f"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b3b44"/>
+      <stop offset="0.45" stop-color="#1a1a20"/>
+      <stop offset="1" stop-color="#0b0b0e"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="290" rx="84" ry="10" fill="#140a04" opacity="0.5"/>
+  <!-- основание -->
+  <path d="M 54 234 L 146 234 L 164 284 L 36 284 Z" fill="url(#base)" stroke="#050507" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 54 234 L 146 234 L 142 240 L 58 240 Z" fill="#5b5b66"/>
+  <rect x="64" y="250" width="72" height="18" rx="2.5" fill="url(#gold)" stroke="#6b450c" stroke-width="2"/>
+  <path d="M 74 259 H 126" stroke="#fff3c4" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+  <!-- скрепка -->
+  <g transform="translate(44 72) scale(0.66)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 66 246 V 82 A 26 26 0 0 1 118 82 V 238 A 46 46 0 0 1 26 238 V 66 A 66 66 0 0 1 158 66 V 196"
+          stroke="#3b2408" stroke-width="26" transform="translate(3 4)" opacity="0.8"/>
+    <path d="M 59 246 V 82 A 26 26 0 0 1 111 82 V 238 A 46 46 0 0 1 19 238 V 66 A 66 66 0 0 1 151 66 V 196"
+          stroke="url(#gold)" stroke-width="20"/>
+    <path d="M 53 240 V 86 A 24 22 0 0 1 96 72" stroke="url(#shine)" stroke-width="4.5" opacity="0.75"/>
+    <path d="M 15 232 V 70 A 58 56 0 0 1 128 48" stroke="url(#shine)" stroke-width="4.5" opacity="0.55"/>
+  </g>
+</svg>

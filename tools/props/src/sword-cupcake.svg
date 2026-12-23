@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 270" width="200" height="270">
+  <defs>
+    <linearGradient id="wrap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8b6bd"/>
+      <stop offset="0.3" stop-color="#ffe3e6"/>
+      <stop offset="0.6" stop-color="#fff3f4"/>
+      <stop offset="0.85" stop-color="#f0c3ca"/>
+      <stop offset="1" stop-color="#cf9aa4"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="0.6" stop-color="#f7e9cf"/>
+      <stop offset="1" stop-color="#e3cba6"/>
+    </linearGradient>
+    <radialGradient id="olive" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#6f6a86"/>
+      <stop offset="0.45" stop-color="#3a3550"/>
+      <stop offset="1" stop-color="#171326"/>
+    </radialGradient>
+    <radialGradient id="badge" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#3f9a63"/>
+      <stop offset="0.6" stop-color="#1f6f43"/>
+      <stop offset="1" stop-color="#0f4529"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="102" cy="252" rx="72" ry="12" fill="#2a1408" opacity="0.4"/>
+  <!-- бумажная форма -->
+  <path d="M 42 148 L 32 226 C 34 244 170 244 172 226 L 162 148 Z" fill="url(#wrap)" stroke="#a4767e" stroke-width="4" stroke-linejoin="round"/>
+  <g stroke="#c9969e" stroke-width="2.6" opacity="0.8">
+    <path d="M 56 150 L 50 232"/>
+    <path d="M 74 148 L 70 238"/>
+    <path d="M 94 147 L 93 241"/>
+    <path d="M 114 147 L 117 241"/>
+    <path d="M 134 148 L 140 238"/>
+    <path d="M 150 150 L 158 232"/>
+  </g>
+  <!-- крем -->
+  <path d="M 52 156 C 52 140 70 132 84 138 C 90 126 112 126 120 138 C 136 130 154 140 152 156 C 150 172 132 178 122 172 C 114 184 92 184 84 172 C 68 180 54 170 52 156 Z" fill="url(#cream)" stroke="#b39a72" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 72 150 C 82 142 100 142 110 150" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <!-- оливки -->
+  <g stroke="#0d0a18" stroke-width="3">
+    <circle cx="76" cy="138" r="13" fill="url(#olive)"/>
+    <circle cx="100" cy="130" r="13" fill="url(#olive)"/>
+    <circle cx="122" cy="139" r="13" fill="url(#olive)"/>
+    <circle cx="70" cy="132" r="3" fill="#8d87a5" opacity="0.7"/>
+    <circle cx="95" cy="124" r="3" fill="#8d87a5" opacity="0.7"/>
+    <circle cx="117" cy="133" r="3" fill="#8d87a5" opacity="0.7"/>
+  </g>
+  <!-- шпажка с зелёным жетоном и мечом -->
+  <rect x="98" y="34" width="5" height="70" rx="2" fill="#e9d9bb" stroke="#a08a63" stroke-width="1.6"/>
+  <circle cx="101" cy="52" r="34" fill="url(#badge)" stroke="#0b3a22" stroke-width="4"/>
+  <circle cx="101" cy="52" r="27" fill="none" stroke="#7fd6a1" stroke-width="2" opacity="0.55"/>
+  <g fill="#fff8ee">
+    <path d="M 100 26 L 108 44 L 104 62 L 100 70 L 96 62 L 92 44 Z"/>
+    <path d="M 88 66 L 114 66 L 114 72 L 88 72 Z"/>
+    <path d="M 98 72 L 104 72 L 104 80 L 98 80 Z"/>
+    <path d="M 94 80 L 108 80 L 108 85 L 94 85 Z"/>
+  </g>
+</svg>

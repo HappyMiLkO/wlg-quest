@@ -1,61 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" width="300" height="260">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240">
   <defs>
     <linearGradient id="cream" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e9d9c8"/>
-      <stop offset="0.25" stop-color="#fffaf2"/>
-      <stop offset="0.6" stop-color="#ffffff"/>
-      <stop offset="0.85" stop-color="#f1e3d2"/>
-      <stop offset="1" stop-color="#cfbaa4"/>
+      <stop offset="0" stop-color="#e6d3ba"/>
+      <stop offset="0.2" stop-color="#fff7e9"/>
+      <stop offset="0.55" stop-color="#fffdf7"/>
+      <stop offset="0.85" stop-color="#f2e2cb"/>
+      <stop offset="1" stop-color="#cdb496"/>
     </linearGradient>
     <radialGradient id="top" cx="0.5" cy="0.45" r="0.6">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.7" stop-color="#fbeede"/>
-      <stop offset="1" stop-color="#e2cdb6"/>
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset="0.75" stop-color="#fbf1df"/>
+      <stop offset="1" stop-color="#e6d2b4"/>
     </radialGradient>
-    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff6b6b"/>
-      <stop offset="0.5" stop-color="#e01f2d"/>
-      <stop offset="1" stop-color="#9c0f1a"/>
+    <linearGradient id="glaze" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#e23542"/>
+      <stop offset="0.55" stop-color="#c8102e"/>
+      <stop offset="1" stop-color="#8f0a20"/>
     </linearGradient>
-    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#d95a78"/>
-      <stop offset="0.4" stop-color="#ff9db4"/>
-      <stop offset="1" stop-color="#c74465"/>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#f2efe9"/>
+      <stop offset="1" stop-color="#cfc9bd"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8e939c"/>
+      <stop offset="0.4" stop-color="#f2f4f7"/>
+      <stop offset="1" stop-color="#7d828b"/>
     </linearGradient>
   </defs>
-  <ellipse cx="152" cy="236" rx="136" ry="20" fill="#2a1408" opacity="0.4"/>
+  <ellipse cx="152" cy="222" rx="128" ry="15" fill="#2a1408" opacity="0.38"/>
   <!-- блюдо -->
-  <ellipse cx="150" cy="218" rx="132" ry="26" fill="#cfd6e2" stroke="#6f7a8c" stroke-width="5"/>
-  <ellipse cx="150" cy="213" rx="132" ry="26" fill="#f4f7fb" stroke="#8d98aa" stroke-width="4"/>
+  <ellipse cx="150" cy="206" rx="132" ry="26" fill="url(#plate)" stroke="#9c9488" stroke-width="3"/>
+  <ellipse cx="150" cy="202" rx="108" ry="20" fill="#fffdf9" stroke="#d8d0c2" stroke-width="2"/>
   <!-- корж -->
-  <path d="M 48 158 L 48 204 C 48 224 252 224 252 204 L 252 158 Z" fill="url(#cream)" stroke="#7a5c44" stroke-width="5" stroke-linejoin="round"/>
-  <!-- розовая прослойка -->
-  <path d="M 50 184 C 90 200 210 200 250 184 L 250 198 C 210 214 90 214 50 198 Z" fill="url(#pink)"/>
-  <!-- потёки крема -->
-  <g fill="#fffaf2" stroke="#7a5c44" stroke-width="4" stroke-linejoin="round">
-    <path d="M 48 160 C 48 176 62 184 70 172 C 76 186 92 190 98 176 C 104 192 122 194 128 178 C 134 194 152 196 158 180 C 164 196 184 194 190 178 C 196 192 214 190 220 174 C 226 186 244 180 252 160 Z"/>
-  </g>
+  <path d="M 58 148 L 58 192 C 58 210 242 210 242 192 L 242 148 Z" fill="url(#cream)" stroke="#a98f70" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 58 166 C 90 178 210 178 242 166" fill="none" stroke="#dcc7ab" stroke-width="2.5" opacity="0.7"/>
   <!-- верх -->
-  <ellipse cx="150" cy="158" rx="102" ry="38" fill="url(#top)" stroke="#7a5c44" stroke-width="5"/>
-  <ellipse cx="150" cy="158" rx="78" ry="27" fill="none" stroke="#f3b9c8" stroke-width="5" opacity="0.8"/>
-  <!-- сердечко -->
-  <path d="M 150 186 C 150 186 106 160 106 136 C 106 120 120 112 132 114 C 142 116 148 124 150 132 C 152 124 158 116 168 114 C 180 112 194 120 194 136 C 194 160 150 186 150 186 Z"
-        fill="url(#heart)" stroke="#7c0c14" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M 122 128 C 128 122 138 122 144 128" fill="none" stroke="#ffd7d7" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
-  <!-- свечка -->
-  <rect x="143" y="64" width="14" height="46" rx="5" fill="#ffd76a" stroke="#8a5a12" stroke-width="4"/>
-  <path d="M 143 76 L 157 84 M 143 88 L 157 96" stroke="#e05a5a" stroke-width="4"/>
-  <path d="M 150 64 C 138 52 142 38 150 30 C 158 38 162 52 150 64 Z" fill="#ffb23e" stroke="#c96a10" stroke-width="4"/>
-  <path d="M 150 60 C 144 53 146 44 150 40 C 154 44 156 53 150 60 Z" fill="#fff3b0"/>
-  <!-- посыпка -->
-  <g stroke-width="5" stroke-linecap="round">
-    <path d="M 96 150 l 8 -6" stroke="#ffd24a"/>
-    <path d="M 110 170 l 8 4" stroke="#5cc8f0"/>
-    <path d="M 190 170 l 8 -4" stroke="#ffd24a"/>
-    <path d="M 204 150 l 8 5" stroke="#8f6cf0"/>
-    <path d="M 78 170 l 8 3" stroke="#ff8fb0"/>
-    <path d="M 216 168 l 8 -3" stroke="#5cc8f0"/>
-    <path d="M 86 196 l 8 2" stroke="#5cc8f0"/>
-    <path d="M 206 196 l 8 -2" stroke="#ffd24a"/>
+  <ellipse cx="150" cy="148" rx="92" ry="30" fill="url(#top)" stroke="#a98f70" stroke-width="3.5"/>
+  <!-- сердечко-глазурь -->
+  <path d="M 150 174 C 126 159 88 139 88 116 C 88 103 99 95 111 98 C 126 101 136 113 140 125 C 144 113 154 101 169 98 C 181 95 192 103 192 116 C 192 139 174 159 150 174 Z"
+        fill="url(#glaze)" stroke="#74071a" stroke-width="3"/>
+  <path d="M 104 112 C 108 105 116 102 123 105" fill="none" stroke="#ff9ba4" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+  <!-- белый геймпад на глазури: крестовина и кнопки -->
+  <g fill="#fff8f0">
+    <rect x="112" y="128" width="26" height="9" rx="3"/>
+    <rect x="121" y="119" width="9" height="26" rx="3"/>
+    <circle cx="167" cy="120" r="4.6"/>
+    <circle cx="178" cy="130" r="4.6"/>
+    <circle cx="167" cy="140" r="4.6"/>
+    <circle cx="156" cy="130" r="4.6"/>
   </g>
+  <!-- свеча -->
+  <rect x="104" y="92" width="8" height="18" rx="2" fill="url(#silver)" stroke="#6c717a" stroke-width="1.5"/>
+  <rect x="105.5" y="66" width="5" height="28" rx="2" fill="#fdf8ef" stroke="#cfc4b2" stroke-width="1.2"/>
+  <path d="M 108 66 C 101 58 104 48 108 44 C 112 48 115 58 108 66 Z" fill="#ffc247" stroke="#c47a12" stroke-width="1.6"/>
+  <path d="M 108 62 C 104 57 106 51 108 48 C 110 51 112 57 108 62 Z" fill="#fff4bd"/>
+  <!-- крошки и блики -->
+  <g fill="#f4e6d1">
+    <circle cx="80" cy="196" r="2.2"/>
+    <circle cx="220" cy="198" r="2"/>
+    <circle cx="198" cy="204" r="1.7"/>
+  </g>
+  <path d="M 72 158 C 74 176 82 188 96 194" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
 </svg>
