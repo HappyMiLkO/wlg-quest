@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 230" width="200" height="230">
+  <defs>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9cfd8"/>
+      <stop offset="0.22" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#f8f5ef"/>
+      <stop offset="0.85" stop-color="#ded9cf"/>
+      <stop offset="1" stop-color="#a9a297"/>
+    </linearGradient>
+    <linearGradient id="tea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a4a22"/>
+      <stop offset="1" stop-color="#4a2a10"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="214" rx="74" ry="12" fill="#1d1408" opacity="0.38"/>
+  <!-- ручка -->
+  <path d="M 146 78 C 188 76 194 146 146 164" fill="none" stroke="#7e8592" stroke-width="22" stroke-linecap="round"/>
+  <path d="M 146 78 C 188 76 194 146 146 164" fill="none" stroke="#f7f4ee" stroke-width="13" stroke-linecap="round"/>
+  <!-- корпус -->
+  <path d="M 32 48 L 40 190 C 42 208 138 208 140 190 L 148 48 Z" fill="url(#ceramic)" stroke="#565b66" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="90" cy="48" rx="58" ry="13" fill="url(#tea)" stroke="#565b66" stroke-width="4"/>
+  <ellipse cx="90" cy="46" rx="48" ry="8" fill="#8a5a2c" opacity="0.75"/>
+  <!-- сердце -->
+  <path d="M 90 156 C 74 144 54 130 54 112 C 54 100 64 94 74 97 C 83 100 88 108 90 116 C 92 108 97 100 106 97 C 116 94 126 100 126 112 C 126 130 106 144 90 156 Z" fill="#d61f2c" stroke="#8f0f1a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 62 108 C 64 102 70 99 76 101" fill="none" stroke="#ff8d96" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+  <!-- блик -->
+  <path d="M 46 64 L 52 182" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+</svg>

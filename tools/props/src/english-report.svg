@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 200" width="250" height="200">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#f4f1e8"/>
+      <stop offset="1" stop-color="#d9d3c2"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="128" cy="180" rx="112" ry="12" fill="#1d1408" opacity="0.32"/>
+  <!-- нижние листы -->
+  <g transform="rotate(-7 122 100)">
+    <rect x="22" y="34" width="150" height="142" rx="4" fill="#e9e4d6" stroke="#a8a08e" stroke-width="2.5"/>
+  </g>
+  <g transform="rotate(5 132 104)">
+    <rect x="42" y="30" width="156" height="146" rx="4" fill="#f3efe3" stroke="#a8a08e" stroke-width="2.5"/>
+  </g>
+  <!-- верхний лист -->
+  <rect x="52" y="24" width="160" height="150" rx="4" fill="url(#paper)" stroke="#9d9583" stroke-width="3"/>
+  <text x="66" y="46" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#3d3a35" letter-spacing="0.4">INCIDENT REPORT</text>
+  <line x1="66" y1="52" x2="196" y2="52" stroke="#8a8375" stroke-width="1.6"/>
+  <g stroke="#6e6a62" stroke-width="2.2" stroke-linecap="round" opacity="0.75">
+    <line x1="66" y1="64" x2="188" y2="64"/>
+    <line x1="66" y1="75" x2="170" y2="75"/>
+    <line x1="66" y1="86" x2="194" y2="86"/>
+    <line x1="66" y1="97" x2="150" y2="97"/>
+    <line x1="66" y1="108" x2="182" y2="108"/>
+    <line x1="66" y1="119" x2="138" y2="119"/>
+    <line x1="66" y1="130" x2="166" y2="130"/>
+    <line x1="66" y1="141" x2="120" y2="141"/>
+  </g>
+  <!-- подпись и печать -->
+  <path d="M 132 158 C 142 148 150 164 158 154 C 164 146 172 160 182 152" fill="none" stroke="#1f3d7a" stroke-width="2.4" stroke-linecap="round"/>
+  <g transform="rotate(-14 190 140)">
+    <circle cx="190" cy="140" r="20" fill="none" stroke="#c22a2a" stroke-width="2.6" opacity="0.8"/>
+    <circle cx="190" cy="140" r="15" fill="none" stroke="#c22a2a" stroke-width="1.4" opacity="0.7"/>
+    <text x="190" y="143" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" font-weight="700" fill="#c22a2a" opacity="0.85">SENT</text>
+  </g>
+  <!-- ручка -->
+  <g transform="rotate(28 224 132)">
+    <rect x="214" y="72" width="9" height="92" rx="4.5" fill="#243b66" stroke="#101c34" stroke-width="1.6"/>
+    <rect x="214" y="72" width="9" height="16" rx="4.5" fill="#d7dbe4" stroke="#59606e" stroke-width="1.4"/>
+    <path d="M 218 164 L 222 180 L 226 164 Z" fill="#1a1a1a"/>
+  </g>
+</svg>

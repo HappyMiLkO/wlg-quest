@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 140" width="230" height="140">
+  <defs>
+    <linearGradient id="sole" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a6b8c"/>
+      <stop offset="0.6" stop-color="#2f4a66"/>
+      <stop offset="1" stop-color="#1d3147"/>
+    </linearGradient>
+    <linearGradient id="upper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fa6c9"/>
+      <stop offset="0.5" stop-color="#5a82a8"/>
+      <stop offset="1" stop-color="#3d5f80"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe6ef" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#7ea4b4" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <!-- лужа -->
+  <ellipse cx="115" cy="112" rx="108" ry="22" fill="url(#water)"/>
+  <ellipse cx="82" cy="108" rx="34" ry="6" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.55"/>
+  <ellipse cx="156" cy="116" rx="26" ry="5" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.4"/>
+  <!-- левый тапок -->
+  <g transform="rotate(-12 68 74)">
+    <ellipse cx="68" cy="98" rx="46" ry="14" fill="#16222f" opacity="0.35"/>
+    <path d="M 20 84 C 20 70 38 64 68 64 C 102 64 116 72 116 86 C 116 98 98 104 66 104 C 38 104 20 98 20 84 Z" fill="url(#sole)" stroke="#15210f" stroke-width="2" stroke-opacity="0.35"/>
+    <path d="M 44 70 C 56 60 92 60 102 70 C 104 78 92 86 72 86 C 52 86 40 78 44 70 Z" fill="#172b40"/>
+    <path d="M 40 76 C 54 60 92 58 108 74 C 108 84 96 90 74 90 C 52 90 38 84 40 76 Z" fill="url(#upper)" stroke="#2c445d" stroke-width="2"/>
+    <path d="M 52 74 C 64 66 86 66 96 74" fill="none" stroke="#cfe6f5" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <!-- правый тапок -->
+  <g transform="rotate(10 156 78)">
+    <ellipse cx="156" cy="102" rx="46" ry="14" fill="#16222f" opacity="0.35"/>
+    <path d="M 108 88 C 108 74 126 68 156 68 C 190 68 204 76 204 90 C 204 102 186 108 154 108 C 126 108 108 102 108 88 Z" fill="url(#sole)" stroke="#15210f" stroke-width="2" stroke-opacity="0.35"/>
+    <path d="M 132 74 C 144 64 180 64 190 74 C 192 82 180 90 160 90 C 140 90 128 82 132 74 Z" fill="#172b40"/>
+    <path d="M 128 80 C 142 64 180 62 196 78 C 196 88 184 94 162 94 C 140 94 126 88 128 80 Z" fill="url(#upper)" stroke="#2c445d" stroke-width="2"/>
+    <path d="M 140 78 C 152 70 174 70 184 78" fill="none" stroke="#cfe6f5" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <!-- капли -->
+  <g fill="#dff2f8" opacity="0.85">
+    <ellipse cx="34" cy="118" rx="5" ry="2.4"/>
+    <ellipse cx="188" cy="122" rx="6" ry="2.6"/>
+    <ellipse cx="118" cy="126" rx="4" ry="2"/>
+  </g>
+</svg>

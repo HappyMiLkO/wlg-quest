@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 170" width="290" height="170">
+  <defs>
+    <linearGradient id="plug" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#e4e6ea"/>
+      <stop offset="1" stop-color="#aeb3bc"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b9bec7"/>
+      <stop offset="0.5" stop-color="#f4f6f9"/>
+      <stop offset="1" stop-color="#8d939d"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="150" cy="150" rx="122" ry="10" fill="#120c06" opacity="0.25"/>
+  <!-- тень провода -->
+  <path d="M 52 104 C 22 72 60 34 118 42 C 172 50 224 44 244 82 C 258 108 224 132 174 126 C 132 121 100 142 70 118 C 58 108 58 108 52 104 Z" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round" opacity="0.16" transform="translate(3 6)"/>
+  <!-- провод -->
+  <path d="M 58 102 C 28 70 64 36 120 44 C 174 52 224 46 244 84 C 258 112 222 134 174 128 C 132 123 102 142 72 118 C 60 108 60 108 58 102 Z" fill="none" stroke="#70747c" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 58 102 C 28 70 64 36 120 44 C 174 52 224 46 244 84 C 258 112 222 134 174 128 C 132 123 102 142 72 118 C 60 108 60 108 58 102 Z" fill="none" stroke="#f7f7f7" stroke-width="9" stroke-linecap="round"/>
+  <path d="M 72 84 C 84 56 112 52 136 56" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+  <!-- USB-штекер -->
+  <g transform="rotate(-32 52 108)">
+    <rect x="18" y="92" width="46" height="32" rx="6" fill="url(#plug)" stroke="#6c7179" stroke-width="2.6"/>
+    <rect x="4" y="99" width="16" height="18" rx="2" fill="url(#metal)" stroke="#5e636b" stroke-width="2"/>
+    <circle cx="50" cy="100" r="2.2" fill="#8b9099"/>
+    <circle cx="50" cy="116" r="2.2" fill="#8b9099"/>
+  </g>
+  <!-- второй штекер (Type-C) -->
+  <g transform="rotate(118 236 92)">
+    <rect x="226" y="80" width="34" height="24" rx="6" fill="url(#plug)" stroke="#6c7179" stroke-width="2.6"/>
+    <rect x="216" y="86" width="12" height="12" rx="5" fill="url(#metal)" stroke="#5e636b" stroke-width="2"/>
+  </g>
+  <!-- стяжка -->
+  <rect x="146" y="40" width="26" height="10" rx="4" fill="#b9bec7" stroke="#6c7179" stroke-width="1.8" transform="rotate(8 159 45)"/>
+</svg>

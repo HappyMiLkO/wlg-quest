@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" width="300" height="190">
+  <defs>
+    <radialGradient id="f-y" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fff3a8"/>
+      <stop offset="1" stop-color="#e8a51e"/>
+    </radialGradient>
+    <radialGradient id="f-p" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffc0d6"/>
+      <stop offset="1" stop-color="#d63d77"/>
+    </radialGradient>
+    <radialGradient id="f-r" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ff8a7a"/>
+      <stop offset="1" stop-color="#c2261f"/>
+    </radialGradient>
+    <radialGradient id="f-w" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d5d7df"/>
+    </radialGradient>
+    <radialGradient id="f-o" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#ffcb7a"/>
+      <stop offset="1" stop-color="#e2671a"/>
+    </radialGradient>
+    <radialGradient id="f-v" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#d9b8ff"/>
+      <stop offset="1" stop-color="#7b3fc0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="150" cy="152" rx="112" ry="20" fill="#120c06" opacity="0.3"/>
+  <!-- шнур-основа -->
+  <ellipse cx="150" cy="96" rx="112" ry="54" fill="none" stroke="#2f5c34" stroke-width="7"/>
+  <ellipse cx="150" cy="96" rx="112" ry="54" fill="none" stroke="#3f7a46" stroke-width="3.5" stroke-dasharray="2 9"/>
+  <!-- листья -->
+  <g fill="#2f6b39">
+    <ellipse cx="42" cy="62" rx="17" ry="7" transform="rotate(-35 42 62)"/>
+    <ellipse cx="258" cy="66" rx="17" ry="7" transform="rotate(32 258 66)"/>
+    <ellipse cx="112" cy="142" rx="15" ry="6" transform="rotate(18 112 142)"/>
+    <ellipse cx="198" cy="146" rx="15" ry="6" transform="rotate(-20 198 146)"/>
+  </g>
+  <!-- цветы (лепестки + серединка) -->
+  <g>
+    <!-- 1 -->
+    <g transform="translate(44 62)"><circle r="13" fill="url(#f-y)"/><circle r="6" fill="#b8771a" stroke="#8a5410" stroke-width="1.5"/><circle r="2.4" fill="#fff0b0"/></g>
+    <!-- 2 -->
+    <g transform="translate(74 34)"><circle r="14" fill="url(#f-p)"/><circle r="6.4" fill="#a8235a"/><circle r="2.6" fill="#ffd8e6"/></g>
+    <!-- 3 -->
+    <g transform="translate(112 22)"><circle r="15" fill="url(#f-r)"/><circle r="6.8" fill="#8e1a15"/><circle r="2.8" fill="#ffd0c8"/></g>
+    <!-- 4 -->
+    <g transform="translate(152 16)"><circle r="14" fill="url(#f-w)"/><circle r="6.2" fill="#e8b53a" stroke="#b98a1c" stroke-width="1.4"/></g>
+    <!-- 5 -->
+    <g transform="translate(192 22)"><circle r="15" fill="url(#f-o)"/><circle r="6.8" fill="#9c4210"/><circle r="2.8" fill="#ffe0b0"/></g>
+    <!-- 6 -->
+    <g transform="translate(228 36)"><circle r="14" fill="url(#f-v)"/><circle r="6.4" fill="#4d2384"/><circle r="2.6" fill="#ecd6ff"/></g>
+    <!-- 7 -->
+    <g transform="translate(258 64)"><circle r="13" fill="url(#f-y)"/><circle r="5.8" fill="#b8771a"/></g>
+    <!-- 8 -->
+    <g transform="translate(270 100)"><circle r="14" fill="url(#f-p)"/><circle r="6.2" fill="#a8235a"/></g>
+    <!-- 9 -->
+    <g transform="translate(254 136)"><circle r="14" fill="url(#f-r)"/><circle r="6.4" fill="#8e1a15"/></g>
+    <!-- 10 -->
+    <g transform="translate(222 156)"><circle r="13" fill="url(#f-w)"/><circle r="5.8" fill="#e8b53a"/></g>
+    <!-- 11 -->
+    <g transform="translate(184 164)"><circle r="14" fill="url(#f-o)"/><circle r="6.2" fill="#9c4210"/></g>
+    <!-- 12 -->
+    <g transform="translate(146 166)"><circle r="13" fill="url(#f-v)"/><circle r="5.8" fill="#4d2384"/></g>
+    <!-- 13 -->
+    <g transform="translate(108 158)"><circle r="14" fill="url(#f-y)"/><circle r="6.2" fill="#b8771a"/></g>
+    <!-- 14 -->
+    <g transform="translate(72 142)"><circle r="13" fill="url(#f-p)"/><circle r="5.8" fill="#a8235a"/></g>
+    <!-- 15 -->
+    <g transform="translate(40 116)"><circle r="14" fill="url(#f-r)"/><circle r="6.2" fill="#8e1a15"/></g>
+    <!-- 16 -->
+    <g transform="translate(28 84)"><circle r="12" fill="url(#f-w)"/><circle r="5.2" fill="#e8b53a"/></g>
+  </g>
+</svg>

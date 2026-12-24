@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { HUB_IMAGE, INTRO_SLIDES } from '../game/data';
+import { HUB_IMAGE, INTRO_SLIDES, ZONES } from '../game/data';
 import { ArrowRightIcon } from './Icons';
 
 interface IntroSlidesProps {
@@ -27,6 +27,17 @@ export function IntroSlides({ onDone }: IntroSlidesProps) {
         <p className="kicker">{slide.kicker}</p>
         <h2 className="intro-title">{slide.title}</h2>
         <p className="intro-text">{slide.text}</p>
+        {slide.showZones && (
+          <div className="intro-zones">
+            {ZONES.map((zone) => (
+              <article key={zone.id} className="intro-zone" style={{ borderColor: zone.accent }}>
+                <b>{zone.shortTitle}</b>
+                <small>{zone.date}</small>
+                <p>{zone.memory}</p>
+              </article>
+            ))}
+          </div>
+        )}
         <div className="intro-dots" aria-hidden="true">
           {INTRO_SLIDES.map((_, i) => (
             <span key={i} className={i === index ? 'is-active' : ''} />

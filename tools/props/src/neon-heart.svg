@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" width="320" height="260">
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd0d4"/>
+      <stop offset="0.35" stop-color="#ff3b52"/>
+      <stop offset="0.85" stop-color="#d8112c"/>
+      <stop offset="1" stop-color="#8f0719"/>
+    </linearGradient>
+  </defs>
+  <!-- ореол на стене -->
+  <ellipse cx="160" cy="128" rx="140" ry="108" fill="#ff2440" opacity="0.28" filter="url(#soft)"/>
+  <!-- сердце: контур неоновой трубки -->
+  <path
+    d="M 160 216 C 128 188 62 150 62 100 C 62 70 84 52 108 52 C 128 52 148 64 160 84 C 172 64 192 52 212 52 C 236 52 258 70 258 100 C 258 150 192 188 160 216 Z"
+    fill="none" stroke="#ff2440" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"
+    opacity="0.5" filter="url(#soft)"/>
+  <path
+    d="M 160 216 C 128 188 62 150 62 100 C 62 70 84 52 108 52 C 128 52 148 64 160 84 C 172 64 192 52 212 52 C 236 52 258 70 258 100 C 258 150 192 188 160 216 Z"
+    fill="none" stroke="#7a0b18" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" transform="translate(3 5)"/>
+  <path
+    d="M 160 216 C 128 188 62 150 62 100 C 62 70 84 52 108 52 C 128 52 148 64 160 84 C 172 64 192 52 212 52 C 236 52 258 70 258 100 C 258 150 192 188 160 216 Z"
+    fill="none" stroke="url(#tube)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <!-- блики на трубке -->
+  <path d="M 84 78 C 92 64 108 60 120 64" fill="none" stroke="#ffe3e6" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+  <path d="M 196 64 C 208 60 224 64 232 78" fill="none" stroke="#ffe3e6" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+  <!-- провода и крепления -->
+  <path d="M 160 218 C 164 232 170 240 180 252" fill="none" stroke="#2a2024" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 112 52 C 108 40 112 30 120 22" fill="none" stroke="#2a2024" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#3a2f33" stroke="#171114" stroke-width="1.6">
+    <circle cx="116" cy="58" r="4"/>
+    <circle cx="206" cy="58" r="4"/>
+    <circle cx="160" cy="146" r="4"/>
+  </g>
+</svg>

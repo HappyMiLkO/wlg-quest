@@ -28,8 +28,8 @@ export function TitleScreen({ hasSave, foundTotal, onStartNew, onContinue, onHel
           Квартирный <span>вопрос</span>
         </h1>
         <p className="title-lead">
-          До эфира час, а четыре воспоминания канала перепутались местами. Найди {TOTAL_ITEMS}{' '}
-          {itemsWord(TOTAL_ITEMS)} в {ZONES.length} локациях и верни их в WLG Universe.
+          Четыре реальных воспоминания канала — аквапарк, WLG AWARDS, гавайская сходка и 14-летие — перепутались
+          местами. Найди {TOTAL_ITEMS} {itemsWord(TOTAL_ITEMS)} в {ZONES.length} локациях и верни их в квартиру.
         </p>
 
         <div className="title-actions">

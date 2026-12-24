@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 430" width="260" height="430">
+  <defs>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a45"/>
+      <stop offset="0.35" stop-color="#f47b20"/>
+      <stop offset="1" stop-color="#d95c12"/>
+    </linearGradient>
+    <linearGradient id="boxSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c24c0c"/>
+      <stop offset="1" stop-color="#8f3607"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="132" cy="410" rx="112" ry="14" fill="#140d06" opacity="0.42"/>
+  <!-- стопка коробок (10 шт.) -->
+  <g stroke="#7e3410" stroke-width="2.4">
+    <!-- 1 -->
+    <g transform="translate(0 8)"><rect x="22" y="18" width="218" height="34" rx="4" fill="url(#box)"/><rect x="22" y="44" width="218" height="8" rx="3" fill="url(#boxSide)" stroke="none"/><text x="131" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#3b1b0b" stroke="none" letter-spacing="0.6">ДОДО ПИЦЦА</text><circle cx="34" cy="35" r="4" fill="#3b1b0b" stroke="none"/><circle cx="228" cy="35" r="4" fill="#3b1b0b" stroke="none"/></g>
+    <!-- 2 -->
+    <g transform="translate(4 42)"><rect x="22" y="18" width="218" height="34" rx="4" fill="url(#box)"/><rect x="22" y="44" width="218" height="8" rx="3" fill="url(#boxSide)" stroke="none"/><text x="133" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#3b1b0b" stroke="none" letter-spacing="0.6">ДОДО ПИЦЦА</text><circle cx="34" cy="35" r="4" fill="#3b1b0b" stroke="none"/><circle cx="230" cy="35" r="4" fill="#3b1b0b" stroke="none"/></g>
+    <!-- 3 -->
+    <g transform="translate(-2 76)"><rect x="22" y="18" width="218" height="34" rx="4" fill="url(#box)"/><rect x="22" y="44" width="218" height="8" rx="3" fill="url(#boxSide)" stroke="none"/><text x="130" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#3b1b0b" stroke="none" letter-spacing="0.6">ДОДО ПИЦЦА</text><circle cx="34" cy="35" r="4" fill="#3b1b0b" stroke="none"/><circle cx="228" cy="35" r="4" fill="#3b1b0b" stroke="none"/></g>
+    <!-- 4 -->
+    <g transform="translate(3 110)"><rect x="22" y="18" width="218" height="34" rx="4" fill="url(#box)"/><rect x="22" y="44" width="218" height="8" rx="3" fill="url(#boxSide)" stroke="none"/><text x="133" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#3b1b0b" stroke="none" letter-spacing="0.6">ДОДО ПИЦЦА</text><circle cx="34" cy="35" r="4" fill="#3b1b0b" stroke="none"/><circle cx="230" cy="35" r="4" fill="#3b1b0b" stroke="none"/></g>
+    <!-- 5 -->
+    <g transform="translate(-1 144)"><rect x="22" y="18" width="218" height="34" rx="4" fill="url(#box)"/><rect x="22" y="44" width="218" height="8" rx="3" fill="url(#boxSide)" stroke="none"/><text x="131" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#3b1b0b" stroke="none" letter-spacing="0.6">ДОДО ПИЦЦА</text><circle cx="34" cy="35" r="4" fill="#3b1b0b" stroke="none"/><circle cx="228" cy="35" r="4" fill="#3b1b0b" stroke="none"/></g>
+    <!-- 6 -->
+    <g transform="translate(2 178)"><rect x="22" y="18" width="218" height="34" rx="4" fill="url(#box)"/><rect x="22" y="44" width="218" height="8" rx="3" fill="url(#boxSide)" stroke="none"/><text x="133" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#3b1b0b" stroke="none" letter-spacing="0.6">ДОДО ПИЦЦА</text><circle cx="34" cy="35" r="4" fill="#3b1b0b" stroke="none"/><circle cx="230" cy="35" r="4" fill="#3b1b0b" stroke="none"/></g>
+    <!-- 7 -->
+    <g transform="translate(-2 212)"><rect x="22" y="18" width="218" height="34" rx="4" fill="url(#box)"/><rect x="22" y="44" width="218" height="8" rx="3" fill="url(#boxSide)" stroke="none"/><text x="130" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#3b1b0b" stroke="none" letter-spacing="0.6">ДОДО ПИЦЦА</text><circle cx="34" cy="35" r="4" fill="#3b1b0b" stroke="none"/><circle cx="228" cy="35" r="4" fill="#3b1b0b" stroke="none"/></g>
+    <!-- 8 -->
+    <g transform="translate(3 246)"><rect x="22" y="18" width="218" height="34" rx="4" fill="url(#box)"/><rect x="22" y="44" width="218" height="8" rx="3" fill="url(#boxSide)" stroke="none"/><text x="133" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#3b1b0b" stroke="none" letter-spacing="0.6">ДОДО ПИЦЦА</text><circle cx="34" cy="35" r="4" fill="#3b1b0b" stroke="none"/><circle cx="230" cy="35" r="4" fill="#3b1b0b" stroke="none"/></g>
+    <!-- 9 -->
+    <g transform="translate(-1 280)"><rect x="22" y="18" width="218" height="34" rx="4" fill="url(#box)"/><rect x="22" y="44" width="218" height="8" rx="3" fill="url(#boxSide)" stroke="none"/><text x="131" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#3b1b0b" stroke="none" letter-spacing="0.6">ДОДО ПИЦЦА</text><circle cx="34" cy="35" r="4" fill="#3b1b0b" stroke="none"/><circle cx="228" cy="35" r="4" fill="#3b1b0b" stroke="none"/></g>
+    <!-- 10 -->
+    <g transform="translate(2 314)"><rect x="22" y="18" width="218" height="34" rx="4" fill="url(#box)"/><rect x="22" y="44" width="218" height="8" rx="3" fill="url(#boxSide)" stroke="none"/><text x="133" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#3b1b0b" stroke="none" letter-spacing="0.6">ДОДО ПИЦЦА</text><circle cx="34" cy="35" r="4" fill="#3b1b0b" stroke="none"/><circle cx="230" cy="35" r="4" fill="#3b1b0b" stroke="none"/></g>
+  </g>
+  <!-- блик на верхней коробке -->
+  <path d="M 40 26 H 210" stroke="#ffd2a0" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+</svg>

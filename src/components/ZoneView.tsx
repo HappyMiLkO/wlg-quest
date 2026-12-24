@@ -38,7 +38,22 @@ export function ZoneView({
   const [screenId, setScreenId] = useState(initialScreen);
   const [hint, setHint] = useState<HintState | null>(null);
   const [burst, setBurst] = useState<Burst | null>(null);
+  const [memoryOpen, setMemoryOpen] = useState(true);
   const burstTimer = useRef<number | null>(null);
+  const memoryBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (memoryOpen) memoryBtnRef.current?.focus();
+  }, [memoryOpen]);
+
+  useEffect(() => {
+    if (!memoryOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMemoryOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [memoryOpen]);
 
   useEffect(() => {
     if (!hint) return;
@@ -132,6 +147,10 @@ export function ZoneView({
       </div>
 
       <div className="under-stage zone-under" style={{ maxWidth: size.w || undefined }}>
+        <p className="memory-strip" style={{ '--accent': zone.accent } as CSSProperties}>
+          <span className="memory-strip-label">Воспоминание</span>
+          <span className="memory-strip-text">{screen.memory}</span>
+        </p>
         <div className="rooms-row">
           <div className="rooms" role="tablist" aria-label="Комнаты локации">
             {zone.screens.map((s) => {
@@ -188,6 +207,42 @@ export function ZoneView({
           ← Вернуться в WLG Universe
         </button>
       </div>
+
+      {memoryOpen && (
+        <div
+          className="overlay memory-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="zone-memory-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMemoryOpen(false);
+          }}
+        >
+          <div className="modal memory-modal" style={{ '--accent': zone.accent } as CSSProperties}>
+            <p className="kicker">
+              Воспоминание {zone.number} из 4 · {zone.date}
+            </p>
+            <h2 id="zone-memory-title" className="modal-title">
+              {zone.title}
+            </h2>
+            <p className="memory-label">Как это было</p>
+            <blockquote className="memory-quote">{zone.memory}</blockquote>
+            <p className="memory-note">
+              {zone.tagline}. Внутри — пять комнат и шесть предметов; в каждой комнате ждёт своё короткое воспоминание.
+            </p>
+            <div className="modal-actions">
+              <button
+                ref={memoryBtnRef}
+                type="button"
+                className="btn btn-primary btn-grow"
+                onClick={() => setMemoryOpen(false)}
+              >
+                Войти в воспоминание
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

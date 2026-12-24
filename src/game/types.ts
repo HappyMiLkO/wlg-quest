@@ -24,8 +24,10 @@ export interface ItemDef {
 export interface ScreenDef {
   id: string;
   title: string;
-  /** Подсказка, если на этом экране больше ничего не осталось */
+  /** Короткая подсказка, если на этом экране больше ничего не осталось */
   hint: string;
+  /** Воспоминание-подпись к комнате (факт из открытых источников) */
+  memory: string;
   image: string;
 }
 
@@ -35,14 +37,26 @@ export interface ArchivePhoto {
   sourceUrl: string;
 }
 
+/** Фоновая нейро-мелодия локации (фрагмент реального трека канала). */
+export interface MusicDef {
+  id: string;
+  title: string;
+  credit: string;
+  src: string;
+  volume?: number;
+}
+
 export interface ZoneDef {
   id: ZoneId;
   number: number;
+  music: MusicDef;
   title: string;
   /** Короткое название для подписи портала в хаб-квартире */
   shortTitle: string;
   tagline: string;
   date: string;
+  /** Воспоминание, которое показывается при входе в локацию */
+  memory: string;
   blurb: string;
   /** Акцентный цвет локации */
   accent: string;

@@ -40,13 +40,13 @@ def main() -> int:
         for field in ("hotspot", "crop"):
             if field not in rects:
                 continue
-            pat = re.compile(rf"(id: '{re.escape(item_id)}',[\s\S]{{0,700}}?{field}: )\{{[^}}]*\}}")
+            pat = re.compile(rf"(id: '{re.escape(item_id)}',[\s\S]{{0,2500}}?{field}: )\{{[^}}]*\}}")
             out, n = pat.subn(lambda m: m.group(1) + rect(rects[field]), out, count=1)
             if n == 0:
                 missing.append(f"item {item_id}.{field}")
 
     for zone_id, r in layout.get("portals", {}).items():
-        pat = re.compile(rf"(\n    id: '{re.escape(zone_id)}',[\s\S]{{0,900}}?portal: )\{{[^}}]*\}}")
+        pat = re.compile(rf"(\n    id: '{re.escape(zone_id)}',[\s\S]{{0,2500}}?portal: )\{{[^}}]*\}}")
         out, n = pat.subn(lambda m: m.group(1) + rect(r), out, count=1)
         if n == 0:
             missing.append(f"portal {zone_id}")

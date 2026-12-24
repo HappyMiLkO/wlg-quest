@@ -92,7 +92,10 @@ const url = 'http://127.0.0.1:4173/';
   // Входим в первую локацию
   await page.locator('.museum-slot').first().click();
   await waitImages(page);
-  await shot(page, '04-zone-aqua');
+  await shot(page, '04-zone-memory');
+  await page.getByRole('button', { name: /Войти в воспоминание/ }).click();
+  await waitImages(page);
+  await shot(page, '04b-zone-aqua');
 
   // Клик по первому хотспоту
   await page.locator('.hotspot').first().click({ force: true });
@@ -165,7 +168,10 @@ const url = 'http://127.0.0.1:4173/';
   await shot(page, '21-m-hub');
   await page.locator('.museum-slot').nth(1).click();
   await waitImages(page);
-  await shot(page, '22-m-zone');
+  await shot(page, '22-m-zone-memory');
+  await page.getByRole('button', { name: /Войти в воспоминание/ }).click();
+  await waitImages(page);
+  await shot(page, '22b-m-zone');
   await page.locator('.hotspot').first().click({ force: true });
   await waitImages(page);
   await shot(page, '23-m-item-card');
@@ -185,6 +191,8 @@ const url = 'http://127.0.0.1:4173/';
   await waitImages(page);
   await shot(page, '30-phone-landscape-hub');
   await page.locator('.museum-slot').first().click();
+  await waitImages(page);
+  await page.getByRole('button', { name: /Войти в воспоминание/ }).click();
   await waitImages(page);
   await shot(page, '31-phone-landscape-zone');
   await ctx.close();

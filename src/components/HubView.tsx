@@ -41,7 +41,7 @@ export function HubView({ progress, onEnterZone, onOpenArtifact, onEgg }: HubVie
         >
           <Scene
             image={HUB_IMAGE}
-            alt="Рабочее место WLG Universe: три монитора, кружка, геймпад, блокнот и реликвии четырёх локаций"
+            alt="Рабочее место WLG Universe: монитор, кружка, консоль, лампа, наушники, роутер и клавиатура"
             hotspots={eggs}
           />
           {ZONES.map((zone) => {
@@ -62,6 +62,7 @@ export function HubView({ progress, onEnterZone, onOpenArtifact, onEgg }: HubVie
                   } as CSSProperties
                 }
                 onClick={() => (done ? onOpenArtifact(zone.id) : onEnterZone(zone.id))}
+                title={zone.memory}
                 aria-label={
                   done
                     ? `${zone.title} — локация пройдена, открыть итоги`
@@ -106,7 +107,7 @@ export function HubView({ progress, onEnterZone, onOpenArtifact, onEgg }: HubVie
                 className={`museum-slot ${done ? 'is-open' : ''}`}
                 style={{ '--accent': zone.accent } as CSSProperties}
                 onClick={() => (done ? onOpenArtifact(zone.id) : onEnterZone(zone.id))}
-                title={done ? 'Открыть итоги локации и архивные кадры' : `Войти в локацию «${zone.title}»`}
+                title={done ? 'Открыть итоги локации и архивные кадры' : `Войти в локацию «${zone.title}» · ${zone.date}`}
               >
                 <span className="museum-icon">{done ? <ArtifactIcon zone={zone.id} /> : zone.number}</span>
                 <span className="museum-text">

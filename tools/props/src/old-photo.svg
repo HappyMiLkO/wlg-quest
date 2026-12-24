@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" width="300" height="250">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a5c30"/>
+      <stop offset="0.5" stop-color="#5d3a1c"/>
+      <stop offset="1" stop-color="#3a2210"/>
+    </linearGradient>
+    <linearGradient id="sepia" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4e3c2"/>
+      <stop offset="0.55" stop-color="#dcc297"/>
+      <stop offset="1" stop-color="#b48f5f"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9d7dc"/>
+      <stop offset="1" stop-color="#7d929c"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#150c05" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <ellipse cx="152" cy="232" rx="128" ry="11" fill="#100904" opacity="0.36"/>
+  <!-- рамка-горизонт -->
+  <g filter="url(#sh)">
+    <rect x="14" y="22" width="272" height="196" rx="4" fill="url(#wood)" stroke="#261508" stroke-width="4"/>
+    <rect x="30" y="38" width="240" height="164" fill="#efe1c4" stroke="#8b6a3e" stroke-width="2"/>
+    <rect x="42" y="50" width="216" height="140" fill="url(#sepia)" stroke="#9a7a4c" stroke-width="1.6"/>
+  </g>
+  <!-- состаренный кадр: стол с монитором, клавиатурой и кружкой; на стене плакат -->
+  <!-- фон комнаты -->
+  <rect x="42" y="50" width="216" height="86" fill="#e6d2ab" opacity="0.7"/>
+  <line x1="42" y1="136" x2="258" y2="136" stroke="#8f6c3f" stroke-width="2.5"/>
+  <rect x="46" y="138" width="208" height="52" fill="#b99464"/>
+  <!-- окно/постер -->
+  <rect x="168" y="62" width="58" height="44" fill="#f7ecd2" stroke="#7c5c34" stroke-width="2.5"/>
+  <path d="M 178 96 L 194 74 L 206 90 L 214 80 L 222 96 Z" fill="#a98455"/>
+  <circle cx="181" cy="72" r="5" fill="#b08a58"/>
+  <!-- монитор -->
+  <rect x="62" y="84" width="76" height="52" rx="4" fill="#6f5a40" stroke="#3f2f1c" stroke-width="3.5"/>
+  <rect x="69" y="91" width="62" height="37" rx="2" fill="url(#screen)"/>
+  <path d="M 76 112 C 86 104 96 118 108 108 C 114 103 120 108 124 106" fill="none" stroke="#4c5f68" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+  <rect x="92" y="136" width="16" height="8" fill="#4a3823"/>
+  <rect x="82" y="144" width="36" height="5" rx="2.5" fill="#4a3823"/>
+  <!-- клавиатура -->
+  <path d="M 80 162 L 136 162 L 143 174 L 72 174 Z" fill="#7b6446" stroke="#3f2f1c" stroke-width="2.4"/>
+  <g stroke="#3f2f1c" stroke-width="1.5" opacity="0.75">
+    <line x1="86" y1="166" x2="132" y2="166"/>
+    <line x1="83" y1="170" x2="136" y2="170"/>
+  </g>
+  <!-- мышка -->
+  <ellipse cx="154" cy="170" rx="8" ry="4.5" fill="#6b573d" stroke="#3f2f1c" stroke-width="2"/>
+  <!-- кружка -->
+  <rect x="176" y="150" width="14" height="18" rx="3" fill="#f3ead6" stroke="#3f2f1c" stroke-width="2.2"/>
+  <path d="M 190 154 C 198 154 198 165 190 165" fill="none" stroke="#3f2f1c" stroke-width="2.2"/>
+  <!-- провода -->
+  <path d="M 100 146 C 96 154 112 154 108 160" fill="none" stroke="#4a3823" stroke-width="2" opacity="0.75"/>
+  <!-- уголки-держатели фото -->
+  <g fill="#3a2a18" opacity="0.85">
+    <path d="M 42 50 L 62 50 L 42 70 Z"/>
+    <path d="M 258 50 L 238 50 L 258 70 Z"/>
+    <path d="M 42 190 L 62 190 L 42 170 Z"/>
+    <path d="M 258 190 L 238 190 L 258 170 Z"/>
+  </g>
+  <!-- царапины и выцветание -->
+  <g stroke="#fff8e6" stroke-width="1.4" opacity="0.35">
+    <line x1="60" y1="60" x2="96" y2="60"/>
+    <line x1="190" y1="180" x2="236" y2="180"/>
+    <line x1="118" y1="176" x2="164" y2="176"/>
+  </g>
+  <path d="M 42 50 L 104 50 L 42 122 Z" fill="#ffffff" opacity="0.12"/>
+  <!-- подпись мелом -->
+  <path d="M 112 210 C 124 202 136 216 150 208 C 160 202 172 214 188 206" fill="none" stroke="#f3e6cb" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 340" width="280" height="340">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6b4726"/>
+      <stop offset="0.45" stop-color="#4a2f17"/>
+      <stop offset="1" stop-color="#2c1a0b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe7a3"/>
+      <stop offset="0.4" stop-color="#d9a83f"/>
+      <stop offset="0.75" stop-color="#a8761f"/>
+      <stop offset="1" stop-color="#e8c266"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe4ff"/>
+      <stop offset="1" stop-color="#f3fbff"/>
+    </linearGradient>
+    <filter id="fshadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#120a04" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <!-- тень на стене -->
+  <ellipse cx="146" cy="322" rx="112" ry="11" fill="#0f0804" opacity="0.35"/>
+  <!-- рама -->
+  <g filter="url(#fshadow)">
+    <rect x="18" y="14" width="244" height="300" rx="6" fill="url(#wood)" stroke="#241407" stroke-width="4"/>
+    <rect x="36" y="32" width="208" height="264" rx="3" fill="url(#gold)" stroke="#7c561a" stroke-width="2.5"/>
+    <rect x="50" y="46" width="180" height="236" rx="2" fill="#fbf7ef" stroke="#c7b28a" stroke-width="2"/>
+  </g>
+  <!-- паспарту-уголки -->
+  <g fill="#e4c885" stroke="#9a7428" stroke-width="1.4">
+    <path d="M 50 46 L 78 46 L 50 74 Z"/>
+    <path d="M 230 46 L 202 46 L 230 74 Z"/>
+    <path d="M 50 282 L 78 282 L 50 254 Z"/>
+    <path d="M 230 282 L 202 282 L 230 254 Z"/>
+  </g>
+  <!-- детский рисунок: стример в наушниках у монитора, сердечки и звёзды -->
+  <rect x="68" y="64" width="144" height="200" rx="2" fill="#fffdf8"/>
+  <rect x="68" y="64" width="144" height="200" fill="url(#sky)" opacity="0.5"/>
+  <!-- монитор -->
+  <rect x="126" y="150" width="70" height="46" rx="5" fill="#cfe8ff" stroke="#2b3a55" stroke-width="4"/>
+  <rect x="150" y="196" width="22" height="14" fill="#2b3a55"/>
+  <rect x="134" y="210" width="54" height="7" rx="3.5" fill="#2b3a55"/>
+  <path d="M 140 176 L 154 176 L 160 164 L 168 186 L 174 174 L 182 174" fill="none" stroke="#e03a4a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- человечек в наушниках -->
+  <circle cx="98" cy="168" r="22" fill="#ffd9b8" stroke="#2b3a55" stroke-width="4"/>
+  <path d="M 76 160 C 78 138 118 138 120 160" fill="none" stroke="#5b3a1e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 76 160 C 76 140 120 140 120 160" fill="none" stroke="#e03a4a" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="67" y="158" width="10" height="18" rx="5" fill="#e03a4a"/>
+  <rect x="119" y="158" width="10" height="18" rx="5" fill="#e03a4a"/>
+  <circle cx="91" cy="168" r="2.6" fill="#2b3a55"/>
+  <circle cx="105" cy="168" r="2.6" fill="#2b3a55"/>
+  <path d="M 91 178 C 96 183 102 183 106 178" fill="none" stroke="#2b3a55" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 82 190 L 114 190 L 120 222 L 76 222 Z" fill="#3f8fd6" stroke="#2b3a55" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 98 200 L 106 208 L 98 216 L 90 208 Z" fill="#ffd23f" stroke="#2b3a55" stroke-width="2.5"/>
+  <!-- сердечки -->
+  <g fill="#ff5a6e" stroke="#b01e33" stroke-width="2.5">
+    <path d="M 84 92 C 78 86 68 90 70 100 C 72 110 84 120 84 120 C 84 120 96 110 98 100 C 100 90 90 86 84 92 Z"/>
+    <path d="M 184 88 C 178 82 168 86 170 96 C 172 106 184 116 184 116 C 184 116 196 106 198 96 C 200 86 190 82 184 88 Z" fill="#ffb02e" stroke="#a85c10"/>
+  </g>
+  <!-- звёзды -->
+  <g fill="#ffd23f" stroke="#2b3a55" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M 184 128 L 189 140 L 202 141 L 192 149 L 195 162 L 184 155 L 173 162 L 176 149 L 166 141 L 179 140 Z"/>
+    <path d="M 86 228 L 90 237 L 100 238 L 92 244 L 94 254 L 86 248 L 78 254 L 80 244 L 72 238 L 82 237 Z"/>
+  </g>
+  <!-- подпись внизу -->
+  <path d="M 148 240 C 154 232 162 246 170 238 C 176 232 182 242 190 236" fill="none" stroke="#2b3a55" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 150 254 C 160 248 172 256 184 250" fill="none" stroke="#e03a4a" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- стекло-блик -->
+  <path d="M 66 70 L 112 70 L 66 168 Z" fill="#ffffff" opacity="0.16"/>
+  <path d="M 194 272 L 228 210 L 228 274 Z" fill="#ffffff" opacity="0.1"/>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 280" width="250" height="280">
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6b45"/>
+      <stop offset="0.5" stop-color="#1f5133"/>
+      <stop offset="1" stop-color="#123a24"/>
+    </linearGradient>
+    <linearGradient id="hanger" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9a6a34"/>
+      <stop offset="0.5" stop-color="#d9a366"/>
+      <stop offset="1" stop-color="#7e5226"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="126" cy="264" rx="92" ry="10" fill="#120c06" opacity="0.3"/>
+  <!-- вешалка -->
+  <path d="M 125 34 C 125 24 134 16 142 20 C 150 24 149 36 140 41" fill="none" stroke="#8b9099" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 52 62 L 125 40 L 198 62" fill="none" stroke="url(#hanger)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- рубашка -->
+  <path d="M 98 54 L 52 62 C 38 66 30 84 26 112 L 54 122 L 56 96 L 54 236 C 54 246 62 250 72 250 L 180 250 C 190 250 198 246 198 236 L 196 96 L 198 122 L 226 112 C 222 84 214 66 200 62 L 152 54 C 144 66 132 72 125 72 C 118 72 106 66 98 54 Z" fill="url(#cloth)" stroke="#0d2a19" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- воротник -->
+  <path d="M 98 54 L 125 78 L 104 86 L 88 62 Z" fill="#2a6140" stroke="#0d2a19" stroke-width="3"/>
+  <path d="M 152 54 L 125 78 L 146 86 L 162 62 Z" fill="#2a6140" stroke="#0d2a19" stroke-width="3"/>
+  <line x1="125" y1="78" x2="125" y2="246" stroke="#0d2a19" stroke-width="2.4"/>
+  <g fill="#e8dfc4" stroke="#0d2a19" stroke-width="1.2">
+    <circle cx="125" cy="96" r="4"/>
+    <circle cx="125" cy="124" r="4"/>
+    <circle cx="125" cy="152" r="4"/>
+    <circle cx="125" cy="180" r="4"/>
+    <circle cx="125" cy="208" r="4"/>
+    <circle cx="125" cy="236" r="4"/>
+  </g>
+  <!-- цветочный узор -->
+  <g fill="#f3ead2" opacity="0.92">
+    <path d="M 74 112 C 66 100 78 90 88 98 C 98 88 106 104 94 112 C 100 124 80 128 74 112 Z"/>
+    <path d="M 160 136 C 152 124 164 114 174 122 C 184 112 192 128 180 136 C 186 148 166 152 160 136 Z"/>
+    <path d="M 88 196 C 80 184 92 174 102 182 C 112 172 120 188 108 196 C 114 208 94 212 88 196 Z"/>
+    <path d="M 156 212 C 150 202 160 194 168 200 C 176 192 182 206 172 212 C 177 222 160 225 156 212 Z"/>
+    <ellipse cx="152" cy="86" rx="10" ry="5" transform="rotate(-30 152 86)"/>
+    <ellipse cx="72" cy="160" rx="10" ry="5" transform="rotate(24 72 160)"/>
+    <ellipse cx="108" cy="154" rx="9" ry="4.5" transform="rotate(-18 108 154)"/>
+    <ellipse cx="172" cy="178" rx="9" ry="4.5" transform="rotate(28 172 178)"/>
+  </g>
+  <g fill="#e9a13b">
+    <circle cx="86" cy="110" r="4.5"/>
+    <circle cx="170" cy="134" r="4.5"/>
+    <circle cx="98" cy="194" r="4.5"/>
+    <circle cx="166" cy="210" r="4.5"/>
+  </g>
+  <g fill="#d85a7a">
+    <circle cx="150" cy="166" r="4"/>
+    <circle cx="76" cy="214" r="4"/>
+    <circle cx="162" cy="96" r="3.5"/>
+    <circle cx="108" cy="124" r="3.5"/>
+  </g>
+</svg>

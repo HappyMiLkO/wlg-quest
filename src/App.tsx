@@ -11,7 +11,7 @@ import { TitleScreen } from './components/TitleScreen';
 import { Toast, type ToastData } from './components/Toast';
 import { ZoneCompleteModal } from './components/ZoneCompleteModal';
 import { ZoneView } from './components/ZoneView';
-import { HUB_IMAGE, MISS_LINES, TOTAL_ITEMS, ZONES } from './game/data';
+import { HUB_IMAGE, HUB_MUSIC, MISS_LINES, TOTAL_ITEMS, ZONES } from './game/data';
 import {
   ZONE_BY_ID,
   createProgress,
@@ -22,6 +22,7 @@ import {
   isZoneComplete,
   totalFound,
 } from './game/logic';
+import { playMusic, setMusicMuted } from './game/music';
 import { playSfx, setMuted } from './game/sfx';
 import { clearProgress, loadProgress, saveProgress } from './game/storage';
 import type { Progress, ZoneId } from './game/types';
@@ -64,7 +65,19 @@ export default function App() {
 
   useEffect(() => {
     setMuted(progress.muted);
+    setMusicMuted(progress.muted);
   }, [progress.muted]);
+
+  // Фоновая музыка: у хаба, финала и каждой локации свой нейро-трек
+  useEffect(() => {
+    if (view === 'hub' || view === 'finale') {
+      playMusic(HUB_MUSIC);
+    } else if (view === 'zone' && activeZone) {
+      playMusic(ZONE_BY_ID[activeZone].music);
+    } else {
+      playMusic(null);
+    }
+  }, [view, activeZone]);
 
   // Предзагрузка всех сцен, как только игрок добрался до квартиры
   useEffect(() => {
@@ -217,6 +230,7 @@ export default function App() {
   const toggleMute = useCallback(() => {
     const next = !progress.muted;
     setMuted(next);
+    setMusicMuted(next);
     setProgress((prev) => ({ ...prev, muted: next }));
     if (next) playSfx('click');
   }, [progress.muted]);

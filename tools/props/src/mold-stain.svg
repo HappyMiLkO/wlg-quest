@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 240" width="280" height="240">
+  <defs>
+    <radialGradient id="damp" cx="0.5" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#8e8a63" stop-opacity="0.55"/>
+      <stop offset="0.7" stop-color="#7c7a5b" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#7c7a5b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dark" cx="0.45" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#1f2618"/>
+      <stop offset="0.7" stop-color="#2f3a23"/>
+      <stop offset="1" stop-color="#46543a"/>
+    </radialGradient>
+  </defs>
+  <!-- влажное пятно вокруг -->
+  <ellipse cx="140" cy="124" rx="128" ry="104" fill="url(#damp)"/>
+  <ellipse cx="168" cy="148" rx="86" ry="70" fill="#8e8a63" opacity="0.25"/>
+  <!-- крупные очаги плесени -->
+  <path d="M 60 96 C 48 70 76 44 106 52 C 122 34 158 36 168 60 C 196 56 214 82 200 106 C 222 124 206 160 178 158 C 170 184 132 190 114 168 C 86 178 60 158 66 134 C 46 128 48 108 60 96 Z" fill="url(#dark)" opacity="0.92"/>
+  <path d="M 92 104 C 88 86 110 74 128 84 C 144 72 168 86 162 106 C 182 116 172 142 152 142 C 144 160 116 160 108 144 C 88 146 78 122 92 104 Z" fill="#1a2114" opacity="0.85"/>
+  <!-- пятна помельче -->
+  <g fill="#2b3520" opacity="0.86">
+    <ellipse cx="226" cy="96" rx="20" ry="15" transform="rotate(20 226 96)"/>
+    <ellipse cx="40" cy="160" rx="18" ry="13" transform="rotate(-25 40 160)"/>
+    <ellipse cx="206" cy="184" rx="22" ry="14" transform="rotate(-15 206 184)"/>
+    <ellipse cx="70" cy="40" rx="16" ry="10" transform="rotate(18 70 40)"/>
+    <ellipse cx="132" cy="204" rx="24" ry="11"/>
+  </g>
+  <!-- серо-зелёная кайма -->
+  <g fill="#6f7a56" opacity="0.55">
+    <circle cx="58" cy="128" r="7"/>
+    <circle cx="196" cy="132" r="8"/>
+    <circle cx="112" cy="58" r="6"/>
+    <circle cx="170" cy="176" r="7"/>
+    <circle cx="238" cy="134" r="5"/>
+    <circle cx="28" cy="104" r="5"/>
+  </g>
+  <!-- мелкие точки -->
+  <g fill="#161c11" opacity="0.8">
+    <circle cx="112" cy="122" r="4"/>
+    <circle cx="134" cy="108" r="5"/>
+    <circle cx="150" cy="126" r="4.5"/>
+    <circle cx="126" cy="140" r="4"/>
+    <circle cx="156" cy="106" r="3"/>
+    <circle cx="102" cy="136" r="3"/>
+    <circle cx="168" cy="136" r="3.5"/>
+    <circle cx="86" cy="86" r="3.5"/>
+    <circle cx="182" cy="88" r="3"/>
+  </g>
+</svg>

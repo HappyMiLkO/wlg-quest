@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TOTAL_ITEMS, TOTAL_SCREENS, ZONES } from './data';
+import { HUB_MUSIC, TOTAL_ITEMS, TOTAL_SCREENS, ZONES } from './data';
 import {
   ZONE_IDS,
   buildShareText,
@@ -32,9 +32,20 @@ describe('контент игры', () => {
       expect(zone.items.length).toBeGreaterThanOrEqual(5);
       expect(zone.items.length).toBeLessThanOrEqual(6);
       expect(zone.archive.length).toBeGreaterThan(0);
+      expect(zone.memory.length).toBeGreaterThan(40);
+      for (const screen of zone.screens) expect(screen.memory.length).toBeGreaterThan(20);
     }
     expect(TOTAL_ITEMS).toBeGreaterThanOrEqual(20);
     expect(TOTAL_ITEMS).toBeLessThanOrEqual(24);
+  });
+
+  it('у хаба и каждой локации свой включённый в сборку музыкальный трек', () => {
+    const tracks = [HUB_MUSIC, ...ZONES.map((z) => z.music)];
+    expect(new Set(tracks.map((m) => m.id)).size).toBe(ZONES.length + 1);
+    for (const m of tracks) {
+      expect(m.src).toBe(`assets/music/${m.id}.mp3`);
+      expect(m.credit).toContain('пост');
+    }
   });
 
   it('у каждого предмета есть экран, лор и корректные координаты', () => {
@@ -97,7 +108,7 @@ describe('прогресс', () => {
 
   it('normalizeProgress отбрасывает мусор и чужие id', () => {
     const p = normalizeProgress({
-      found: { aqua: ['lifebuoy', 'lifebuoy', 'не-существует', 42], awards: 'oops' },
+      found: { aqua: ['wet-slippers', 'wet-slippers', 'не-существует', 42], awards: 'oops' },
       hints: -5,
       misses: 3.9,
       startedAt: '123',
@@ -105,7 +116,7 @@ describe('прогресс', () => {
       introSeen: 1,
       muted: 0,
     });
-    expect(p.found.aqua).toEqual(['lifebuoy']);
+    expect(p.found.aqua).toEqual(['wet-slippers']);
     expect(p.found.awards).toEqual([]);
     expect(p.found.meetup).toEqual([]);
     expect(p.hints).toBe(0);
@@ -134,7 +145,7 @@ describe('подсказки', () => {
 
   it('если в текущей комнате пусто — ведёт в другую', () => {
     const p = createProgress();
-    p.found.aqua = ['wet-monitor', 'wet-ashtray'];
+    p.found.aqua = ['wet-monitor', 'heart-mug'];
     const h = nextHint(p, 'aqua', 'room');
     expect(h).not.toBeNull();
     expect(h!.screenId).not.toBe('room');
@@ -149,8 +160,8 @@ describe('подсказки', () => {
   it('firstUnfinishedScreen открывает комнату с ненайденным предметом', () => {
     const p = createProgress();
     expect(firstUnfinishedScreen(p, 'birthday')).toBe('living');
-    p.found.birthday = ['heart-cake', 'clown-mug'];
-    expect(firstUnfinishedScreen(p, 'birthday')).toBe('nostalgia');
+    p.found.birthday = ['neon-heart', 'heart-cake', 'clown-mug'];
+    expect(firstUnfinishedScreen(p, 'birthday')).toBe('gifts');
     for (const id of ZONE_IDS) p.found[id] = ZONES.find((z) => z.id === id)!.items.map((i) => i.id);
     expect(firstUnfinishedScreen(p, 'birthday')).toBe('living');
   });
