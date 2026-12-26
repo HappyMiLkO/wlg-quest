@@ -98,3 +98,12 @@ export function ArrowRightIcon({ size, className }: IconProps) {
     </svg>
   );
 }
+
+export function TrophyIcon({ size, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M7 4h10v4.6a5 5 0 0 1-10 0V4z" />
+      <path d="M7 5H4.6v1.4A3.5 3.5 0 0 0 8 9.9M17 5h2.4v1.4A3.5 3.5 0 0 1 16 9.9M12 13.6V18M8.4 20.6h7.2M10 18h4l.8 2.6H9.2L10 18z" />
+    </svg>
+  );
+}

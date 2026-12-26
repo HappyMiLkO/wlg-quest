@@ -41,7 +41,7 @@ export function HubView({ progress, onEnterZone, onOpenArtifact, onEgg }: HubVie
         >
           <Scene
             image={HUB_IMAGE}
-            alt="Рабочее место WLG Universe: монитор, кружка, консоль, лампа, наушники, роутер и клавиатура"
+            alt="Рабочее место WLG Universe: три монитора с игрой, чатом и событиями, клавиатура, красная кружка с сердцем, геймпад, смартфон, блокнот и порталы в шесть воспоминаний"
             hotspots={eggs}
           />
           {ZONES.map((zone) => {

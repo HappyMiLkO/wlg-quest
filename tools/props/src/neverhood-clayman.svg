@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 340" width="200" height="340">
+  <defs>
+    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e08a54"/>
+      <stop offset="0.45" stop-color="#c0602f"/>
+      <stop offset="1" stop-color="#7a3316"/>
+    </linearGradient>
+    <linearGradient id="clay2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ee9c66"/>
+      <stop offset="0.6" stop-color="#c96a3a"/>
+      <stop offset="1" stop-color="#8a3d1a"/>
+    </linearGradient>
+    <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5a3a"/>
+      <stop offset="1" stop-color="#4a2a16"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="326" rx="74" ry="11" fill="#0d0a06" opacity="0.42"/>
+  <!-- ноги -->
+  <path d="M74 250 C 66 272 66 292 70 306 L 92 306 C 90 288 92 270 96 252 Z" fill="url(#clay)" stroke="#4a1f0b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M104 252 C 108 270 110 288 108 306 L 130 306 C 134 292 134 272 126 250 Z" fill="url(#clay)" stroke="#4a1f0b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- ботинки -->
+  <path d="M62 300 C 58 314 64 322 84 322 C 96 322 100 316 98 300 Z" fill="url(#shoe)" stroke="#2c1608" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M102 300 C 100 316 104 322 116 322 C 136 322 142 314 138 300 Z" fill="url(#shoe)" stroke="#2c1608" stroke-width="5" stroke-linejoin="round"/>
+  <!-- туловище -->
+  <path d="M100 146 C 128 146 142 170 140 206 C 138 242 122 262 100 262 C 78 262 62 242 60 206 C 58 170 72 146 100 146 Z" fill="url(#clay)" stroke="#4a1f0b" stroke-width="5.5"/>
+  <ellipse cx="100" cy="214" rx="24" ry="28" fill="#f0a878" opacity="0.5"/>
+  <g fill="none" stroke="#8a3d1a" stroke-width="3" stroke-linecap="round" opacity="0.65">
+    <path d="M72 190 C 86 182 100 180 112 184"/>
+    <path d="M66 232 C 84 224 104 224 122 232"/>
+    <path d="M74 250 C 88 244 104 244 118 250"/>
+  </g>
+  <!-- руки -->
+  <path d="M64 162 C 40 178 32 214 38 246 C 42 260 58 260 58 246 C 56 218 62 196 76 184 Z" fill="url(#clay2)" stroke="#4a1f0b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M136 162 C 160 178 168 214 162 246 C 158 260 142 260 142 246 C 144 218 138 196 124 184 Z" fill="url(#clay2)" stroke="#4a1f0b" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="46" cy="258" r="14" fill="url(#clay2)" stroke="#4a1f0b" stroke-width="4.5"/>
+  <circle cx="154" cy="258" r="14" fill="url(#clay2)" stroke="#4a1f0b" stroke-width="4.5"/>
+  <!-- голова -->
+  <path d="M68 96 C 68 64 78 40 100 40 C 122 40 132 64 132 96 C 132 122 118 142 100 142 C 82 142 68 122 68 96 Z" fill="url(#clay2)" stroke="#4a1f0b" stroke-width="5.5"/>
+  <ellipse cx="64" cy="98" rx="10" ry="16" fill="#c96a3a" stroke="#4a1f0b" stroke-width="4"/>
+  <ellipse cx="136" cy="98" rx="10" ry="16" fill="#c96a3a" stroke="#4a1f0b" stroke-width="4"/>
+  <!-- глаза -->
+  <ellipse cx="86" cy="86" rx="12" ry="13" fill="#fff8ea" stroke="#4a1f0b" stroke-width="3.5"/>
+  <ellipse cx="114" cy="86" rx="12" ry="13" fill="#fff8ea" stroke="#4a1f0b" stroke-width="3.5"/>
+  <circle cx="89" cy="88" r="5.5" fill="#1b140f"/>
+  <circle cx="111" cy="88" r="5.5" fill="#1b140f"/>
+  <circle cx="87.5" cy="86" r="1.8" fill="#ffffff"/>
+  <circle cx="109.5" cy="86" r="1.8" fill="#ffffff"/>
+  <!-- брови -->
+  <path d="M74 68 C 82 62 92 62 98 66 M102 66 C 108 62 118 62 126 68" fill="none" stroke="#4a1f0b" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- нос -->
+  <path d="M100 90 C 112 96 114 118 104 134 C 98 142 92 136 94 124 C 96 112 94 100 100 90 Z" fill="#f0a878" stroke="#4a1f0b" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- рот -->
+  <path d="M80 124 C 90 132 110 132 122 122" fill="none" stroke="#4a1f0b" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- отпечатки -->
+  <path d="M76 58 C 86 50 112 50 124 58" fill="none" stroke="#8a3d1a" stroke-width="3" opacity="0.6" stroke-linecap="round"/>
+  <path d="M80 46 C 90 40 110 40 120 46" fill="none" stroke="#8a3d1a" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+</svg>

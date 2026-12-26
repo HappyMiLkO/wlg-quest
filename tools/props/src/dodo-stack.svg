@@ -10,7 +10,7 @@
       <stop offset="1" stop-color="#8f3607"/>
     </linearGradient>
   </defs>
-  <ellipse cx="132" cy="410" rx="112" ry="14" fill="#140d06" opacity="0.42"/>
+  <ellipse cx="132" cy="371" rx="106" ry="9" fill="#140d06" opacity="0.46"/>
   <!-- стопка коробок (10 шт.) -->
   <g stroke="#7e3410" stroke-width="2.4">
     <!-- 1 -->

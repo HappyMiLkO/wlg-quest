@@ -1,17 +1,30 @@
 import { HUB_IMAGE, TOTAL_ITEMS, TOTAL_SCREENS, ZONES } from '../game/data';
-import { itemsWord } from '../game/logic';
-import { ArrowRightIcon, HeartIcon, HelpIcon } from './Icons';
+import { itemsWord, zonesWord } from '../game/logic';
+import { ArrowRightIcon, HeartIcon, HelpIcon, TrophyIcon } from './Icons';
 
 interface TitleScreenProps {
   hasSave: boolean;
   foundTotal: number;
+  nickname: string;
   onStartNew: () => void;
   onContinue: () => void;
   onHelp: () => void;
   onArchive: () => void;
+  onLeaderboard: () => void;
+  onChangeNick: () => void;
 }
 
-export function TitleScreen({ hasSave, foundTotal, onStartNew, onContinue, onHelp, onArchive }: TitleScreenProps) {
+export function TitleScreen({
+  hasSave,
+  foundTotal,
+  nickname,
+  onStartNew,
+  onContinue,
+  onHelp,
+  onArchive,
+  onLeaderboard,
+  onChangeNick,
+}: TitleScreenProps) {
   return (
     <div className="title-screen">
       <div className="title-bg" style={{ backgroundImage: `url(${HUB_IMAGE})` }} aria-hidden="true" />
@@ -28,8 +41,9 @@ export function TitleScreen({ hasSave, foundTotal, onStartNew, onContinue, onHel
           Квартирный <span>вопрос</span>
         </h1>
         <p className="title-lead">
-          Четыре реальных воспоминания канала — аквапарк, WLG AWARDS, гавайская сходка и 14-летие — перепутались
-          местами. Найди {TOTAL_ITEMS} {itemsWord(TOTAL_ITEMS)} в {ZONES.length} локациях и верни их в квартиру.
+          Шесть реальных воспоминаний канала — протечка в съёмной квартире, 14-летие, гавайская сходка, WLG AWARDS,
+          новогодняя стримхата и ретро-министримхата — перепутались местами. Найди {TOTAL_ITEMS} {itemsWord(TOTAL_ITEMS)} в{' '}
+          {ZONES.length} {zonesWord(ZONES.length)} и верни их в квартиру.
         </p>
 
         <div className="title-actions">
@@ -53,7 +67,7 @@ export function TitleScreen({ hasSave, foundTotal, onStartNew, onContinue, onHel
 
         <div className="title-meta">
           <span>
-            <b>{ZONES.length}</b> локации
+            <b>{ZONES.length}</b> {zonesWord(ZONES.length)}
           </span>
           <span>
             <b>{TOTAL_SCREENS}</b> комнат
@@ -62,11 +76,25 @@ export function TitleScreen({ hasSave, foundTotal, onStartNew, onContinue, onHel
             <b>{TOTAL_ITEMS}</b> {itemsWord(TOTAL_ITEMS)}
           </span>
           <span>
-            <b>~10</b> минут
+            <b>~15</b> минут
           </span>
         </div>
 
+        {nickname && (
+          <div className="title-player">
+            <span>
+              Игрок: <b>{nickname}</b>
+            </span>
+            <button type="button" className="link-btn" onClick={onChangeNick}>
+              Сменить ник
+            </button>
+          </div>
+        )}
+
         <div className="title-links">
+          <button type="button" className="link-btn" onClick={onLeaderboard}>
+            <TrophyIcon /> Таблица лидеров
+          </button>
           <button type="button" className="link-btn" onClick={onHelp}>
             <HelpIcon /> Как играть
           </button>

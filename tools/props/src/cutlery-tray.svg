@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210" width="400" height="210">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b07446"/>
+      <stop offset="0.45" stop-color="#7c4520"/>
+      <stop offset="1" stop-color="#4e280f"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c1e0c"/>
+      <stop offset="1" stop-color="#6a3a1c"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.3" stop-color="#cfd6de"/>
+      <stop offset="0.55" stop-color="#8b95a3"/>
+      <stop offset="0.8" stop-color="#e8edf3"/>
+      <stop offset="1" stop-color="#7a8492"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="200" cy="198" rx="184" ry="10" fill="#0d0a06" opacity="0.4"/>
+  <!-- поднос -->
+  <rect x="10" y="16" width="380" height="168" rx="20" fill="url(#wood)" stroke="#2f1708" stroke-width="6"/>
+  <rect x="26" y="32" width="348" height="136" rx="12" fill="url(#inner)" stroke="#2a1407" stroke-width="4"/>
+  <rect x="140" y="32" width="10" height="136" fill="#8a5128" stroke="#3a1e0c" stroke-width="2.5"/>
+  <rect x="252" y="32" width="10" height="136" fill="#8a5128" stroke="#3a1e0c" stroke-width="2.5"/>
+  <!-- вилки -->
+  <g fill="url(#steel)" stroke="#4d5662" stroke-width="2.2" stroke-linejoin="round">
+    <g transform="translate(28 40) scale(0.84)">
+      <rect x="16" y="8" width="8" height="36" rx="4"/>
+      <rect x="29" y="8" width="8" height="36" rx="4"/>
+      <rect x="42" y="8" width="8" height="36" rx="4"/>
+      <path d="M14 38 H 52 V 50 C 52 62 42 72 33 74 C 24 72 14 62 14 50 Z"/>
+      <rect x="27" y="72" width="12" height="70" rx="6"/>
+    </g>
+    <g transform="translate(60 44) scale(0.84)">
+      <rect x="16" y="8" width="8" height="36" rx="4"/>
+      <rect x="29" y="8" width="8" height="36" rx="4"/>
+      <rect x="42" y="8" width="8" height="36" rx="4"/>
+      <path d="M14 38 H 52 V 50 C 52 62 42 72 33 74 C 24 72 14 62 14 50 Z"/>
+      <rect x="27" y="72" width="12" height="70" rx="6"/>
+    </g>
+    <g transform="translate(92 40) scale(0.84)">
+      <rect x="16" y="8" width="8" height="36" rx="4"/>
+      <rect x="29" y="8" width="8" height="36" rx="4"/>
+      <rect x="42" y="8" width="8" height="36" rx="4"/>
+      <path d="M14 38 H 52 V 50 C 52 62 42 72 33 74 C 24 72 14 62 14 50 Z"/>
+      <rect x="27" y="72" width="12" height="70" rx="6"/>
+    </g>
+  </g>
+  <!-- ложки -->
+  <g fill="url(#steel)" stroke="#4d5662" stroke-width="2.2">
+    <g transform="translate(148 42) scale(0.82)">
+      <ellipse cx="34" cy="34" rx="22" ry="30"/>
+      <ellipse cx="34" cy="30" rx="13" ry="19" fill="#7f8a99" opacity="0.45"/>
+      <rect x="28" y="60" width="12" height="74" rx="6"/>
+    </g>
+    <g transform="translate(178 46) scale(0.82)">
+      <ellipse cx="34" cy="34" rx="22" ry="30"/>
+      <ellipse cx="34" cy="30" rx="13" ry="19" fill="#7f8a99" opacity="0.45"/>
+      <rect x="28" y="60" width="12" height="74" rx="6"/>
+    </g>
+    <g transform="translate(208 42) scale(0.82)">
+      <ellipse cx="34" cy="34" rx="22" ry="30"/>
+      <ellipse cx="34" cy="30" rx="13" ry="19" fill="#7f8a99" opacity="0.45"/>
+      <rect x="28" y="60" width="12" height="74" rx="6"/>
+    </g>
+  </g>
+  <!-- ножи -->
+  <g fill="url(#steel)" stroke="#4d5662" stroke-width="2.2" stroke-linejoin="round">
+    <g transform="translate(262 40) scale(0.84)">
+      <path d="M38 6 C 62 24 64 56 46 84 L 34 88 L 34 40 Z"/>
+      <rect x="28" y="84" width="14" height="58" rx="6"/>
+    </g>
+    <g transform="translate(294 44) scale(0.84)">
+      <path d="M38 6 C 62 24 64 56 46 84 L 34 88 L 34 40 Z"/>
+      <rect x="28" y="84" width="14" height="58" rx="6"/>
+    </g>
+    <g transform="translate(326 40) scale(0.84)">
+      <path d="M38 6 C 62 24 64 56 46 84 L 34 88 L 34 40 Z"/>
+      <rect x="28" y="84" width="14" height="58" rx="6"/>
+    </g>
+  </g>
+</svg>

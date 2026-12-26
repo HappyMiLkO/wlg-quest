@@ -1,55 +1,114 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 280" width="250" height="280">
   <defs>
     <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2f6b45"/>
-      <stop offset="0.5" stop-color="#1f5133"/>
-      <stop offset="1" stop-color="#123a24"/>
+      <stop offset="0" stop-color="#47dbea"/>
+      <stop offset="0.42" stop-color="#1fb2cb"/>
+      <stop offset="1" stop-color="#0e7c96"/>
+    </linearGradient>
+    <linearGradient id="collar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#31c8dc"/>
+      <stop offset="1" stop-color="#1290a9"/>
     </linearGradient>
     <linearGradient id="hanger" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#9a6a34"/>
       <stop offset="0.5" stop-color="#d9a366"/>
       <stop offset="1" stop-color="#7e5226"/>
     </linearGradient>
+    <linearGradient id="shadeSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#043b4b" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#043b4b" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="shirtClip">
+      <path d="M 98 54 L 52 62 C 38 66 30 84 26 112 L 54 122 L 56 96 L 54 236 C 54 246 62 250 72 250 L 180 250 C 190 250 198 246 198 236 L 196 96 L 198 122 L 226 112 C 222 84 214 66 200 62 L 152 54 C 144 66 132 72 125 72 C 118 72 106 66 98 54 Z"/>
+    </clipPath>
+    <!-- пальмовый лист -->
+    <g id="frond">
+      <path d="M 0 0 C 12 -15 30 -23 51 -23 C 41 -13 33 -7 25 -3 C 35 -5 45 -5 56 -3 C 44 3 27 6 13 4 C 21 8 25 12 27 17 C 13 13 5 7 0 0 Z"/>
+    </g>
+    <g id="crown">
+      <use href="#frond" transform="rotate(-160)"/>
+      <use href="#frond" transform="rotate(-120)"/>
+      <use href="#frond" transform="rotate(-80)"/>
+      <use href="#frond" transform="rotate(-40)"/>
+      <use href="#frond"/>
+      <use href="#frond" transform="rotate(40)"/>
+      <use href="#frond" transform="rotate(80)"/>
+      <use href="#frond" transform="rotate(120)"/>
+      <use href="#frond" transform="rotate(160)"/>
+    </g>
+    <!-- фламинго (стоит на лапах в точке 0,0, смотрит влево) -->
+    <g id="flamingo">
+      <g fill="none" stroke="#ff6f9f" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 5 -34 L 2 -1" stroke-width="2.8"/>
+        <path d="M 11 -33 L 16 -17 L 9 -2 L 2 -2" stroke-width="2.8"/>
+      </g>
+      <path d="M 22 -34 L 31 -29 L 22 -27 Z" fill="#e64c86"/>
+      <path d="M -21 -42 C -23 -53 -11 -59 2 -55 C 16 -51 25 -41 22 -33 C 17 -24 1 -22 -11 -26 C -19 -29 -23 -35 -21 -42 Z" fill="#ff7fa8" stroke="#c2306a" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M -5 -44 C 5 -49 15 -45 20 -36 C 12 -39 3 -38 -5 -44 Z" fill="#ffb3cc" opacity="0.85"/>
+      <path d="M -17 -46 C -29 -55 -31 -66 -22 -74 C -15 -80 -20 -88 -29 -89" fill="none" stroke="#ff7fa8" stroke-width="8.5" stroke-linecap="round"/>
+      <circle cx="-31" cy="-90" r="6.8" fill="#ff7fa8" stroke="#c2306a" stroke-width="2"/>
+      <path d="M -35 -93 L -48 -86 L -35 -83 Z" fill="#ffe3ec" stroke="#c2306a" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M -43 -89 L -48 -86 L -43 -84 Z" fill="#2b2630"/>
+      <circle cx="-32.5" cy="-91.5" r="1.4" fill="#2b2630"/>
+    </g>
+    <!-- гибискус -->
+    <g id="hibi">
+      <path d="M 0 3 C -10 5 -17 12 -18 20 C -9 16 -3 10 0 3 Z" fill="#ffffff" opacity="0.9"/>
+      <path d="M 2 3 C 10 6 15 13 16 21 C 8 17 3 11 2 3 Z" fill="#ffffff" opacity="0.9"/>
+      <g fill="#ff6f9f" stroke="#c2306a" stroke-width="1.4">
+        <ellipse cx="0" cy="-9" rx="6" ry="9"/>
+        <ellipse cx="8.5" cy="-3" rx="6" ry="9" transform="rotate(72 8.5 -3)"/>
+        <ellipse cx="5.5" cy="7" rx="6" ry="9" transform="rotate(144 5.5 7)"/>
+        <ellipse cx="-5.5" cy="7" rx="6" ry="9" transform="rotate(-144 -5.5 7)"/>
+        <ellipse cx="-8.5" cy="-3" rx="6" ry="9" transform="rotate(-72 -8.5 -3)"/>
+      </g>
+      <circle cx="0" cy="0" r="3.4" fill="#ffe066" stroke="#c2306a" stroke-width="1.2"/>
+    </g>
   </defs>
   <ellipse cx="126" cy="264" rx="92" ry="10" fill="#120c06" opacity="0.3"/>
   <!-- вешалка -->
   <path d="M 125 34 C 125 24 134 16 142 20 C 150 24 149 36 140 41" fill="none" stroke="#8b9099" stroke-width="4.5" stroke-linecap="round"/>
   <path d="M 52 62 L 125 40 L 198 62" fill="none" stroke="url(#hanger)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- рубашка -->
-  <path d="M 98 54 L 52 62 C 38 66 30 84 26 112 L 54 122 L 56 96 L 54 236 C 54 246 62 250 72 250 L 180 250 C 190 250 198 246 198 236 L 196 96 L 198 122 L 226 112 C 222 84 214 66 200 62 L 152 54 C 144 66 132 72 125 72 C 118 72 106 66 98 54 Z" fill="url(#cloth)" stroke="#0d2a19" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- рубашка: бирюзовая основа -->
+  <path d="M 98 54 L 52 62 C 38 66 30 84 26 112 L 54 122 L 56 96 L 54 236 C 54 246 62 250 72 250 L 180 250 C 190 250 198 246 198 236 L 196 96 L 198 122 L 226 112 C 222 84 214 66 200 62 L 152 54 C 144 66 132 72 125 72 C 118 72 106 66 98 54 Z" fill="url(#cloth)"/>
+  <!-- принт: белые пальмы, розовые фламинго, гибискусы -->
+  <g clip-path="url(#shirtClip)">
+    <!-- пальма слева (меньше) -->
+    <path d="M 71 200 C 74 170 79 142 80 120" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+    <use href="#crown" transform="translate(80 116) scale(0.6)" fill="#ffffff" opacity="0.95"/>
+    <!-- пальма справа (большая) -->
+    <path d="M 173 248 C 169 216 163 188 165 164" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+    <use href="#crown" transform="translate(165 158) scale(0.82)" fill="#ffffff" opacity="0.95"/>
+    <!-- фламинго -->
+    <use href="#flamingo" transform="translate(101 246) scale(0.62)"/>
+    <use href="#flamingo" transform="translate(152 247) scale(-0.52 0.52)"/>
+    <!-- гибискусы -->
+    <use href="#hibi" transform="translate(41 95) scale(1.05)"/>
+    <use href="#hibi" transform="translate(213 92) scale(1)"/>
+    <use href="#hibi" transform="translate(62 176) scale(0.82)"/>
+    <!-- складки и тени ткани -->
+    <path d="M 54 96 L 70 96 L 70 250 L 54 236 Z" fill="url(#shadeSide)" opacity="0.8"/>
+    <path d="M 196 96 L 182 96 L 182 250 L 198 236 Z" fill="url(#shadeSide)" opacity="0.65" transform="translate(378 0) scale(-1 1)"/>
+    <path d="M 84 132 C 86 170 84 206 82 240" fill="none" stroke="#043b4b" stroke-width="2.6" opacity="0.16" stroke-linecap="round"/>
+    <path d="M 150 196 C 152 214 152 230 150 244" fill="none" stroke="#043b4b" stroke-width="2.4" opacity="0.14" stroke-linecap="round"/>
+    <path d="M 102 64 C 110 76 119 83 125 84 C 131 83 140 76 148 64" fill="none" stroke="#043b4b" stroke-width="3.2" opacity="0.3" stroke-linecap="round"/>
+  </g>
+  <!-- контур рубашки -->
+  <path d="M 98 54 L 52 62 C 38 66 30 84 26 112 L 54 122 L 56 96 L 54 236 C 54 246 62 250 72 250 L 180 250 C 190 250 198 246 198 236 L 196 96 L 198 122 L 226 112 C 222 84 214 66 200 62 L 152 54 C 144 66 132 72 125 72 C 118 72 106 66 98 54 Z" fill="none" stroke="#063f4f" stroke-width="3.5" stroke-linejoin="round"/>
   <!-- воротник -->
-  <path d="M 98 54 L 125 78 L 104 86 L 88 62 Z" fill="#2a6140" stroke="#0d2a19" stroke-width="3"/>
-  <path d="M 152 54 L 125 78 L 146 86 L 162 62 Z" fill="#2a6140" stroke="#0d2a19" stroke-width="3"/>
-  <line x1="125" y1="78" x2="125" y2="246" stroke="#0d2a19" stroke-width="2.4"/>
-  <g fill="#e8dfc4" stroke="#0d2a19" stroke-width="1.2">
+  <path d="M 98 54 L 125 78 L 104 86 L 88 62 Z" fill="url(#collar)" stroke="#063f4f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 152 54 L 125 78 L 146 86 L 162 62 Z" fill="url(#collar)" stroke="#063f4f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 95 59 L 104 81 L 119 76" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.55" stroke-linecap="round"/>
+  <path d="M 155 59 L 146 81 L 131 76" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.55" stroke-linecap="round"/>
+  <!-- планка и пуговицы -->
+  <line x1="125" y1="78" x2="125" y2="246" stroke="#063f4f" stroke-width="2.4"/>
+  <line x1="127.4" y1="84" x2="127.4" y2="242" stroke="#7fe6f2" stroke-width="1.4" opacity="0.55"/>
+  <g fill="#fff4d8" stroke="#063f4f" stroke-width="1.4">
     <circle cx="125" cy="96" r="4"/>
     <circle cx="125" cy="124" r="4"/>
     <circle cx="125" cy="152" r="4"/>
     <circle cx="125" cy="180" r="4"/>
     <circle cx="125" cy="208" r="4"/>
     <circle cx="125" cy="236" r="4"/>
-  </g>
-  <!-- цветочный узор -->
-  <g fill="#f3ead2" opacity="0.92">
-    <path d="M 74 112 C 66 100 78 90 88 98 C 98 88 106 104 94 112 C 100 124 80 128 74 112 Z"/>
-    <path d="M 160 136 C 152 124 164 114 174 122 C 184 112 192 128 180 136 C 186 148 166 152 160 136 Z"/>
-    <path d="M 88 196 C 80 184 92 174 102 182 C 112 172 120 188 108 196 C 114 208 94 212 88 196 Z"/>
-    <path d="M 156 212 C 150 202 160 194 168 200 C 176 192 182 206 172 212 C 177 222 160 225 156 212 Z"/>
-    <ellipse cx="152" cy="86" rx="10" ry="5" transform="rotate(-30 152 86)"/>
-    <ellipse cx="72" cy="160" rx="10" ry="5" transform="rotate(24 72 160)"/>
-    <ellipse cx="108" cy="154" rx="9" ry="4.5" transform="rotate(-18 108 154)"/>
-    <ellipse cx="172" cy="178" rx="9" ry="4.5" transform="rotate(28 172 178)"/>
-  </g>
-  <g fill="#e9a13b">
-    <circle cx="86" cy="110" r="4.5"/>
-    <circle cx="170" cy="134" r="4.5"/>
-    <circle cx="98" cy="194" r="4.5"/>
-    <circle cx="166" cy="210" r="4.5"/>
-  </g>
-  <g fill="#d85a7a">
-    <circle cx="150" cy="166" r="4"/>
-    <circle cx="76" cy="214" r="4"/>
-    <circle cx="162" cy="96" r="3.5"/>
-    <circle cx="108" cy="124" r="3.5"/>
   </g>
 </svg>

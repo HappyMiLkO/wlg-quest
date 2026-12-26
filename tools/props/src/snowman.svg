@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300">
+  <defs>
+    <radialGradient id="snow" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#eef1f6"/>
+      <stop offset="0.85" stop-color="#cfd6e2"/>
+      <stop offset="1" stop-color="#aab3c4"/>
+    </radialGradient>
+    <linearGradient id="hat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5a4a"/>
+      <stop offset="0.5" stop-color="#d8261f"/>
+      <stop offset="1" stop-color="#8f1410"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6464"/>
+      <stop offset="0.5" stop-color="#e0262c"/>
+      <stop offset="1" stop-color="#9c1419"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="282" rx="82" ry="13" fill="#0d0a06" opacity="0.38"/>
+  <!-- нижний ком -->
+  <circle cx="120" cy="218" r="70" fill="url(#snow)" stroke="#7c879b" stroke-width="4"/>
+  <!-- средний ком -->
+  <circle cx="120" cy="140" r="52" fill="url(#snow)" stroke="#7c879b" stroke-width="4"/>
+  <!-- голова -->
+  <circle cx="120" cy="76" r="40" fill="url(#snow)" stroke="#7c879b" stroke-width="4"/>
+  <!-- глаза -->
+  <circle cx="105" cy="70" r="5" fill="#1b1d24"/>
+  <circle cx="135" cy="70" r="5" fill="#1b1d24"/>
+  <circle cx="103.5" cy="68" r="1.6" fill="#ffffff"/>
+  <circle cx="133.5" cy="68" r="1.6" fill="#ffffff"/>
+  <!-- морковка -->
+  <path d="M120 78 L154 88 L121 92 Z" fill="#ff8a1f" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>
+  <!-- улыбка из угольков -->
+  <g fill="#1b1d24">
+    <circle cx="104" cy="96" r="3"/>
+    <circle cx="112" cy="101" r="3"/>
+    <circle cx="120" cy="103" r="3"/>
+    <circle cx="128" cy="101" r="3"/>
+    <circle cx="136" cy="96" r="3"/>
+  </g>
+  <!-- шарф -->
+  <path d="M76 108 C 95 124 145 124 164 108 L 168 124 C 146 140 94 140 72 124 Z" fill="url(#scarf)" stroke="#6f0f14" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M146 128 L 164 196 L 146 204 L 132 136 Z" fill="url(#scarf)" stroke="#6f0f14" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M150 190 l12 -3 M149 176 l13 -3" stroke="#ffd9d9" stroke-width="3" opacity="0.75"/>
+  <!-- пуговицы -->
+  <g fill="#1b1d24" stroke="#000000" stroke-width="1.5">
+    <circle cx="120" cy="164" r="6"/>
+    <circle cx="120" cy="188" r="6"/>
+    <circle cx="120" cy="212" r="6"/>
+  </g>
+  <!-- ведро-шапка -->
+  <path d="M80 44 L120 8 L160 44 Z" fill="url(#hat)" stroke="#6f0f14" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="70" y="42" width="100" height="14" rx="7" fill="#ff6a5a" stroke="#6f0f14" stroke-width="3.5"/>
+  <path d="M92 36 C 100 24 108 18 114 16" fill="none" stroke="#ffd0c8" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <!-- руки-ветки -->
+  <path d="M66 160 L26 136 M26 136 L14 122 M26 136 L18 148 M174 160 L214 136 M214 136 L226 122 M214 136 L222 148" fill="none" stroke="#5b3a1e" stroke-width="6" stroke-linecap="round"/>
+</svg>

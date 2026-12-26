@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { isFound, itemsOnScreen, nextHint } from '../game/logic';
+import { ZONES } from '../game/data';
+import { isFound, itemsOnScreen, itemsWord, nextHint, roomsWord } from '../game/logic';
+import { ambienceFor, playSfx, setAmbience } from '../game/sfx';
 import type { ItemDef, Progress, ZoneDef } from '../game/types';
 import { useStageSize } from '../hooks/useStageSize';
 import { BulbIcon, CheckIcon } from './Icons';
@@ -70,14 +72,24 @@ export function ZoneView({
 
   const screen = zone.screens.find((s) => s.id === screenId) ?? zone.screens[0];
 
-  const goToScreen = useCallback((id: string) => {
-    setScreenId(id);
-    setHint((prev) => (prev && prev.screenId !== id ? null : prev));
-  }, []);
+  // Эмбиент-подложка комнаты (шум воды, гирлянд, кассеты и т. п.)
+  useEffect(() => {
+    setAmbience(ambienceFor(zone.id, screen.id));
+  }, [zone.id, screen.id]);
+
+  const goToScreen = useCallback(
+    (id: string) => {
+      if (id !== screenId) playSfx('tab');
+      setScreenId(id);
+      setHint((prev) => (prev && prev.screenId !== id ? null : prev));
+    },
+    [screenId],
+  );
 
   const handleHint = useCallback(() => {
     const h = nextHint(progress, zone.id, screenId);
     if (!h) {
+      playSfx('error');
       onToast('В этой локации всё найдено — возвращайся в квартиру.');
       return;
     }
@@ -220,7 +232,7 @@ export function ZoneView({
         >
           <div className="modal memory-modal" style={{ '--accent': zone.accent } as CSSProperties}>
             <p className="kicker">
-              Воспоминание {zone.number} из 4 · {zone.date}
+              Воспоминание {zone.number} из {ZONES.length} · {zone.date}
             </p>
             <h2 id="zone-memory-title" className="modal-title">
               {zone.title}
@@ -228,7 +240,8 @@ export function ZoneView({
             <p className="memory-label">Как это было</p>
             <blockquote className="memory-quote">{zone.memory}</blockquote>
             <p className="memory-note">
-              {zone.tagline}. Внутри — пять комнат и шесть предметов; в каждой комнате ждёт своё короткое воспоминание.
+              {zone.tagline}. Внутри — {zone.screens.length} {roomsWord(zone.screens.length)} и {zone.items.length}{' '}
+              {itemsWord(zone.items.length)}; в каждой комнате ждёт своё короткое воспоминание.
             </p>
             <div className="modal-actions">
               <button

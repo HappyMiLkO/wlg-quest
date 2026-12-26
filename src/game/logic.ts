@@ -1,5 +1,5 @@
 import { TOTAL_ITEMS, ZONES } from './data';
-import type { ItemDef, Progress, ZoneDef, ZoneId } from './types';
+import type { ItemDef, LeaderboardEntry, Progress, ZoneDef, ZoneId } from './types';
 
 export const ZONE_BY_ID: Record<ZoneId, ZoneDef> = ZONES.reduce(
   (acc, z) => {
@@ -11,16 +11,49 @@ export const ZONE_BY_ID: Record<ZoneId, ZoneDef> = ZONES.reduce(
 
 export const ZONE_IDS: ZoneId[] = ZONES.map((z) => z.id);
 
-export function createProgress(muted = false): Progress {
+export const NICK_MIN = 2;
+export const NICK_MAX = 20;
+
+export function emptyFound(): Record<ZoneId, string[]> {
+  return ZONE_IDS.reduce(
+    (acc, id) => {
+      acc[id] = [];
+      return acc;
+    },
+    {} as Record<ZoneId, string[]>,
+  );
+}
+
+export function createProgress(muted = false, nickname = ''): Progress {
   return {
-    found: { aqua: [], awards: [], meetup: [], birthday: [] },
+    found: emptyFound(),
     hints: 0,
     misses: 0,
     startedAt: null,
     finishedAt: null,
     introSeen: false,
     muted,
+    nickname: normalizeNickname(nickname),
+    submittedAt: null,
   };
+}
+
+/** Убирает управляющие символы и уголки, схлопывает пробелы, режет до 20 знаков. */
+export function normalizeNickname(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const clean = raw
+    .normalize('NFKC')
+    .replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028\u2029\ufeff]/g, ' ')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return Array.from(clean).slice(0, NICK_MAX).join('').trim();
+}
+
+export function isValidNickname(raw: unknown): boolean {
+  const nick = normalizeNickname(raw);
+  const len = Array.from(nick).length;
+  return len >= NICK_MIN && len <= NICK_MAX;
 }
 
 /** Приводит произвольные данные из localStorage к валидному Progress. */
@@ -39,6 +72,8 @@ export function normalizeProgress(raw: unknown): Progress {
   base.finishedAt = Number.isFinite(r.finishedAt) ? (r.finishedAt as number) : null;
   base.introSeen = Boolean(r.introSeen);
   base.muted = Boolean(r.muted);
+  base.nickname = normalizeNickname(r.nickname);
+  base.submittedAt = Number.isFinite(r.submittedAt) ? (r.submittedAt as number) : null;
   return base;
 }
 
@@ -141,12 +176,101 @@ export function itemsWord(n: number): string {
   return plural(n, 'предмет', 'предмета', 'предметов');
 }
 
+export function roomsWord(n: number): string {
+  return plural(n, 'комната', 'комнаты', 'комнат');
+}
+
+export function zonesWord(n: number): string {
+  return plural(n, 'локация', 'локации', 'локаций');
+}
+
+export function memoriesWord(n: number): string {
+  return plural(n, 'воспоминание', 'воспоминания', 'воспоминаний');
+}
+
+/**
+ * Итог забега для таблицы лидеров. Возвращает null, пока игра не пройдена,
+ * ник не введён или забег уже отправлялся.
+ */
+export function buildLeaderboardEntry(p: Progress, now: number): LeaderboardEntry | null {
+  if (!isGameComplete(p) || p.finishedAt === null || !isValidNickname(p.nickname)) return null;
+  const startedAt = p.startedAt ?? p.finishedAt;
+  return {
+    id: `run-${startedAt}-${p.finishedAt}`,
+    nickname: normalizeNickname(p.nickname),
+    timeMs: Math.max(0, Math.round(elapsedMs(p, Math.max(now, p.finishedAt)))),
+    hints: p.hints,
+    misses: p.misses,
+    found: Math.min(totalFound(p), TOTAL_ITEMS),
+    total: TOTAL_ITEMS,
+    date: new Date(p.finishedAt).toISOString(),
+  };
+}
+
+/** Проверка строки таблицы лидеров (приходит из localStorage или API). */
+export function sanitizeEntry(raw: unknown): LeaderboardEntry | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Partial<LeaderboardEntry>;
+  const id = typeof r.id === 'string' ? r.id.trim() : '';
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) return null;
+  if (!isValidNickname(r.nickname)) return null;
+  const timeMs = Number(r.timeMs);
+  const hints = Number(r.hints);
+  const misses = Number(r.misses);
+  if (!Number.isFinite(timeMs) || timeMs < 1000 || timeMs > 7 * 24 * 3600 * 1000) return null;
+  if (!Number.isFinite(hints) || hints < 0 || hints > 1000) return null;
+  if (!Number.isFinite(misses) || misses < 0 || misses > 100000) return null;
+  const found = Number.isFinite(Number(r.found)) ? Math.max(0, Math.floor(Number(r.found))) : TOTAL_ITEMS;
+  const total = Number.isFinite(Number(r.total)) ? Math.max(1, Math.floor(Number(r.total))) : TOTAL_ITEMS;
+  const date = typeof r.date === 'string' && !Number.isNaN(Date.parse(r.date)) ? new Date(r.date).toISOString() : new Date(0).toISOString();
+  return {
+    id,
+    nickname: normalizeNickname(r.nickname),
+    timeMs: Math.round(timeMs),
+    hints: Math.floor(hints),
+    misses: Math.floor(misses),
+    found: Math.min(found, total),
+    total,
+    date,
+    ...(r.local ? { local: true } : {}),
+  };
+}
+
+/** Сортировка таблицы: время, затем подсказки, промахи, дата, ник. */
+export function sortLeaderboard(entries: LeaderboardEntry[]): LeaderboardEntry[] {
+  return [...entries].sort(
+    (a, b) =>
+      a.timeMs - b.timeMs ||
+      a.hints - b.hints ||
+      a.misses - b.misses ||
+      Date.parse(a.date) - Date.parse(b.date) ||
+      a.nickname.localeCompare(b.nickname, 'ru'),
+  );
+}
+
+/** Склеивает записи без дублей по id (первая встреченная побеждает). */
+export function mergeLeaderboard(...lists: LeaderboardEntry[][]): LeaderboardEntry[] {
+  const seen = new Set<string>();
+  const out: LeaderboardEntry[] = [];
+  for (const list of lists) {
+    for (const raw of list) {
+      const e = sanitizeEntry(raw);
+      if (!e || seen.has(e.id)) continue;
+      seen.add(e.id);
+      out.push(e);
+    }
+  }
+  return sortLeaderboard(out);
+}
+
 export function buildShareText(p: Progress, now: number): string {
   const t = formatDuration(elapsedMs(p, now));
+  const nick = normalizeNickname(p.nickname);
+  const who = isValidNickname(nick) ? `Игрок ${nick} · ` : '';
   return [
     `Я спас(ла) эфир WELOVEGAMES! 🎮`,
-    `«WELOVEGAMES: Квартирный вопрос» — ${totalFound(p)}/${TOTAL_ITEMS} артефактов,`,
+    `${who}«WELOVEGAMES: Квартирный вопрос» — ${totalFound(p)}/${TOTAL_ITEMS} артефактов,`,
     `время: ${t}, подсказок: ${p.hints}, промахов: ${p.misses}.`,
-    `Все четыре воспоминания возвращены в WLG Universe. До эфира 30 декабря готов!`,
+    `Все ${ZONES.length} ${memoriesWord(ZONES.length)} возвращены в WLG Universe. До эфира 30 декабря готов!`,
   ].join('\n');
 }

@@ -1,29 +1,34 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { ArchiveModal } from './components/ArchiveModal';
-import { FinaleView } from './components/FinaleView';
+import { FinaleView, type SubmitState } from './components/FinaleView';
 import { HelpModal } from './components/HelpModal';
 import { HubView } from './components/HubView';
-import { BackIcon, HeartIcon, HelpIcon, SoundOffIcon, SoundOnIcon } from './components/Icons';
+import { BackIcon, HeartIcon, HelpIcon, SoundOffIcon, SoundOnIcon, TrophyIcon } from './components/Icons';
 import { IntroSlides } from './components/IntroSlides';
 import { ItemCard } from './components/ItemCard';
+import { LeaderboardModal } from './components/LeaderboardModal';
+import { NicknameModal } from './components/NicknameModal';
 import { TitleScreen } from './components/TitleScreen';
 import { Toast, type ToastData } from './components/Toast';
 import { ZoneCompleteModal } from './components/ZoneCompleteModal';
 import { ZoneView } from './components/ZoneView';
-import { HUB_IMAGE, HUB_MUSIC, MISS_LINES, TOTAL_ITEMS, ZONES } from './game/data';
+import { HUB_IMAGE, HUB_MUSIC, MISS_LINES, TITLE_MUSIC, TOTAL_ITEMS, ZONES } from './game/data';
+import { submitScore } from './game/leaderboard';
 import {
   ZONE_BY_ID,
+  buildLeaderboardEntry,
   createProgress,
   ensureStarted,
   firstUnfinishedScreen,
   foundInZone,
   isGameComplete,
+  isValidNickname,
   isZoneComplete,
   totalFound,
 } from './game/logic';
 import { playMusic, setMusicMuted } from './game/music';
-import { playSfx, setMuted } from './game/sfx';
+import { playSfx, setAmbience, setMuted } from './game/sfx';
 import { clearProgress, loadProgress, saveProgress } from './game/storage';
 import type { Progress, ZoneId } from './game/types';
 
@@ -38,7 +43,7 @@ interface ActiveItem {
 function readInitial(): { progress: Progress; hasSave: boolean } {
   const saved = loadProgress();
   if (saved) return { progress: saved, hasSave: totalFound(saved) > 0 };
-  return { progress: createProgress(), hasSave: false };
+  return { progress: createProgress(false, ''), hasSave: false };
 }
 
 export default function App() {
@@ -52,11 +57,18 @@ export default function App() {
   const [completeZone, setCompleteZone] = useState<ZoneId | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
+  const [leaderboardOpen, setLeaderboardOpen] = useState(false);
+  const [nickEditOpen, setNickEditOpen] = useState(false);
+  const [submitState, setSubmitState] = useState<SubmitState>('idle');
+  const [ownEntryId, setOwnEntryId] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastData | null>(null);
 
   const toastSeq = useRef(0);
   const missSeq = useRef(0);
   const preloadedRef = useRef(false);
+  const submitGuard = useRef(false);
+
+  const needNick = !isValidNickname(progress.nickname);
 
   // Сохранение и звук
   useEffect(() => {
@@ -68,9 +80,11 @@ export default function App() {
     setMusicMuted(progress.muted);
   }, [progress.muted]);
 
-  // Фоновая музыка: у хаба, финала и каждой локации свой нейро-трек
+  // Фоновая музыка: у титула своя оригинальная тема, у хаба и каждой локации — своя
   useEffect(() => {
-    if (view === 'hub' || view === 'finale') {
+    if (view === 'title' || view === 'intro') {
+      playMusic(TITLE_MUSIC);
+    } else if (view === 'hub' || view === 'finale') {
       playMusic(HUB_MUSIC);
     } else if (view === 'zone' && activeZone) {
       playMusic(ZONE_BY_ID[activeZone].music);
@@ -78,6 +92,12 @@ export default function App() {
       playMusic(null);
     }
   }, [view, activeZone]);
+
+  // Эмбиент хаба (в локации подложку комнаты включает ZoneView)
+  useEffect(() => {
+    if (view === 'zone') return;
+    setAmbience(view === 'hub' ? 'hum' : null);
+  }, [view]);
 
   // Предзагрузка всех сцен, как только игрок добрался до квартиры
   useEffect(() => {
@@ -102,25 +122,30 @@ export default function App() {
 
   const startNew = useCallback(() => {
     clearProgress();
-    setProgress((prev) => createProgress(prev.muted));
+    submitGuard.current = false;
+    setSubmitState('idle');
+    setOwnEntryId(null);
+    setLeaderboardOpen(false);
+    setNickEditOpen(false);
+    setProgress((prev) => createProgress(prev.muted, prev.nickname));
     setHasSave(false);
     setActiveZone(null);
     setCompleteZone(null);
     setActiveItem(null);
     setView('intro');
-    playSfx('click');
+    playSfx('open');
   }, []);
 
   const continueGame = useCallback(() => {
     setView('hub');
-    playSfx('open');
+    playSfx('click');
   }, []);
 
   const finishIntro = useCallback(() => {
     setProgress((prev) => ({ ...ensureStarted(prev, Date.now()), introSeen: true }));
     setView('hub');
     playSfx('open');
-    showToast('Нажми на одну из четырёх реликвий на столе — она откроет портал в воспоминание.');
+    showToast('Нажми на светящуюся реликвию на столе или выбери локацию ниже — она откроет портал в воспоминание.');
   }, [showToast]);
 
   const enterZone = useCallback(
@@ -129,7 +154,7 @@ export default function App() {
       setActiveZone(zoneId);
       setZoneEntryScreen(firstUnfinishedScreen(progress, zoneId));
       setView('zone');
-      playSfx('open');
+      playSfx('zone');
     },
     [progress],
   );
@@ -198,7 +223,7 @@ export default function App() {
   }, []);
 
   const handleUseHint = useCallback(() => {
-    playSfx('click');
+    playSfx('hint');
     setProgress((prev) => ({ ...ensureStarted(prev, Date.now()), hints: prev.hints + 1 }));
   }, []);
 
@@ -221,7 +246,7 @@ export default function App() {
 
   const handleEgg = useCallback(
     (text: string) => {
-      playSfx('click');
+      playSfx('egg');
       showToast(text);
     },
     [showToast],
@@ -229,15 +254,20 @@ export default function App() {
 
   const toggleMute = useCallback(() => {
     const next = !progress.muted;
+    if (next) playSfx('click');
     setMuted(next);
     setMusicMuted(next);
     setProgress((prev) => ({ ...prev, muted: next }));
-    if (next) playSfx('click');
   }, [progress.muted]);
 
   const replay = useCallback(() => {
     clearProgress();
-    setProgress((prev) => createProgress(prev.muted));
+    submitGuard.current = false;
+    setSubmitState('idle');
+    setOwnEntryId(null);
+    setLeaderboardOpen(false);
+    setNickEditOpen(false);
+    setProgress((prev) => createProgress(prev.muted, prev.nickname));
     setHasSave(false);
     setActiveZone(null);
     setActiveItem(null);
@@ -246,11 +276,69 @@ export default function App() {
     playSfx('click');
   }, []);
 
+  const saveNickname = useCallback(
+    (nickname: string) => {
+      setProgress((prev) => ({ ...prev, nickname }));
+      setNickEditOpen(false);
+      playSfx('nickname');
+      showToast(needNick ? `Добро пожаловать в WLG Universe, ${nickname}!` : `Ник изменён: ${nickname}`);
+    },
+    [needNick, showToast],
+  );
+
+  const openLeaderboard = useCallback(() => {
+    setLeaderboardOpen(true);
+    playSfx('open');
+  }, []);
+
+  const openHelp = useCallback(() => {
+    setHelpOpen(true);
+    playSfx('click');
+  }, []);
+
+  const openArchive = useCallback(() => {
+    setArchiveOpen(true);
+    playSfx('open');
+  }, []);
+
+  // После финала один раз отправляем результат в таблицу лидеров
+  useEffect(() => {
+    if (view !== 'finale') return;
+    if (!isGameComplete(progress) || progress.finishedAt === null) return;
+    if (progress.submittedAt !== null || !isValidNickname(progress.nickname)) return;
+    if (submitGuard.current) return;
+    const entry = buildLeaderboardEntry(progress, Date.now());
+    if (!entry) return;
+    submitGuard.current = true;
+    setSubmitState('sending');
+    submitScore(entry)
+      .then((res) => {
+        setSubmitState(res.source);
+        setOwnEntryId(res.entry.id);
+        setProgress((prev) => (prev.submittedAt === null ? { ...prev, submittedAt: Date.now() } : prev));
+        playSfx('submit');
+        showToast(
+          res.source === 'server'
+            ? 'Результат ушёл в общую таблицу лидеров!'
+            : 'Сервер недоступен — результат сохранён в локальной таблице этого браузера.',
+        );
+      })
+      .catch(() => {
+        submitGuard.current = false;
+        setSubmitState('idle');
+      });
+  }, [view, progress, showToast]);
+
   // Esc закрывает верхний открытый слой
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (helpOpen) {
+      if (needNick) return;
+      if (leaderboardOpen) {
+        setLeaderboardOpen(false);
+      } else if (nickEditOpen) {
+        setNickEditOpen(false);
+      } else if (helpOpen) {
         setHelpOpen(false);
       } else if (archiveOpen) {
         setArchiveOpen(false);
@@ -262,7 +350,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [helpOpen, archiveOpen, activeItem, completeZone, handleItemClose, handleExplore]);
+  }, [needNick, leaderboardOpen, nickEditOpen, helpOpen, archiveOpen, activeItem, completeZone, handleItemClose, handleExplore]);
 
   const zoneDef = activeZone ? ZONE_BY_ID[activeZone] : null;
   const itemDef = activeItem
@@ -276,10 +364,16 @@ export default function App() {
         <TitleScreen
           hasSave={hasSave}
           foundTotal={totalFound(progress)}
+          nickname={isValidNickname(progress.nickname) ? progress.nickname : ''}
           onStartNew={startNew}
           onContinue={continueGame}
-          onHelp={() => setHelpOpen(true)}
-          onArchive={() => setArchiveOpen(true)}
+          onHelp={openHelp}
+          onArchive={openArchive}
+          onLeaderboard={openLeaderboard}
+          onChangeNick={() => {
+            setNickEditOpen(true);
+            playSfx('click');
+          }}
         />
       )}
 
@@ -320,6 +414,15 @@ export default function App() {
               <button
                 type="button"
                 className="icon-btn"
+                onClick={openLeaderboard}
+                aria-label="Таблица лидеров"
+                title="Таблица лидеров"
+              >
+                <TrophyIcon />
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
                 onClick={toggleMute}
                 aria-label={progress.muted ? 'Включить звук' : 'Выключить звук'}
                 title={progress.muted ? 'Включить звук' : 'Выключить звук'}
@@ -329,7 +432,7 @@ export default function App() {
               <button
                 type="button"
                 className="icon-btn"
-                onClick={() => setHelpOpen(true)}
+                onClick={openHelp}
                 aria-label="Как играть"
                 title="Как играть"
               >
@@ -369,8 +472,10 @@ export default function App() {
         <FinaleView
           progress={progress}
           now={Date.now()}
+          submitState={submitState}
           onReplay={replay}
-          onOpenArchive={() => setArchiveOpen(true)}
+          onOpenArchive={openArchive}
+          onOpenLeaderboard={openLeaderboard}
           onToast={showToast}
         />
       )}
@@ -391,6 +496,22 @@ export default function App() {
 
       {helpOpen && <HelpModal onClose={() => setHelpOpen(false)} />}
       {archiveOpen && <ArchiveModal onClose={() => setArchiveOpen(false)} />}
+      {leaderboardOpen && !needNick && (
+        <LeaderboardModal
+          onClose={() => setLeaderboardOpen(false)}
+          nickname={progress.nickname}
+          ownId={ownEntryId}
+        />
+      )}
+      {!needNick && nickEditOpen && (
+        <NicknameModal
+          initial={progress.nickname}
+          required={false}
+          onSave={saveNickname}
+          onClose={() => setNickEditOpen(false)}
+        />
+      )}
+      {needNick && <NicknameModal initial={progress.nickname} required onSave={saveNickname} />}
 
       <Toast toast={toast} onDone={handleToastDone} />
     </div>

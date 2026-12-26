@@ -33,8 +33,9 @@ export function ArchiveModal({ onClose }: ArchiveModalProps) {
           Архив канала
         </h2>
         <p className="item-lore">
-          Все сцены игры нарисованы нейросетью по мотивам ивентов WELOVEGAMES, а здесь — настоящие кадры из открытого
-          Telegram-канала, которые стали референсами и пасхалками.
+          Все сцены игры нарисованы локальной нейросетью SDXL по мотивам ивентов WELOVEGAMES, а здесь — настоящие кадры из
+          открытого Telegram-канала, которые стали референсами и пасхалками: от аквапарка и WLG AWARDS до новогодней
+          стримхаты и ретро-министримхаты.
         </p>
         {ZONES.map((zone) => (
           <section key={zone.id} className="archive-section" style={{ '--accent': zone.accent } as CSSProperties}>

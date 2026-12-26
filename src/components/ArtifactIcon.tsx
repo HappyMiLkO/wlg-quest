@@ -6,7 +6,7 @@ interface ArtifactIconProps {
   className?: string;
 }
 
-/** Векторные «артефакты» четырёх локаций — одинаково выглядят на любой платформе. */
+/** Векторные «артефакты» шести локаций — одинаково выглядят на любой платформе. */
 export function ArtifactIcon({ zone, size = '1em', className }: ArtifactIconProps) {
   return (
     <svg
@@ -58,6 +58,26 @@ export function ArtifactIcon({ zone, size = '1em', className }: ArtifactIconProp
           <path d="M5.6 17.2c1.6 0 1.6-1.2 3.2-1.2s1.6 1.2 3.2 1.2 1.6-1.2 3.2-1.2 1.6 1.2 3.2 1.2" />
           <path d="M12 13.1V9.6" />
           <path d="M12 6.2c1 .9 1 2.2 0 3.1-.9-.9-.9-2.2 0-3.1z" fill="currentColor" />
+        </>
+      )}
+      {zone === 'stream' && (
+        <>
+          <path
+            d="M12 2.8l3.9 4.9h-2L16.8 13H7.2l2.9-5.3h-2L12 2.8z"
+            fill="currentColor"
+            fillOpacity="0.2"
+          />
+          <path d="M12 2.8l3.9 4.9h-2L16.8 13H7.2l2.9-5.3h-2L12 2.8zM12 13v5.6M9.3 20h5.4" />
+          <circle cx="12" cy="10" r=".9" fill="currentColor" stroke="none" />
+        </>
+      )}
+      {zone === 'retro' && (
+        <>
+          <rect x="3" y="5.8" width="18" height="12.4" rx="2.2" fill="currentColor" fillOpacity="0.18" />
+          <rect x="3" y="5.8" width="18" height="12.4" rx="2.2" />
+          <circle cx="8.4" cy="11.6" r="1.9" />
+          <circle cx="15.6" cy="11.6" r="1.9" />
+          <path d="M7.2 18.2l1.1-3.1h7.4l1.1 3.1" />
         </>
       )}
     </svg>

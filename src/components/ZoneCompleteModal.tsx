@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
+import { ZONES } from '../game/data';
 import type { ZoneDef } from '../game/types';
 import { ArtifactIcon } from './ArtifactIcon';
 
@@ -34,7 +35,7 @@ export function ZoneCompleteModal({ zone, allDone, onHome, onExplore, onFinale }
           <ArtifactIcon zone={zone.id} />
         </div>
         <p className="kicker">
-          Локация {zone.number} из 4 · все предметы найдены
+          Локация {zone.number} из {ZONES.length} · все предметы найдены
         </p>
         <h2 id="zone-complete-title" className="modal-title">
           {zone.complete.title}

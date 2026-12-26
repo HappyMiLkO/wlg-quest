@@ -171,7 +171,7 @@ SCENES = [
         "out": "zones/birthday/living",
         "seed": 6511,
         "prompt": (
-            "Cozy loft living room, brick wall, grey sofa, wooden staircase with wrought iron railing, "
+            "Cozy loft living room, brick wall, brown leather sofa, wooden staircase with wrought iron railing, "
             "balloons, wooden floor, warm evening light, brick wall above sofa"
         ),
     },

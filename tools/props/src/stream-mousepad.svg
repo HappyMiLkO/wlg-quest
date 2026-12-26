@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200">
+  <defs>
+    <linearGradient id="pad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#25262f"/>
+      <stop offset="0.5" stop-color="#17181e"/>
+      <stop offset="1" stop-color="#0b0b10"/>
+    </linearGradient>
+    <linearGradient id="redheart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5260"/>
+      <stop offset="0.55" stop-color="#e01f33"/>
+      <stop offset="1" stop-color="#9c0d1c"/>
+    </linearGradient>
+    <g id="ic-flake">
+      <path d="M0 -7 V 7 M-6 -3.5 L6 3.5 M-6 3.5 L6 -3.5" stroke="#f3f0ea" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="ic-star">
+      <path d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2 Z" fill="#f3f0ea"/>
+    </g>
+    <g id="ic-hat">
+      <path d="M-6 3 L0 -7 L6 3 Z" fill="#f3f0ea"/>
+      <rect x="-7" y="3" width="14" height="3.5" rx="1.7" fill="#f3f0ea"/>
+      <circle cx="0" cy="-7" r="2" fill="#f3f0ea"/>
+    </g>
+    <g id="ic-pad">
+      <rect x="-8" y="-5" width="16" height="10" rx="4.5" fill="#f3f0ea"/>
+      <circle cx="-3.5" cy="0" r="1.3" fill="#17181e"/>
+      <circle cx="3.5" cy="-1.5" r="1.3" fill="#17181e"/>
+      <circle cx="3.5" cy="1.5" r="1.3" fill="#17181e"/>
+    </g>
+    <g id="ic-mitt">
+      <path d="M-4 6 V -1 C -4 -6 2 -8 5 -4 C 8 -1 6 2 6 6 Z" fill="#f3f0ea"/>
+      <rect x="-5" y="5" width="12" height="4" rx="2" fill="#f3f0ea"/>
+    </g>
+  </defs>
+  <ellipse cx="180" cy="188" rx="172" ry="10" fill="#0d0a06" opacity="0.4"/>
+  <!-- коврик -->
+  <rect x="8" y="14" width="344" height="168" rx="22" fill="url(#pad)" stroke="#040406" stroke-width="5"/>
+  <rect x="20" y="26" width="320" height="144" rx="14" fill="none" stroke="#3a3c48" stroke-width="2" stroke-dasharray="3 7" opacity="0.7"/>
+  <!-- мелкие новогодние и игровые значки -->
+  <g opacity="0.85">
+    <use href="#ic-flake" x="44" y="44"/>
+    <use href="#ic-star" x="78" y="60"/>
+    <use href="#ic-hat" x="118" y="40"/>
+    <use href="#ic-pad" x="36" y="84"/>
+    <use href="#ic-mitt" x="70" y="100"/>
+    <use href="#ic-flake" x="42" y="128"/>
+    <use href="#ic-pad" x="74" y="152"/>
+    <use href="#ic-star" x="112" y="128"/>
+    <use href="#ic-flake" x="140" y="160"/>
+    <use href="#ic-hat" x="168" y="42"/>
+    <use href="#ic-star" x="208" y="36"/>
+    <use href="#ic-flake" x="248" y="40"/>
+    <use href="#ic-mitt" x="290" y="48"/>
+    <use href="#ic-pad" x="326" y="42"/>
+    <use href="#ic-flake" x="326" y="86"/>
+    <use href="#ic-star" x="318" y="128"/>
+    <use href="#ic-hat" x="292" y="150"/>
+    <use href="#ic-flake" x="112" y="92"/>
+  </g>
+  <!-- большое сердце-геймпад -->
+  <g transform="translate(196 56) scale(0.9)">
+    <path d="M0 78 C -22 58 -62 36 -62 2 C -62 -22 -44 -34 -26 -34 C -14 -34 -6 -28 0 -18 C 6 -28 14 -34 26 -34 C 44 -34 62 -22 62 2 C 62 36 22 58 0 78 Z" fill="url(#redheart)" stroke="#6f0711" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="26" cy="-12" r="5" fill="#6f0711" opacity="0.85"/>
+    <circle cx="40" cy="-2" r="5" fill="#6f0711" opacity="0.85"/>
+    <circle cx="26" cy="6" r="5" fill="#6f0711" opacity="0.85"/>
+    <circle cx="44" cy="-16" r="4.5" fill="#6f0711" opacity="0.85"/>
+    <path d="M-46 -8 C -42 -22 -30 -26 -18 -22" fill="none" stroke="#ff9aa4" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <!-- надпись -->
+  <text x="180" y="174" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="27" fill="#e2262e" letter-spacing="1">WELOVEGAMES</text>
+</svg>

@@ -1,4 +1,4 @@
-// Скриншоты и smoke-тест интерфейса в headless Chrome (playwright-core).
+// Скриншоты и smoke-тест интерфейса v7 в headless Chrome (playwright-core).
 // Запуск: node tools/shots.mjs [папка_для_скриншотов]
 import { chromium } from 'playwright-core';
 import http from 'node:http';
@@ -13,6 +13,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
+  '.php': 'application/json; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.jpg': 'image/jpeg',
@@ -24,8 +25,46 @@ const MIME = {
   '.json': 'application/json',
 };
 
+const mockLeaderboard = new Map();
+
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+  if (urlPath === '/api/leaderboard.php') {
+    // В статическом предпросмотре PHP нет — мини-заглушка API в памяти,
+    // повторяющая контракт public/api/leaderboard.php (GET/POST, дедуп по id).
+    const json = (status, payload) => {
+      res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify(payload));
+    };
+    if (req.method === 'POST') {
+      let body = '';
+      req.on('data', (c) => (body += c));
+      req.on('end', () => {
+        try {
+          const e = JSON.parse(body);
+          if (
+            !/^[A-Za-z0-9_-]{8,64}$/.test(String(e.id)) ||
+            typeof e.nickname !== 'string' ||
+            Array.from(e.nickname).length < 2 ||
+            !Number.isFinite(e.timeMs) ||
+            e.total !== 36 ||
+            e.found !== 36
+          ) {
+            return json(422, { ok: false, error: 'invalid_entry' });
+          }
+          if (!mockLeaderboard.has(e.id)) mockLeaderboard.set(e.id, e);
+          return json(200, { ok: true, saved: true, entry: e });
+        } catch {
+          return json(400, { ok: false, error: 'invalid_json' });
+        }
+      });
+      return;
+    }
+    const entries = [...mockLeaderboard.values()].sort(
+      (a, b) => a.timeMs - b.timeMs || a.hints - b.hints || a.misses - b.misses,
+    );
+    return json(200, { ok: true, total: entries.length, entries: entries.slice(0, 50) });
+  }
   let file = path.join(dist, urlPath === '/' ? 'index.html' : urlPath);
   if (!file.startsWith(dist)) {
     res.writeHead(403).end();
@@ -70,53 +109,50 @@ async function waitImages(page) {
   await page.waitForTimeout(350);
 }
 
-const url = 'http://127.0.0.1:4173/';
+/** Обязательное окно никнейма при входе (если ещё не сохранён). */
+async function passNickname(page, nick = 'Дед Мороз') {
+  const input = page.locator('#nick-input');
+  if ((await input.count()) === 0) return;
+  await input.fill(nick);
+  await page.getByRole('button', { name: 'Войти в квартиру' }).click();
+  await page.waitForTimeout(450);
+}
 
-// ---------------- Desktop ----------------
-{
-  const { ctx, page } = await newPage({ width: 1440, height: 900 });
-  await page.goto(url, { waitUntil: 'networkidle' });
-  await waitImages(page);
-  await shot(page, '01-title');
+/** Пролистать интро до конца (3 слайда) и войти в хаб. */
+async function finishIntro(page) {
+  for (let i = 0; i < 8; i++) {
+    const go = page.getByRole('button', { name: /Погнали/ });
+    if (await go.count()) {
+      await go.click();
+      await waitImages(page);
+      return;
+    }
+    const next = page.getByRole('button', { name: 'Далее' });
+    if ((await next.count()) === 0) break;
+    await next.click();
+    await page.waitForTimeout(200);
+  }
+  throw new Error('intro: не найдена кнопка «Погнали»');
+}
 
-  await page.getByRole('button', { name: /Начать расследование/ }).click();
-  await shot(page, '02-intro');
-  await page.getByRole('button', { name: /Погнали/ }).click().catch(async () => {
-    await page.getByRole('button', { name: 'Далее' }).click();
-    await page.getByRole('button', { name: 'Далее' }).click();
-    await page.getByRole('button', { name: /Погнали/ }).click();
-  });
+/** Войти в локацию с хаба по номеру слота и закрыть карточку воспоминания. */
+async function enterZoneFromHub(page, index) {
+  await page.locator('.museum-slot').nth(index).click();
   await waitImages(page);
-  await shot(page, '03-hub');
-
-  // Входим в первую локацию
-  await page.locator('.museum-slot').first().click();
-  await waitImages(page);
-  await shot(page, '04-zone-memory');
   await page.getByRole('button', { name: /Войти в воспоминание/ }).click();
   await waitImages(page);
-  await shot(page, '04b-zone-aqua');
+  await page.waitForTimeout(300);
+}
 
-  // Клик по первому хотспоту
-  await page.locator('.hotspot').first().click({ force: true });
-  await waitImages(page);
-  await shot(page, '05-item-card');
-  await page.getByRole('button', { name: /Забрать в коллекцию/ }).click();
-  await shot(page, '06-zone-after-item');
-
-  // Подсказка
-  await page.getByRole('button', { name: /Подсказка/ }).click();
-  await waitImages(page);
-  await shot(page, '07-hint');
-
-  // Собираем всю локацию: по комнатам
+/** Пройти текущую локацию целиком до окна завершения. */
+async function completeCurrentZone(page) {
   for (let guard = 0; guard < 40; guard++) {
-    if (await page.locator('.complete-modal').count()) break;
+    if (await page.locator('.complete-modal').count()) return;
     const hotspot = page.locator('.hotspot:not(.is-hint)').first();
     if (await hotspot.count()) {
       await hotspot.click({ force: true });
       await page.getByRole('button', { name: /Забрать в коллекцию/ }).click();
-      await page.waitForTimeout(150);
+      await page.waitForTimeout(160);
       continue;
     }
     const tabs = page.locator('.room-tab');
@@ -126,12 +162,55 @@ const url = 'http://127.0.0.1:4173/';
       const cls = (await tabs.nth(i).getAttribute('class')) || '';
       if (!cls.includes('is-done') && !cls.includes('is-active')) {
         await tabs.nth(i).click();
+        await page.waitForTimeout(200);
         moved = true;
         break;
       }
     }
     if (!moved) break;
   }
+  throw new Error('zone: окно завершения локации не появилось');
+}
+
+const url = 'http://127.0.0.1:4173/';
+
+// ---------------- Desktop ----------------
+{
+  const { ctx, page } = await newPage({ width: 1440, height: 900 });
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await waitImages(page);
+  await shot(page, '01-nickname-required');
+
+  await passNickname(page);
+  await shot(page, '01b-title');
+
+  await page.getByRole('button', { name: /Начать расследование/ }).click();
+  await shot(page, '02-intro');
+  await page.getByRole('button', { name: 'Далее' }).click();
+  await shot(page, '02b-intro-zones');
+  await page.getByRole('button', { name: 'Далее' }).click();
+  await finishIntro(page);
+  await shot(page, '03-hub');
+
+  // Локация 1 (Аквапарк): карточка воспоминания, предмет, подсказка, завершение
+  await page.locator('.museum-slot').first().click();
+  await waitImages(page);
+  await shot(page, '04-zone-memory');
+  await page.getByRole('button', { name: /Войти в воспоминание/ }).click();
+  await waitImages(page);
+  await shot(page, '04b-zone-aqua');
+
+  await page.locator('.hotspot').first().click({ force: true });
+  await waitImages(page);
+  await shot(page, '05-item-card');
+  await page.getByRole('button', { name: /Забрать в коллекцию/ }).click();
+  await shot(page, '06-zone-after-item');
+
+  await page.getByRole('button', { name: /Подсказка/ }).click();
+  await waitImages(page);
+  await shot(page, '07-hint');
+
+  await completeCurrentZone(page);
   await waitImages(page);
   await shot(page, '08-zone-complete');
 
@@ -139,7 +218,7 @@ const url = 'http://127.0.0.1:4173/';
   await waitImages(page);
   await shot(page, '09-hub-one-done');
 
-  // Пасхалка
+  // Пасхалка в хабе
   await page.locator('.hotspot').first().click({ force: true });
   await shot(page, '10-hub-egg');
 
@@ -148,10 +227,55 @@ const url = 'http://127.0.0.1:4173/';
   await shot(page, '11-help');
   await page.keyboard.press('Escape');
 
-  // Перезагрузка: прогресс сохранён
+  // Таблица лидеров (в предпросмотре без PHP — локальный fallback)
+  await page.locator('button[aria-label="Таблица лидеров"]').click();
+  await page.waitForTimeout(700);
+  await shot(page, '11b-leaderboard');
+  await page.getByRole('button', { name: 'Закрыть таблицу' }).click();
+
+  // Остальные локации: 2–4, затем новые 5 (стримхата) и 6 (ретро)
+  for (let index = 1; index <= 5; index++) {
+    await enterZoneFromHub(page, index);
+    if (index === 4) {
+      await shot(page, '12-stream-zone');
+    } else if (index === 5) {
+      await shot(page, '12-retro-zone');
+    }
+    await completeCurrentZone(page);
+    if (index === 4) await shot(page, '12b-stream-complete');
+    if (index === 5) await shot(page, '12c-retro-complete');
+    if (index < 5) {
+      await page.locator('.complete-modal .btn-primary').click();
+      await page.waitForTimeout(300);
+    }
+  }
+
+  // Финал: автоотправка в таблицу (локальный fallback в предпросмотре)
+  await page.getByRole('button', { name: 'Выйти в эфир' }).click();
+  await waitImages(page);
+  await page.waitForTimeout(900);
+  await shot(page, '13-finale');
+  await page.evaluate(() => {
+    const el = document.querySelector('.finale');
+    if (el) el.scrollTop = el.scrollHeight;
+  });
+  await shot(page, '13b-finale-bottom');
+
+  await page.locator('.finale-actions button', { hasText: 'Таблица лидеров' }).click();
+  await page.waitForTimeout(700);
+  await shot(page, '14-leaderboard-finale');
+  await page.getByRole('button', { name: 'Закрыть таблицу' }).click();
+
+  await page.locator('.finale-actions button', { hasText: 'Архивные кадры' }).click();
+  await waitImages(page);
+  await shot(page, '15-archive');
+  await page.keyboard.press('Escape');
+
+  // Перезагрузка: прогресс и ник сохранены, обязательного окна ника больше нет
   await page.reload({ waitUntil: 'networkidle' });
   await waitImages(page);
-  await shot(page, '12-title-saved');
+  await shot(page, '16-title-saved');
+  if ((await page.locator('#nick-input').count()) > 0) problems.push('nickname: обязательное окно показано повторно после сохранения');
   await ctx.close();
 }
 
@@ -160,24 +284,32 @@ const url = 'http://127.0.0.1:4173/';
   const { ctx, page } = await newPage({ width: 390, height: 844 });
   await page.goto(url, { waitUntil: 'networkidle' });
   await waitImages(page);
-  await shot(page, '20-m-title');
+  await shot(page, '20-m-nickname');
+  await passNickname(page, 'Кошка');
+  await shot(page, '21-m-title');
   await page.getByRole('button', { name: /Начать расследование/ }).click();
-  await shot(page, '20b-m-intro');
-  await page.getByRole('button', { name: 'Пропустить' }).click();
+  await shot(page, '21b-m-intro');
+  await finishIntro(page);
+  await shot(page, '22-m-hub');
+
+  await page.locator('button[aria-label="Таблица лидеров"]').click();
+  await page.waitForTimeout(700);
+  await shot(page, '23-m-leaderboard');
+  await page.getByRole('button', { name: 'Закрыть таблицу' }).click();
+
+  await page.locator('.museum-slot').nth(4).click();
   await waitImages(page);
-  await shot(page, '21-m-hub');
-  await page.locator('.museum-slot').nth(1).click();
-  await waitImages(page);
-  await shot(page, '22-m-zone-memory');
+  await shot(page, '24-m-stream-memory');
   await page.getByRole('button', { name: /Войти в воспоминание/ }).click();
   await waitImages(page);
-  await shot(page, '22b-m-zone');
+  await page.waitForTimeout(300);
+  await shot(page, '25-m-stream-zone');
   await page.locator('.hotspot').first().click({ force: true });
   await waitImages(page);
-  await shot(page, '23-m-item-card');
+  await shot(page, '26-m-item-card');
   await page.getByRole('button', { name: /Забрать в коллекцию/ }).click();
   await page.getByRole('button', { name: /Подсказка/ }).click();
-  await shot(page, '24-m-hint');
+  await shot(page, '27-m-hint');
   await ctx.close();
 }
 
@@ -186,15 +318,44 @@ const url = 'http://127.0.0.1:4173/';
   const { ctx, page } = await newPage({ width: 844, height: 390 });
   await page.goto(url, { waitUntil: 'networkidle' });
   await waitImages(page);
+  await passNickname(page);
   await page.getByRole('button', { name: /Начать расследование/ }).click();
-  await page.getByRole('button', { name: 'Пропустить' }).click();
-  await waitImages(page);
+  await finishIntro(page);
+  await page.waitForTimeout(300);
   await shot(page, '30-phone-landscape-hub');
-  await page.locator('.museum-slot').first().click();
+  await page.locator('.museum-slot').nth(5).click();
   await waitImages(page);
   await page.getByRole('button', { name: /Войти в воспоминание/ }).click();
   await waitImages(page);
+  await page.waitForTimeout(300);
   await shot(page, '31-phone-landscape-zone');
+  await ctx.close();
+}
+
+// ---------------- Арт-правки: сходка и день рождения ----------------
+{
+  const { ctx, page } = await newPage({ width: 1440, height: 900 });
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await waitImages(page);
+  await passNickname(page);
+  await page.getByRole('button', { name: /Начать расследование/ }).click();
+  await finishIntro(page);
+
+  await enterZoneFromHub(page, 2);
+  await page.locator('.room-tab', { hasText: 'Лаунж' }).click();
+  await waitImages(page);
+  await shot(page, '32-meetup-lounge');
+  await page.locator('.room-tab', { hasText: 'Главный зал' }).click();
+  await waitImages(page);
+  await shot(page, '33-meetup-hall');
+  await page.locator('button[aria-label="Вернуться в WLG Universe"]').click();
+  await waitImages(page);
+
+  await enterZoneFromHub(page, 3);
+  await shot(page, '34-birthday-living');
+  await page.locator('.room-tab', { hasText: 'Стрим-уголок' }).click();
+  await waitImages(page);
+  await shot(page, '35-birthday-stream');
   await ctx.close();
 }
 
@@ -204,6 +365,7 @@ server.close();
 if (problems.length) {
   console.log('PROBLEMS:');
   for (const p of [...new Set(problems)]) console.log(' -', p);
+  process.exitCode = 1;
 } else {
   console.log('no console/page errors');
 }

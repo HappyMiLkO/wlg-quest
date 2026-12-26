@@ -1,4 +1,4 @@
-export type ZoneId = 'aqua' | 'awards' | 'meetup' | 'birthday';
+export type ZoneId = 'aqua' | 'awards' | 'meetup' | 'birthday' | 'stream' | 'retro';
 
 /** Прямоугольник в процентах от размеров сцены (0–100). */
 export interface Rect {
@@ -37,7 +37,10 @@ export interface ArchivePhoto {
   sourceUrl: string;
 }
 
-/** Фоновая нейро-мелодия локации (фрагмент реального трека канала). */
+/**
+ * Фоновая мелодия локации: либо фрагмент реальной нейро-песни канала,
+ * либо оригинальная инструментальная тема, написанная для игры.
+ */
 export interface MusicDef {
   id: string;
   title: string;
@@ -51,7 +54,7 @@ export interface ZoneDef {
   number: number;
   music: MusicDef;
   title: string;
-  /** Короткое название для подписи портала в хаб-квартире */
+  /** Короткое название для подписи портала на рабочем месте WLG Universe */
   shortTitle: string;
   tagline: string;
   date: string;
@@ -60,7 +63,7 @@ export interface ZoneDef {
   blurb: string;
   /** Акцентный цвет локации */
   accent: string;
-  /** Кликабельная «дверь» в хаб-квартире (в процентах сцены хаба) */
+  /** Кликабельная «дверь» в хабе (в процентах сцены хаба) */
   portal: Rect;
   screens: ScreenDef[];
   items: ItemDef[];
@@ -72,11 +75,29 @@ export interface ZoneDef {
   archive: ArchivePhoto[];
 }
 
-/** Пасхалки в хаб-квартире: клик по детали интерьера показывает шутку */
+/** Пасхалки на рабочем месте WLG Universe: клик по детали показывает шутку */
 export interface HubEgg {
   id: string;
   rect: Rect;
   text: string;
+}
+
+/** Строка таблицы лидеров. */
+export interface LeaderboardEntry {
+  /** Уникальный id забега: сервер отбрасывает дубликаты. */
+  id: string;
+  nickname: string;
+  /** Время прохождения в миллисекундах. */
+  timeMs: number;
+  hints: number;
+  misses: number;
+  /** Сколько предметов собрано на момент финиша. */
+  found: number;
+  total: number;
+  /** ISO-дата финиша. */
+  date: string;
+  /** Запись есть только в этом браузере (сервер недоступен). */
+  local?: boolean;
 }
 
 export interface Progress {
@@ -87,4 +108,8 @@ export interface Progress {
   finishedAt: number | null;
   introSeen: boolean;
   muted: boolean;
+  /** Ник игрока для таблицы лидеров (пустая строка — ещё не введён). */
+  nickname: string;
+  /** Когда итог забега был отправлен (локально или на сервер), иначе null. */
+  submittedAt: number | null;
 }

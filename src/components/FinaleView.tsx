@@ -1,15 +1,26 @@
 import type { CSSProperties } from 'react';
-import { HUB_IMAGE, ZONES } from '../game/data';
-import { buildShareText, elapsedMs, formatDuration, isZoneComplete, totalFound } from '../game/logic';
+import { HUB_IMAGE, TOTAL_ITEMS, ZONES } from '../game/data';
+import {
+  buildShareText,
+  elapsedMs,
+  formatDuration,
+  isZoneComplete,
+  normalizeNickname,
+  totalFound,
+} from '../game/logic';
 import type { Progress } from '../game/types';
 import { ArtifactIcon } from './ArtifactIcon';
-import { HeartIcon } from './Icons';
+import { HeartIcon, TrophyIcon } from './Icons';
+
+export type SubmitState = 'idle' | 'sending' | 'server' | 'local';
 
 interface FinaleViewProps {
   progress: Progress;
   now: number;
+  submitState: SubmitState;
   onReplay: () => void;
   onOpenArchive: () => void;
+  onOpenLeaderboard: () => void;
   onToast: (text: string) => void;
 }
 
@@ -37,9 +48,28 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export function FinaleView({ progress, now, onReplay, onOpenArchive, onToast }: FinaleViewProps) {
+export function FinaleView({
+  progress,
+  now,
+  submitState,
+  onReplay,
+  onOpenArchive,
+  onOpenLeaderboard,
+  onToast,
+}: FinaleViewProps) {
   const found = totalFound(progress);
   const time = formatDuration(elapsedMs(progress, now));
+  const nick = normalizeNickname(progress.nickname);
+  const submitLine =
+    submitState === 'sending'
+      ? 'Отправляем результат в таблицу лидеров…'
+      : submitState === 'server'
+        ? 'Результат ушёл в общую таблицу лидеров на happymilko.site.'
+        : submitState === 'local'
+          ? 'Сервер недоступен — результат сохранён в локальной таблице этого браузера.'
+          : progress.submittedAt !== null
+            ? 'Результат этого забега уже учтён в таблице лидеров.'
+            : '';
 
   const share = async () => {
     const ok = await copyText(buildShareText(progress, Date.now()));
@@ -56,16 +86,17 @@ export function FinaleView({ progress, now, onReplay, onOpenArchive, onToast }: 
           Эфир <span>спасён!</span>
         </h1>
         <p className="finale-lead">
-          Все 24 артефакта найдены и возвращены в WLG Universe. Воспоминания снова на своих местах: аквапарк закрыт на
-          просушку, награды WLG Awards вручены, гирлянды с гавайской сходки развешаны, а торт на 14-летие канала наконец
-          можно резать. Чат требует зрелищ — и он их получит.
+          Все {TOTAL_ITEMS} артефактов найдены и возвращены в WLG Universe. Воспоминания снова на своих местах: аквапарк
+          закрыт на просушку, награды WLG Awards вручены, гирлянды с гавайской сходки развешаны, торт на 14-летие канала
+          наконец можно резать, ёлка со стримхаты наряжена, а кассета «Вперёд в прошлое» перемотана в начало. Чат требует
+          зрелищ — и он их получит.
         </p>
 
         <div className="finale-stats">
           <div className="stat">
             <small>Найдено</small>
             <b>
-              {found}/24
+              {found}/{TOTAL_ITEMS}
             </b>
           </div>
           <div className="stat">
@@ -81,6 +112,13 @@ export function FinaleView({ progress, now, onReplay, onOpenArchive, onToast }: 
             <b>{progress.misses}</b>
           </div>
         </div>
+
+        {nick && (
+          <p className="finale-player">
+            Игрок: <b>{nick}</b>
+            {submitLine ? ` · ${submitLine}` : ''}
+          </p>
+        )}
 
         <div className="finale-museum">
           {ZONES.map((zone) => {
@@ -106,6 +144,9 @@ export function FinaleView({ progress, now, onReplay, onOpenArchive, onToast }: 
         <div className="finale-actions">
           <button type="button" className="btn btn-primary btn-xl" onClick={share}>
             <HeartIcon /> Скопировать итог
+          </button>
+          <button type="button" className="btn btn-ghost btn-xl" onClick={onOpenLeaderboard}>
+            <TrophyIcon /> Таблица лидеров
           </button>
           <button type="button" className="btn btn-ghost btn-xl" onClick={onOpenArchive}>
             Архивные кадры
