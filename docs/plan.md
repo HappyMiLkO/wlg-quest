@@ -96,6 +96,35 @@
       удалена) и `node tools/live_check.mjs` на основном сайте и резервном GitHub Pages — оба без проблем.
 - [x] GitHub Pages обновлён (`deploy_gh.ps1 -SkipBuild`), git commit/push v7 в `main`.
 
+## Раунд v8: 22 фотореалистичные комнаты и правки арта (сделано)
+
+- [x] Локации ужаты до 3–4 комнат (4/4/4/3/4/3, всего 22): `aqua` — hall/bath/room/kitchen; `awards` —
+      stage/makeup/foyer/vault; `meetup` — entrance/hall/playzone/lounge; `birthday` — living/kitchen/nostalgia;
+      `stream` — hall/kitchen/bath/desk; `retro` — living/pc/shelf. Все 36 предметов сохранены (по 6 на локацию).
+- [x] `tools/artgen/scenes_v8.py`: 22 сцены + хаб (4 сцены регенерированы, 14 новых, 4 приняты; `T:\wlg_art\out8`),
+      `scenes.py` реэкспортирует v8; `data.ts` и `layout.json` пересобраны под 22 комнаты.
+- [x] 36 фотореалистичных пропсов: 33 через `generate_props.py` (`cut`/`cutw`/`photo`/`whitebg`, заливка белого фона
+      `cut_white_bg` для торта и леи) + 3 процедурных (`make_wet_glass.py` — RGBA-конденсат обычным alpha,
+      `make_mold_stain.py` — `multiply`, `make_neon_heart.py` — `screen`); `make_brevno_plaque.py` — rembg isnet
+      и розовая плашка «Я БРЕВНО».
+- [x] Исправлены неточности по аудиту: `flower-lei` (новый `cutw`), `heart-cake` (t2i `whitebg`, белый торт с
+      красным сердцем и свечой), `brevno-gingerbread` (t2i + плашка), `neon-heart` (сердце с ореолом вместо
+      квадратной рамки), `wet-monitor` (капли читаются, не `screen`), `meetup-cable` (прозрачность внутри петли),
+      `dodo-stack` опущена на стойку бара, `hawaiian-shirt` сложена на диван, `sega-cartridge` лежит плашмя на
+      журнальном столике; в `aqua/bath` одна ванна.
+- [x] Тексты `data.ts` сверены со сценами: «на раковине — банка», «среди статуэток — микрофон и ключ»,
+      «на консольном столике», рубашка на диване и провод на коробке, «белый торт с красным сердцем и одна свеча»,
+      шапка на бачке, кексик без «розовый»; исправлены hotspot/crop `ps-controller` (в пределах 100%).
+- [x] `layout.json` + `apply_layout.py`; `composite_props.py` → `T:\wlg_art\final8`; `annotate.py --sheet`;
+      `make_item_sheets.py` — просмотрены все 22 сцены и 36 кропов; `postprocess.py` → 22 JPEG в
+      `public/assets/zones/...` и `og.jpg`; 10 неиспользуемых старых сцен удалены.
+- [x] `npx tsc -b`, `npm test -- --run` (24/24), `npx vite build`, `node tools/shots.mjs` (43 скрина, без ошибок
+      консоли; проверены 32–43 и общие экраны).
+- [x] `README.md`, `docs/research.md` и `docs/plan.md` обновлены под v8 (22 комнаты, процедурные скрипты,
+      `cut_white_bg`, `make_brevno_plaque.py`).
+- [x] Деплой: `C:\Projects\site\deploy.ps1` (`happymilko.site/games/wlgquest/`) и `tools/deploy_gh.ps1` (GitHub
+      Pages); `node tools/live_check.mjs` на обоих адресах — без проблем.
+
 ## Открытые вопросы (не блокеры)
 
 - [ ] Логотип WLG и разрешение на использование ника/фото — по договорённости с каналом.

@@ -73,299 +73,299 @@
     "wet-slippers": {
       "scene": "zones/aqua/hall",
       "hotspot": [
-        59,
-        77,
-        11.5,
-        12
+        54,
+        74,
+        18,
+        20
       ],
       "crop": [
-        50,
+        48,
         68,
-        28,
+        30,
         29
       ]
     },
     "wet-monitor": {
       "scene": "zones/aqua/room",
       "hotspot": [
-        36,
-        40,
-        18,
-        21
+        36.5,
+        32.5,
+        15,
+        22
       ],
       "crop": [
-        28,
         31,
-        34,
-        36
+        26,
+        26,
+        34
       ]
     },
     "heart-mug": {
       "scene": "zones/aqua/room",
       "hotspot": [
-        23.5,
-        49.5,
-        9,
-        16.5
+        28.5,
+        44,
+        10,
+        17
       ],
       "crop": [
-        16,
-        42,
-        24,
+        23,
+        38,
+        20,
         26
       ]
     },
     "larvae-jar": {
       "scene": "zones/aqua/bath",
       "hotspot": [
-        49.5,
-        68,
-        8,
+        26,
+        38,
+        12,
         19
       ],
       "crop": [
-        42,
-        60,
-        24,
-        34
+        21,
+        32,
+        22,
+        29
       ]
     },
     "mold-stain": {
-      "scene": "zones/aqua/bedroom",
+      "scene": "zones/aqua/bath",
       "hotspot": [
-        44,
-        8,
-        12,
-        12
+        38,
+        13,
+        16,
+        23
       ],
       "crop": [
-        36,
-        0,
-        28,
-        28
+        33,
+        7,
+        26,
+        32
       ]
     },
     "english-report": {
       "scene": "zones/aqua/kitchen",
       "hotspot": [
-        23,
-        57,
-        11,
-        13
+        51,
+        66,
+        19,
+        14
       ],
       "crop": [
-        15,
-        48,
-        27,
-        30
+        45,
+        60,
+        31,
+        27
       ]
     },
     "paperclip": {
       "scene": "zones/awards/stage",
       "hotspot": [
-        46,
-        57,
-        10,
-        27
+        36,
+        42,
+        13.5,
+        31
       ],
       "crop": [
-        38,
-        48,
+        30,
+        36,
         26,
-        38
+        39
       ]
     },
     "guest-list": {
-      "scene": "zones/awards/backstage",
+      "scene": "zones/awards/foyer",
       "hotspot": [
-        62.5,
-        65,
-        11,
-        20
+        47,
+        52,
+        12,
+        21
       ],
       "crop": [
-        54,
-        56,
-        27,
-        34
+        41,
+        46,
+        24,
+        31
       ]
     },
     "cursor": {
       "scene": "zones/awards/makeup",
       "hotspot": [
-        46.5,
-        73,
-        8,
-        16
+        32,
+        69,
+        12,
+        22
       ],
       "crop": [
-        39,
-        65,
-        22,
+        26,
+        63,
+        24,
         32
       ]
     },
     "alarm-clock": {
       "scene": "zones/awards/foyer",
       "hotspot": [
-        45.5,
-        73,
-        10,
-        16
+        54.5,
+        50,
+        13,
+        24
       ],
       "crop": [
-        38,
-        65,
-        25,
-        33
+        48,
+        44,
+        26,
+        34
       ]
     },
     "microphone": {
       "scene": "zones/awards/vault",
       "hotspot": [
-        42,
-        63,
-        10,
-        26
+        36.5,
+        70,
+        11.5,
+        29
       ],
       "crop": [
-        34,
-        54,
-        26,
-        38
+        30.5,
+        64,
+        23,
+        35
       ]
     },
     "house-key": {
       "scene": "zones/awards/vault",
       "hotspot": [
-        58.5,
-        81,
-        14,
-        17
+        71,
+        83,
+        20,
+        14
       ],
       "crop": [
-        50,
-        72,
-        32,
-        28
+        65,
+        78,
+        30,
+        20
       ]
     },
     "flower-lei": {
       "scene": "zones/meetup/entrance",
       "hotspot": [
-        46,
-        15,
-        11.5,
-        14
+        42.5,
+        42,
+        20,
+        16
       ],
       "crop": [
-        39,
-        8,
-        26,
-        28
+        36.5,
+        36,
+        30,
+        27
       ]
     },
     "dodo-stack": {
       "scene": "zones/meetup/hall",
       "hotspot": [
-        70.8,
-        43.8,
-        8.6,
-        21
+        11.5,
+        38.5,
+        14,
+        22.5
       ],
       "crop": [
-        63,
-        35,
-        25,
-        38
+        5.5,
+        32.5,
+        27,
+        33
       ]
     },
     "straw-hat": {
-      "scene": "zones/meetup/stage",
+      "scene": "zones/meetup/hall",
       "hotspot": [
-        43,
-        61,
-        13.5,
-        16
+        25,
+        42,
+        15,
+        15
       ],
       "crop": [
-        35,
-        52,
-        30,
-        32
+        19,
+        36,
+        29,
+        27
       ]
     },
     "ps-controller": {
       "scene": "zones/meetup/playzone",
       "hotspot": [
-        24,
-        83,
-        12,
-        14
+        84.5,
+        66,
+        15,
+        13
       ],
       "crop": [
-        17,
-        76,
-        30,
-        24
+        78.5,
+        60,
+        21.5,
+        23
       ]
     },
     "hawaiian-shirt": {
       "scene": "zones/meetup/lounge",
       "hotspot": [
-        35.5,
-        17,
-        13,
-        27
+        54.5,
+        62,
+        19,
+        15
       ],
       "crop": [
-        28,
-        9,
-        27,
-        39
+        48.5,
+        56,
+        31,
+        26
       ]
     },
     "meetup-cable": {
       "scene": "zones/meetup/lounge",
       "hotspot": [
-        61.5,
-        54,
-        12,
-        12.5
+        79.5,
+        56,
+        19,
+        14
       ],
       "crop": [
-        54,
-        47,
-        26,
-        27
+        72.5,
+        50,
+        27,
+        26
       ]
     },
     "neon-heart": {
-      "scene": "zones/birthday/stream",
+      "scene": "zones/birthday/living",
       "hotspot": [
-        72.5,
-        6,
-        12.5,
-        17
+        35.8,
+        12,
+        14.5,
+        22
       ],
       "crop": [
-        65,
-        0,
-        27,
-        30
+        30,
+        6,
+        25,
+        32
       ]
     },
     "heart-cake": {
       "scene": "zones/birthday/kitchen",
       "hotspot": [
-        45.5,
-        62,
-        13,
-        16
+        43.5,
+        74,
+        16,
+        21
       ],
       "crop": [
-        38,
-        54,
+        37.5,
+        68,
         28,
         32
       ]
@@ -373,89 +373,89 @@
     "clown-mug": {
       "scene": "zones/birthday/kitchen",
       "hotspot": [
-        61,
-        62,
-        7.5,
+        29,
+        77,
+        11,
         17
       ],
       "crop": [
-        54,
-        54,
+        23,
+        71,
         22,
-        32
+        26
       ]
     },
     "sword-cupcake": {
-      "scene": "zones/birthday/gifts",
+      "scene": "zones/birthday/kitchen",
       "hotspot": [
-        47.5,
-        35,
-        8,
-        18
+        59,
+        77,
+        11,
+        17
       ],
       "crop": [
-        40,
-        27,
-        24,
-        32
+        53,
+        71,
+        22,
+        26
       ]
     },
     "fanart-frame": {
       "scene": "zones/birthday/living",
       "hotspot": [
-        58.7,
-        59.5,
-        8.3,
-        15.6
+        49.5,
+        47,
+        13,
+        30
       ],
       "crop": [
-        52,
-        53,
-        22,
-        27
+        43,
+        41,
+        26,
+        37
       ]
     },
     "old-photo": {
       "scene": "zones/birthday/nostalgia",
       "hotspot": [
-        66.5,
-        55,
-        13,
+        48.5,
+        57,
+        11.5,
         17
       ],
       "crop": [
-        59,
-        47,
-        28,
-        33
+        42.5,
+        51,
+        23,
+        26
       ]
     },
     "snowman": {
       "scene": "zones/stream/hall",
       "hotspot": [
-        41,
-        72.5,
-        11,
-        19
+        37.5,
+        71,
+        14.5,
+        24
       ],
       "crop": [
-        32,
-        66,
-        28,
+        31,
+        65,
+        27,
         32
       ]
     },
     "heart-ornament": {
-      "scene": "zones/stream/living",
+      "scene": "zones/stream/hall",
       "hotspot": [
-        74.8,
-        40.6,
-        10.4,
-        13
+        77,
+        35,
+        12,
+        17
       ],
       "crop": [
-        66,
-        34,
+        71,
+        29,
         24,
         28
       ]
@@ -463,151 +463,151 @@
     "brevno-gingerbread": {
       "scene": "zones/stream/kitchen",
       "hotspot": [
-        64,
+        34.5,
         78.5,
-        16,
-        20.5
+        19,
+        19
       ],
       "crop": [
-        58,
-        70,
-        28,
+        28.5,
+        72,
+        31,
         28
       ]
     },
     "cutlery-tray": {
       "scene": "zones/stream/kitchen",
       "hotspot": [
-        25,
-        82.5,
-        30,
-        17
+        1.5,
+        79.5,
+        26,
+        19
       ],
       "crop": [
-        20,
-        76,
+        0,
+        73.5,
         32,
-        24
+        26.5
       ]
     },
     "knit-hat": {
       "scene": "zones/stream/bath",
       "hotspot": [
-        67.5,
-        32.5,
-        15.5,
-        18
+        14.5,
+        34.5,
+        20,
+        17
       ],
       "crop": [
-        61,
-        25,
-        28,
-        30
+        8.5,
+        28.5,
+        32,
+        28
       ]
     },
     "stream-mousepad": {
       "scene": "zones/stream/desk",
       "hotspot": [
-        81,
-        80.2,
-        13,
-        8.2
+        62,
+        83,
+        24,
+        13
       ],
       "crop": [
-        75,
-        72,
-        24,
+        55,
+        77,
+        36,
         22
       ]
     },
     "sega-cartridge": {
       "scene": "zones/retro/living",
       "hotspot": [
-        44.5,
-        51,
-        14,
-        18.5
+        31,
+        61,
+        12.5,
+        14.5
       ],
       "crop": [
-        38,
-        45,
-        27,
-        30
+        25,
+        55,
+        24.5,
+        26.5
       ]
     },
     "diablo-hellfire": {
       "scene": "zones/retro/pc",
       "hotspot": [
-        0.3,
-        41.5,
-        12.5,
-        32
+        24.5,
+        58.5,
+        18,
+        29
       ],
       "crop": [
-        0,
-        40,
-        23,
-        36
+        18.5,
+        52.5,
+        30,
+        37
       ]
     },
     "striped-elephant": {
-      "scene": "zones/retro/kitchen",
+      "scene": "zones/retro/shelf",
       "hotspot": [
-        48,
-        66.5,
-        15.5,
-        16.5
+        33.5,
+        59,
+        15,
+        15
       ],
       "crop": [
-        42,
-        60,
-        28,
-        28
+        27.5,
+        53,
+        27,
+        27
       ]
     },
     "nosferatu-candle": {
-      "scene": "zones/retro/night",
+      "scene": "zones/retro/living",
       "hotspot": [
-        23.8,
-        56,
-        8.8,
-        23
+        45.5,
+        49.5,
+        10.5,
+        25
       ],
       "crop": [
-        17,
-        50,
+        39.5,
+        43.5,
         22,
-        32
+        34
       ]
     },
     "neverhood-clayman": {
       "scene": "zones/retro/shelf",
       "hotspot": [
-        51,
-        1.5,
-        8.5,
-        19
+        18,
+        41,
+        11.5,
+        21
       ],
       "crop": [
-        43,
-        0,
-        24,
-        27
+        12,
+        35,
+        23,
+        30
       ]
     },
     "kyrandia-book": {
       "scene": "zones/retro/shelf",
       "hotspot": [
-        85.2,
-        43.8,
-        10.6,
-        16.5
+        36.5,
+        20,
+        12.5,
+        18
       ],
       "crop": [
-        75,
-        37,
-        25,
-        28
+        30.5,
+        14,
+        24.5,
+        29
       ]
     }
   },
@@ -616,350 +616,683 @@
       "scene": "zones/aqua/hall",
       "src": "wet-slippers",
       "rect": [
-        58,
-        77,
-        13,
-        12
+        55.5,
+        77.5,
+        15,
+        13
+      ],
+      "shadow": [
+        5,
+        7,
+        9,
+        0.45
+      ],
+      "brightness": 0.9,
+      "saturation": 0.85,
+      "tint": [
+        0.92,
+        0.96,
+        1
       ]
     },
     "larvae-jar": {
       "scene": "zones/aqua/bath",
       "src": "larvae-jar",
       "rect": [
-        50,
-        69,
-        7,
-        17
+        29.7,
+        42.5,
+        5.5,
+        12.5
+      ],
+      "shadow": [
+        3,
+        4,
+        5,
+        0.35
       ]
+    },
+    "mold-stain": {
+      "scene": "zones/aqua/bath",
+      "src": "mold-stain",
+      "rect": [
+        40.5,
+        16,
+        11,
+        17
+      ],
+      "blend": "multiply",
+      "soft": 2.0,
+      "opacity": 0.9,
+      "brightness": 0.95,
+      "saturation": 0.85
     },
     "heart-mug": {
       "scene": "zones/aqua/room",
       "src": "heart-mug",
       "rect": [
-        24,
-        50,
-        9,
-        16
+        30.5,
+        46.5,
+        5.5,
+        12
+      ],
+      "shadow": [
+        3,
+        4,
+        5,
+        0.42
+      ],
+      "brightness": 0.82,
+      "tint": [
+        0.88,
+        0.92,
+        0.97
       ]
     },
-    "mold-stain": {
-      "scene": "zones/aqua/bedroom",
-      "src": "mold-stain",
+    "wet-monitor-wet": {
+      "scene": "zones/aqua/room",
+      "src": "wet-glass",
       "rect": [
-        44,
-        8,
-        12,
-        12
-      ]
+        39.2,
+        35.3,
+        11.6,
+        17.4
+      ],
+      "opacity": 0.95,
+      "soft": 0.4
     },
     "english-report": {
       "scene": "zones/aqua/kitchen",
       "src": "english-report",
       "rect": [
-        22,
-        57,
-        13,
-        14
+        53,
+        68,
+        15,
+        13
+      ],
+      "squash": 0.5,
+      "shadow": [
+        3,
+        3,
+        5,
+        0.35
+      ],
+      "brightness": 0.9,
+      "saturation": 0.8,
+      "tint": [
+        1,
+        0.97,
+        0.9
       ]
     },
     "paperclip-award": {
       "scene": "zones/awards/stage",
       "src": "paperclip-award",
       "rect": [
-        46,
-        58,
-        9,
-        25
+        38.5,
+        45,
+        8.5,
+        26
+      ],
+      "shadow": [
+        5,
+        4,
+        8,
+        0.5
       ]
     },
     "guest-list": {
-      "scene": "zones/awards/backstage",
+      "scene": "zones/awards/foyer",
       "src": "guest-list",
       "rect": [
-        63,
-        66,
-        10,
-        18
-      ]
+        49.5,
+        55.5,
+        7,
+        15.5
+      ],
+      "shadow": [
+        4,
+        2,
+        5,
+        0.4
+      ],
+      "rotate": -2
     },
     "cursor": {
       "scene": "zones/awards/makeup",
       "src": "cursor",
       "rect": [
-        47,
-        74,
+        34.5,
+        72,
         7,
-        15
+        16
+      ],
+      "shadow": [
+        4,
+        3,
+        6,
+        0.4
       ]
     },
     "alarm-clock": {
       "scene": "zones/awards/foyer",
       "src": "alarm-clock",
       "rect": [
-        46,
-        74,
-        9,
-        14
+        57,
+        53,
+        7.5,
+        18
+      ],
+      "shadow": [
+        5,
+        4,
+        7,
+        0.45
       ]
     },
     "mic-award": {
       "scene": "zones/awards/vault",
       "src": "mic-award",
       "rect": [
-        42,
-        64,
-        10,
+        39,
+        72,
+        6.5,
         24
+      ],
+      "shadow": [
+        4,
+        4,
+        6,
+        0.45
       ]
     },
     "house-key": {
       "scene": "zones/awards/vault",
       "src": "house-key",
       "rect": [
-        57,
-        82,
-        16,
-        15
+        77,
+        87,
+        12,
+        9
+      ],
+      "squash": 0.5,
+      "shadow": [
+        3,
+        2,
+        4,
+        0.4
       ]
     },
     "flower-lei": {
       "scene": "zones/meetup/entrance",
       "src": "flower-lei",
       "rect": [
-        46,
-        16,
-        11,
-        12
+        41.5,
+        43.5,
+        23,
+        13
+      ],
+      "squash": 0.6,
+      "shadow": [
+        4,
+        4,
+        6,
+        0.38
       ]
     },
     "dodo-stack": {
       "scene": "zones/meetup/hall",
       "src": "dodo-stack",
       "rect": [
-        71,
-        43,
+        13.5,
+        39.5,
+        10,
+        21
+      ],
+      "shadow": [
+        6,
+        5,
         8,
-        24
-      ]
+        0.5
+      ],
+      "brightness": 0.95
     },
     "straw-hat": {
-      "scene": "zones/meetup/stage",
+      "scene": "zones/meetup/hall",
       "src": "straw-hat",
       "rect": [
-        43,
-        62,
-        13,
-        14
+        27,
+        45,
+        11,
+        10
+      ],
+      "squash": 0.8,
+      "shadow": [
+        5,
+        5,
+        7,
+        0.42
       ]
     },
     "ps-controller": {
       "scene": "zones/meetup/playzone",
       "src": "ps-controller",
       "rect": [
-        24,
-        84,
-        12,
-        12
+        87,
+        69,
+        11,
+        9
+      ],
+      "squash": 0.55,
+      "rotate": -4,
+      "shadow": [
+        4,
+        4,
+        6,
+        0.4
       ]
     },
     "hawaiian-shirt": {
       "scene": "zones/meetup/lounge",
       "src": "hawaiian-shirt",
       "rect": [
-        36,
-        18,
-        12,
-        25
+        55.5,
+        63.5,
+        13,
+        10
+      ],
+      "squash": 0.5,
+      "rotate": -3,
+      "shadow": [
+        4,
+        5,
+        7,
+        0.45
       ]
     },
     "meetup-cable": {
       "scene": "zones/meetup/lounge",
       "src": "meetup-cable",
       "rect": [
-        62,
-        55,
-        11,
-        11
+        82,
+        59,
+        14,
+        10
+      ],
+      "squash": 0.5,
+      "shadow": [
+        5,
+        4,
+        6,
+        0.4
       ]
     },
     "neon-heart": {
-      "scene": "zones/birthday/stream",
+      "scene": "zones/birthday/living",
       "src": "neon-heart",
       "rect": [
-        71,
-        6,
-        15,
-        16.5
-      ]
+        34.5,
+        12.5,
+        17,
+        21
+      ],
+      "blend": "screen",
+      "opacity": 0.95,
+      "soft": 1.0
     },
     "heart-cake": {
       "scene": "zones/birthday/kitchen",
       "src": "heart-cake",
       "rect": [
-        44,
-        63,
-        12,
-        14
-      ]
+        39,
+        77.5,
+        18,
+        17
+      ],
+      "shadow": [
+        5,
+        4,
+        7,
+        0.42
+      ],
+      "brightness": 0.95,
+      "saturation": 0.9
     },
     "clown-mug": {
       "scene": "zones/birthday/kitchen",
       "src": "clown-mug",
       "rect": [
-        61,
-        63,
-        7,
-        15
+        31.5,
+        79,
+        6.5,
+        13
+      ],
+      "shadow": [
+        4,
+        4,
+        6,
+        0.45
+      ],
+      "brightness": 0.9,
+      "saturation": 0.85,
+      "tint": [
+        1,
+        0.95,
+        0.86
       ]
     },
     "sword-cupcake": {
-      "scene": "zones/birthday/gifts",
+      "scene": "zones/birthday/kitchen",
       "src": "sword-cupcake",
       "rect": [
-        48,
-        36,
-        7,
-        16
+        61,
+        79.5,
+        6,
+        12.5
+      ],
+      "shadow": [
+        4,
+        4,
+        6,
+        0.45
+      ],
+      "brightness": 0.88,
+      "saturation": 0.82,
+      "tint": [
+        1,
+        0.94,
+        0.85
       ]
     },
     "fanart-frame": {
       "scene": "zones/birthday/living",
       "src": "fanart-frame",
       "rect": [
-        58.8,
-        59,
-        8.2,
-        16.8
-      ]
+        52,
+        50,
+        7.5,
+        24
+      ],
+      "shadow": [
+        4,
+        3,
+        6,
+        0.42
+      ],
+      "brightness": 0.95
     },
     "old-photo": {
       "scene": "zones/birthday/nostalgia",
       "src": "old-photo",
       "rect": [
-        67,
-        56,
-        12,
-        15
+        51,
+        60,
+        6.5,
+        14
+      ],
+      "shadow": [
+        4,
+        3,
+        6,
+        0.45
       ]
     },
     "snowman": {
       "scene": "zones/stream/hall",
       "src": "snowman",
       "rect": [
-        41.5,
-        73.5,
-        10,
-        17.5
+        40,
+        74,
+        9.5,
+        19
+      ],
+      "shadow": [
+        5,
+        5,
+        8,
+        0.4
+      ],
+      "brightness": 0.88,
+      "saturation": 0.86,
+      "tint": [
+        1,
+        0.95,
+        0.86
       ]
     },
     "heart-ornament": {
-      "scene": "zones/stream/living",
+      "scene": "zones/stream/hall",
       "src": "heart-ornament",
       "rect": [
-        75.5,
-        41.5,
-        9,
+        79.5,
+        38,
+        7,
         11
+      ],
+      "shadow": [
+        3,
+        3,
+        5,
+        0.35
+      ],
+      "brightness": 0.88,
+      "saturation": 0.88,
+      "tint": [
+        1,
+        0.93,
+        0.85
       ]
     },
     "brevno-gingerbread": {
       "scene": "zones/stream/kitchen",
       "src": "brevno-gingerbread",
       "rect": [
-        64.8,
-        79.4,
+        37,
+        81.5,
         14,
-        18.4
-      ]
+        16
+      ],
+      "squash": 0.5,
+      "shadow": [
+        4,
+        4,
+        6,
+        0.4
+      ],
+      "brightness": 0.86,
+      "saturation": 0.78,
+      "tint": [
+        1,
+        0.94,
+        0.84
+      ],
+      "soft": 0.3
     },
     "cutlery-tray": {
       "scene": "zones/stream/kitchen",
       "src": "cutlery-tray",
       "rect": [
-        26,
-        83.5,
-        28,
-        16
-      ]
+        4,
+        82,
+        21,
+        17
+      ],
+      "squash": 0.5,
+      "shadow": [
+        4,
+        4,
+        6,
+        0.4
+      ],
+      "brightness": 0.86,
+      "saturation": 0.8,
+      "tint": [
+        1,
+        0.94,
+        0.84
+      ],
+      "soft": 0.3
     },
     "knit-hat": {
       "scene": "zones/stream/bath",
       "src": "knit-hat",
       "rect": [
-        68.5,
-        33.5,
-        14,
-        16.5
+        16.5,
+        36.5,
+        15,
+        13
+      ],
+      "squash": 0.65,
+      "shadow": [
+        3,
+        5,
+        6,
+        0.45
       ]
     },
     "stream-mousepad": {
       "scene": "zones/stream/desk",
       "src": "stream-mousepad",
       "rect": [
-        81.2,
-        79.6,
-        13.6,
-        8.4
+        65.5,
+        85.5,
+        18,
+        11
+      ],
+      "squash": 0.45,
+      "shadow": [
+        2,
+        3,
+        4,
+        0.35
+      ],
+      "brightness": 0.92,
+      "saturation": 0.85,
+      "tint": [
+        1,
+        0.95,
+        0.88
       ]
     },
     "sega-cartridge": {
       "scene": "zones/retro/living",
       "src": "sega-cartridge",
       "rect": [
-        45.5,
-        52.5,
-        12.5,
-        16.5
+        31.5,
+        62,
+        11,
+        12
+      ],
+      "squash": 0.42,
+      "rotate": 3,
+      "shadow": [
+        4,
+        4,
+        6,
+        0.45
       ]
     },
     "diablo-hellfire": {
       "scene": "zones/retro/pc",
       "src": "diablo-hellfire",
       "rect": [
-        0.8,
-        43,
-        11,
-        33
-      ]
+        27,
+        61.5,
+        13,
+        23.5
+      ],
+      "shadow": [
+        5,
+        4,
+        7,
+        0.45
+      ],
+      "brightness": 0.9,
+      "saturation": 0.85
     },
     "striped-elephant": {
-      "scene": "zones/retro/kitchen",
+      "scene": "zones/retro/shelf",
       "src": "striped-elephant",
       "rect": [
-        49,
-        68,
-        14,
-        15
+        36.5,
+        62,
+        8.5,
+        9.5
+      ],
+      "shadow": [
+        4,
+        3,
+        5,
+        0.42
+      ],
+      "brightness": 0.88,
+      "saturation": 0.88,
+      "tint": [
+        1,
+        0.94,
+        0.86
       ]
     },
     "nosferatu-candle": {
-      "scene": "zones/retro/night",
+      "scene": "zones/retro/living",
       "src": "nosferatu-candle",
       "rect": [
-        24.5,
-        57.5,
-        7,
-        21.5
-      ]
+        48,
+        53,
+        5.5,
+        19
+      ],
+      "shadow": [
+        4,
+        3,
+        6,
+        0.4
+      ],
+      "brightness": 0.95
     },
     "neverhood-clayman": {
       "scene": "zones/retro/shelf",
       "src": "neverhood-clayman",
       "rect": [
-        50,
-        2.5,
-        10,
-        17.5
+        20.5,
+        44,
+        6.5,
+        15.5
+      ],
+      "shadow": [
+        4,
+        3,
+        5,
+        0.45
+      ],
+      "brightness": 0.82,
+      "saturation": 0.85,
+      "tint": [
+        1,
+        0.93,
+        0.84
       ]
     },
     "kyrandia-book": {
       "scene": "zones/retro/shelf",
       "src": "kyrandia-book",
       "rect": [
-        86,
-        45,
-        9,
-        14.5
+        39.5,
+        22.7,
+        6.5,
+        12
+      ],
+      "shadow": [
+        3,
+        3,
+        5,
+        0.45
+      ],
+      "brightness": 0.8,
+      "saturation": 0.78,
+      "tint": [
+        1,
+        0.92,
+        0.85
       ]
     }
   }

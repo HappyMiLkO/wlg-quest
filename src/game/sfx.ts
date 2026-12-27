@@ -38,12 +38,12 @@ export function ambienceFor(zoneId: ZoneId | 'hub' | null, screenId?: string | n
     case 'birthday':
       return 'crackle';
     case 'stream':
-      if (screenId === 'living' || screenId === 'kitchen') return 'fire';
+      if (screenId === 'hall' || screenId === 'kitchen' || screenId === 'desk') return 'fire';
       if (screenId === 'bath') return 'water';
       return 'crackle';
     case 'retro':
       if (screenId === 'pc') return 'hum';
-      if (screenId === 'night') return 'crackle';
+      if (screenId === 'living') return 'crackle';
       return 'tape';
     default:
       return null;

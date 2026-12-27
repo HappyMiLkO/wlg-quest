@@ -40,15 +40,16 @@ function completeGame(): Progress {
   return p;
 }
 
-describe('контент игры v7', () => {
-  it('6 локаций, по 5 экранов и 6 предметов, всего 30 экранов и 36 предметов', () => {
+describe('контент игры v8', () => {
+  it('6 локаций, по 3–4 комнаты и 6 предметов, всего 22 комнаты и 36 предметов', () => {
     expect(ZONES).toHaveLength(6);
-    expect(TOTAL_SCREENS).toBe(30);
+    expect(TOTAL_SCREENS).toBe(22);
     expect(TOTAL_ITEMS).toBe(36);
     expect(new Set(ZONES.map((z) => z.id)).size).toBe(6);
     expect(ZONES.map((z) => z.number)).toEqual([1, 2, 3, 4, 5, 6]);
     for (const zone of ZONES) {
-      expect(zone.screens).toHaveLength(5);
+      expect(zone.screens.length).toBeGreaterThanOrEqual(3);
+      expect(zone.screens.length).toBeLessThanOrEqual(4);
       expect(zone.items).toHaveLength(6);
       expect(zone.archive.length).toBeGreaterThan(0);
       expect(zone.memory.length).toBeGreaterThan(40);
@@ -61,10 +62,10 @@ describe('контент игры v7', () => {
     const retro = ZONES.find((z) => z.id === 'retro')!;
     expect(stream.title).toContain('В гостях у деда');
     expect(stream.date).toContain('10–14 декабря 2025');
-    expect(stream.screens.map((s) => s.id)).toEqual(['hall', 'living', 'kitchen', 'bath', 'desk']);
+    expect(stream.screens.map((s) => s.id)).toEqual(['hall', 'kitchen', 'bath', 'desk']);
     expect(retro.title).toContain('Вперёд в прошлое');
     expect(retro.date).toContain('2–11 января 2026');
-    expect(retro.screens.map((s) => s.id)).toEqual(['living', 'pc', 'kitchen', 'night', 'shelf']);
+    expect(retro.screens.map((s) => s.id)).toEqual(['living', 'pc', 'shelf']);
   });
 
   it('у хаба, титула и каждой локации свой включённый в сборку музыкальный трек', () => {
@@ -225,8 +226,8 @@ describe('подсказки', () => {
   it('firstUnfinishedScreen открывает комнату с ненайденным предметом', () => {
     const p = createProgress();
     expect(firstUnfinishedScreen(p, 'birthday')).toBe('living');
-    p.found.birthday = ['fanart-frame', 'heart-cake', 'clown-mug'];
-    expect(firstUnfinishedScreen(p, 'birthday')).toBe('gifts');
+    p.found.birthday = ['fanart-frame', 'neon-heart', 'heart-cake', 'clown-mug', 'sword-cupcake'];
+    expect(firstUnfinishedScreen(p, 'birthday')).toBe('nostalgia');
     for (const id of ZONE_IDS) p.found[id] = ZONES.find((z) => z.id === id)!.items.map((i) => i.id);
     expect(firstUnfinishedScreen(p, 'birthday')).toBe('living');
   });

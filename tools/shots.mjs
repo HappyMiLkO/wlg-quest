@@ -332,7 +332,7 @@ const url = 'http://127.0.0.1:4173/';
   await ctx.close();
 }
 
-// ---------------- Арт-правки: сходка и день рождения ----------------
+// ---------------- Арт-правки v8: 3–4 комнаты, реалистичные предметы ----------------
 {
   const { ctx, page } = await newPage({ width: 1440, height: 900 });
   await page.goto(url, { waitUntil: 'networkidle' });
@@ -341,21 +341,59 @@ const url = 'http://127.0.0.1:4173/';
   await page.getByRole('button', { name: /Начать расследование/ }).click();
   await finishIntro(page);
 
+  await enterZoneFromHub(page, 0);
+  await page.locator('.room-tab', { hasText: 'Ванная' }).click();
+  await waitImages(page);
+  await shot(page, '32-aqua-bath');
+  await page.locator('.room-tab', { hasText: 'Комната' }).click();
+  await waitImages(page);
+  await shot(page, '33-aqua-room');
+  await page.locator('button[aria-label="Вернуться в WLG Universe"]').click();
+  await waitImages(page);
+
+  await enterZoneFromHub(page, 1);
+  await page.locator('.room-tab', { hasText: 'Фойе' }).click();
+  await waitImages(page);
+  await shot(page, '34-awards-foyer');
+  await page.locator('.room-tab', { hasText: 'Склад наград' }).click();
+  await waitImages(page);
+  await shot(page, '35-awards-vault');
+  await page.locator('button[aria-label="Вернуться в WLG Universe"]').click();
+  await waitImages(page);
+
   await enterZoneFromHub(page, 2);
   await page.locator('.room-tab', { hasText: 'Лаунж' }).click();
   await waitImages(page);
-  await shot(page, '32-meetup-lounge');
+  await shot(page, '36-meetup-lounge');
   await page.locator('.room-tab', { hasText: 'Главный зал' }).click();
   await waitImages(page);
-  await shot(page, '33-meetup-hall');
+  await shot(page, '37-meetup-hall');
   await page.locator('button[aria-label="Вернуться в WLG Universe"]').click();
   await waitImages(page);
 
   await enterZoneFromHub(page, 3);
-  await shot(page, '34-birthday-living');
+  await shot(page, '38-birthday-living');
+  await page.locator('.room-tab', { hasText: 'Праздничный стол' }).click();
+  await waitImages(page);
+  await shot(page, '39-birthday-kitchen');
+  await page.locator('button[aria-label="Вернуться в WLG Universe"]').click();
+  await waitImages(page);
+
+  await enterZoneFromHub(page, 4);
+  await page.locator('.room-tab', { hasText: 'Санузел' }).click();
+  await waitImages(page);
+  await shot(page, '40-stream-bath');
   await page.locator('.room-tab', { hasText: 'Стрим-уголок' }).click();
   await waitImages(page);
-  await shot(page, '35-birthday-stream');
+  await shot(page, '41-stream-desk');
+  await page.locator('button[aria-label="Вернуться в WLG Universe"]').click();
+  await waitImages(page);
+
+  await enterZoneFromHub(page, 5);
+  await shot(page, '42-retro-living');
+  await page.locator('.room-tab', { hasText: 'Библиотека' }).click();
+  await waitImages(page);
+  await shot(page, '43-retro-shelf');
   await ctx.close();
 }
 

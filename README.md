@@ -6,14 +6,14 @@
 
 | № | Локация | Дата | Экранов | Предметов | Артефакт |
 |---|---------|------|---------|-----------|----------|
-| 1 | «Открытие нового аквапарка» | 29.07.2025 | 5 | 6 | Пропуск в «Новый аквапарк» |
-| 2 | WLG AWARDS 2026 | 19.12.2026 | 5 | 6 | Место в списке 67 гостей |
-| 3 | Гавайская сходка | 02.08.2026 | 5 | 6 | Цветок в петлицу |
-| 4 | День рождения канала (14 лет) | 26.05.2026 | 5 | 6 | Право задуть свечу |
-| 5 | Новогодняя стримхата «В гостях у деда» | 10–14.12.2025 | 5 | 6 | Гирлянда со стримхаты |
-| 6 | Ретро-министримхата «Вперёд в прошлое» | 2–11.01.2026 | 5 | 6 | Кассета «Вперёд в прошлое» |
+| 1 | «Открытие нового аквапарка» | 29.07.2025 | 4 | 6 | Пропуск в «Новый аквапарк» |
+| 2 | WLG AWARDS 2026 | 19.12.2026 | 4 | 6 | Место в списке 67 гостей |
+| 3 | Гавайская сходка | 02.08.2026 | 4 | 6 | Цветок в петлицу |
+| 4 | День рождения канала (14 лет) | 26.05.2026 | 3 | 6 | Право задуть свечу |
+| 5 | Новогодняя стримхата «В гостях у деда» | 10–14.12.2025 | 4 | 6 | Гирлянда со стримхаты |
+| 6 | Ретро-министримхата «Вперёд в прошлое» | 2–11.01.2026 | 3 | 6 | Кассета «Вперёд в прошлое» |
 
-Итого **6 локаций, 30 экранов и 36 предметов** (по 5 комнат и 6 предметов на локацию), 5 пасхалок на рабочем месте из WLG Universe, воспоминания при входе в каждую локацию и в каждой комнате, музей артефактов, архивные кадры из Telegram-канала (реальные фото — как пасхалки рядом с ИИ-сценами), таблица лидеров с ником игрока и разнообразный звук. Все предметы, цитаты и воспоминания — из открытых источников, разбор со ссылками на посты — в [`docs/research.md`](docs/research.md).
+Итого **6 локаций, 22 комнаты и 36 предметов** (по 3–4 комнаты и 6 предметов на локацию), 5 пасхалок на рабочем месте из WLG Universe, воспоминания при входе в каждую локацию и в каждой комнате, музей артефактов, архивные кадры из Telegram-канала (реальные фото — как пасхалки рядом с ИИ-сценами), таблица лидеров с ником игрока и разнообразный звук. Все предметы, цитаты и воспоминания — из открытых источников, разбор со ссылками на посты — в [`docs/research.md`](docs/research.md).
 
 ## Как играть
 
@@ -43,7 +43,7 @@ npm run preview    # предпросмотр собранной версии
 ```
 index.html                       точка входа, meta/OG-теги (6 локаций, 36 предметов)
 public/assets/hub.jpg            хаб — реальное рабочее место WLG Universe (пост 39531)
-public/assets/zones/...          30 сцен (6 локаций × 5 комнат)
+public/assets/zones/...          22 сцены (6 локаций × 3–4 комнаты)
 public/assets/music/...          8 треков: 5 фрагментов нейро-песен канала + 3 оригинальные темы (mp3)
 public/assets/archive/...        реальные фото из Telegram для пасхалок (stream-*, retro-* и др.)
 public/api/leaderboard.php       PHP API таблицы лидеров (GET топ-50, POST с валидацией и дедупликацией)
@@ -57,19 +57,19 @@ src/game/types.ts                типы
 src/components/                  экраны и модальные окна (React), в т.ч. NicknameModal, LeaderboardModal
 src/hooks/useStageSize.ts        вписывание сцены 16:9 в любой экран
 src/styles.css                   тёмная кинематографичная тема, адаптив
-tools/artgen/                    пайплайн генерации сцен (SDXL + Lightning, сцены v7 — scenes_v7.py)
+tools/artgen/                    пайплайн генерации сцен (SDXL + Lightning, сцены v8 — scenes_v8.py)
 tools/music/gen_music.py         синтез оригинальных тем (numpy → wav → mp3 через ffmpeg)
 tools/shots.mjs                  smoke-тест и скриншоты в headless Chrome (playwright-core)
 tools/live_check.mjs             smoke-тест опубликованной версии (живые ассеты, API, музыка)
 tools/deploy_gh.ps1              публикация резервной копии на GitHub Pages
-docs/research.md                 факт-чек: посты-источники, цитаты, статусы предметов (v7)
+docs/research.md                 факт-чек: посты-источники, цитаты, статусы предметов (v8)
 docs/plan.md                     план и журнал работ
 ```
 
 ## Как сделаны сцены и звук
 
-- Гибрид: 30 фонов комнат сгенерированы локально моделью **Stable Diffusion XL base + SDXL-Lightning 8-step LoRA** (fp16, `1024×576`, 8 шагов, guidance 1.5) по промптам из `tools/artgen/scenes_v7.py` (новые 10 сцен; импортирует `STYLE`/`NEG`/`SCENES` из `scenes_v6.py`, реэкспортируется в `scenes.py`; прошлые итерации — `scenes_v2.py`…`scenes_v5.py`) — реалистичные современные интерьеры под факты из постов. Хаб — реальное фото рабочего места из поста 39531, апскейл до `1024×576` (`tools/artgen/hub_from_photo.py`).
-- Ключевые предметы-улики добавлены векторными пропсами из `tools/props/src/*.svg` → PNG → `tools/artgen/composite_props.py` вклеивает их в сцену с тенью и контуром по координатам `tools/artgen/layout.json` (36 предметов, 35 пропсов, 6 порталов, 5 пасхалок). После композита обязателен `postprocess.py`.
+- Гибрид: 22 фона комнат — реалистичные современные интерьеры под факты из постов, сгенерированы локально моделью **Stable Diffusion XL base + SDXL-Lightning 8-step LoRA** (fp16, `1024×576`, 8 шагов, guidance 1.5). В v8 локации ужаты до 3–4 комнат: 8 сцен сохранились из v6/v7 (`scenes_v8.py`), 14 новых сгенерированы по промптам из `tools/artgen/scenes_v8.py` (импортирует `STYLE`/`NEG`/`SCENES` из `scenes_v6.py`/`scenes_v7.py`, реэкспортируется в `scenes.py`; прошлые итерации — `scenes_v2.py`…`scenes_v7.py`). Хаб — реальное фото рабочего места из поста 39531, апскейл до `1024×576` (`tools/artgen/hub_from_photo.py`).
+- Ключевые предметы-улики — фотореалистичные пропсы: `generate_props.py` берёт векторные формы `tools/props/src/*.svg` → `tools/props/out/*.png`, перерисовывает их через SDXL img2img и вырезает фон `rembg` (u2net); белые и тонкие пропсы (торт на белой тарелке, гирлянда-леи) режутся без rembg заливкой белого фона от краёв (`cut_white_bg`, виды `whitebg`/`cutw`), а `brevno-gingerbread` доводится `make_brevno_plaque.py` (rembg isnet + розовая плашка «Я БРЕВНО»). Капли на «мокром» мониторе рисует процедурно `make_wet_glass.py` (RGBA-слой конденсата, ложится обычным alpha поверх экрана), неон — `make_neon_heart.py` (розово-белое сердце на чёрном, `screen`), плесень — `make_mold_stain.py` (`multiply`). `composite_props.py` вклеивает пропсы в сцену с мягкой тенью, масштабом, «сплющиванием» лежащих предметов, поворотом и цветокоррекцией по координатам `tools/artgen/layout.json` (36 предметов, 36 пропсов, 6 порталов, 5 пасхалок). После композита обязателен `postprocess.py`.
 - Хотспоты, кропы, порталы и пасхалки выставлены вручную в `tools/artgen/layout.json`, затем `apply_layout.py` переносит их в `src/game/data.ts`, `annotate.py` рисует разметку для проверки.
 - Реальные фотографии из Telegram-канала (`@welovegames`, в т.ч. посты 31014, 33784, 33811, 34268, 34279, 34283, 34361, 36968, 36970, 37056, 38549, 39531, 39537) используются в архивных блоках; единственное исключение — фото рабочего места из поста 39531, которое по просьбе автора стало сценой хаба.
 - Звук: 5 старых треков вырезаны из реальных роликов канала (ffmpeg); 3 новые оригинальные темы (`title.mp3`, `stream.mp3`, `retro.mp3`) синтезированы `tools/music/gen_music.py` на numpy (без сэмплов чужих треков) и закодированы в mp3; SFX и эмбиент синтезируются в браузере через WebAudio. Иконки — inline SVG, шрифты `Unbounded` и `Manrope` собраны локально через `@fontsource`.
@@ -79,8 +79,15 @@ docs/plan.md                     план и журнал работ
 ```powershell
 $env:PYTHONPATH='T:\wlg_art\pylibs'; $env:WLG_MODELS='G:\wlg_art\models'
 & 'T:\HelperPC-AI\venv\Scripts\python.exe' tools/artgen/generate.py            # всё, чего нет
-node tools/props/render_props.mjs                                              # SVG-пропсы -> PNG
-& 'T:\HelperPC-AI\venv\Scripts\python.exe' tools/artgen/composite_props.py     # вклеить пропсы -> T:\wlg_art\final
+node tools/props/render_props.mjs                                              # SVG-формы -> PNG (основа для img2img)
+$env:U2NET_HOME='T:\wlg_art\models\u2net'
+& 'T:\HelperPC-AI\venv\Scripts\python.exe' tools/artgen/generate_props.py       # реалистичные пропсы -> T:\wlg_art\props8\cut_src
+& 'T:\HelperPC-AI\venv\Scripts\python.exe' tools/artgen/make_brevno_plaque.py   # пряник: rembg isnet + плашка «Я БРЕВНО»
+python tools/artgen/make_wet_glass.py                                           # капли на экране -> T:\wlg_art\props8\cut\wet-glass.png
+python tools/artgen/make_mold_stain.py                                          # плесень -> T:\wlg_art\props8\cut\mold-stain.png
+python tools/artgen/make_neon_heart.py                                          # неон-сердце -> T:\wlg_art\props8\cut\neon-heart.png
+Copy-Item T:\wlg_art\props8\cut_src\*.png T:\wlg_art\props8\cut\ -Force         # не удаляет процедурные пропсы в cut
+& 'T:\HelperPC-AI\venv\Scripts\python.exe' tools/artgen/composite_props.py     # вклеить пропсы -> T:\wlg_art\final8
 & 'T:\HelperPC-AI\venv\Scripts\python.exe' tools/artgen/postprocess.py         # PNG -> JPEG для public/assets + og.jpg
 python tools/music/gen_music.py                                                # оригинальные темы (numpy + ffmpeg)
 ```

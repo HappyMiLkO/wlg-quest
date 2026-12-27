@@ -78,7 +78,7 @@ const zone = await page.evaluate(() => ({
   memoryStrip: document.querySelector('.memory-strip')?.textContent || '',
 }));
 if (zone.hotspot < 1) problems.push('zone: нет хотспотов на сцене');
-if (zone.rooms !== 5) problems.push(`zone: комнат ${zone.rooms}, ожидалось 5`);
+if (zone.rooms < 3 || zone.rooms > 4) problems.push(`zone: комнат ${zone.rooms}, ожидалось 3–4`);
 if (memoryCard === 0) problems.push('zone: карточка воспоминания не появилась');
 await page.screenshot({ path: `${shotsDir}\\live-stream-zone.png` });
 
