@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { NICK_MAX, NICK_MIN, isValidNickname, normalizeNickname } from '../game/logic';
+import { NICK_MAX, NICK_MIN, isNicknameBlocked, isValidNickname, normalizeNickname } from '../game/logic';
 import { CloseIcon } from './Icons';
 
 interface NicknameModalProps {
@@ -16,6 +16,7 @@ export function NicknameModal({ initial, required, onSave, onClose }: NicknameMo
   const inputRef = useRef<HTMLInputElement | null>(null);
   const clean = normalizeNickname(value);
   const valid = isValidNickname(clean);
+  const blocked = clean.length > 0 && isNicknameBlocked(clean);
   const len = Array.from(clean).length;
 
   useEffect(() => {
@@ -52,8 +53,8 @@ export function NicknameModal({ initial, required, onSave, onClose }: NicknameMo
           {required ? 'Как тебя записать в таблицу лидеров?' : 'Сменить никнейм'}
         </h2>
         <p className="item-lore">
-          Представься — ник увидят в общей таблице лидеров. Время, подсказки и промахи забега попадут туда после
-          финала.
+          Представься — ник увидят в общей таблице лидеров. После финала туда попадёт время, подсказки и промахи; если
+          переиграешь, в таблице останется твой лучший забег.
         </p>
         <label className="nick-label" htmlFor="nick-input">
           Никнейм
@@ -79,7 +80,9 @@ export function NicknameModal({ initial, required, onSave, onClose }: NicknameMo
         <p className={`nick-hint ${value.trim() && !valid ? 'is-bad' : ''}`}>
           {valid
             ? 'Отлично — можно продолжать.'
-            : `От ${NICK_MIN} до ${NICK_MAX} символов: буквы, цифры, пробелы и эмодзи.`}
+            : blocked
+              ? 'Такой ник не подойдёт — выбери другой.'
+              : `От ${NICK_MIN} до ${NICK_MAX} символов: буквы, цифры, пробелы и эмодзи.`}
         </p>
         <div className="modal-actions">
           <button type="submit" className="btn btn-primary btn-grow" disabled={!valid}>

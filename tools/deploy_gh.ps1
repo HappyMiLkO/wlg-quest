@@ -75,6 +75,10 @@ $stage = Join-Path ([System.IO.Path]::GetTempPath()) "wlg-pages-$Repo"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Path $stage | Out-Null
 Copy-Item (Join-Path $dist '*') $stage -Recurse -Force
+# PHP-API живёт только на основном сайте (happymilko.site); зеркало на GitHub Pages
+# обращается к нему кросс-доменно, поэтому исходник .php в gh-pages не публикуем.
+$stageApi = Join-Path $stage 'api'
+if (Test-Path $stageApi) { Remove-Item $stageApi -Recurse -Force }
 New-Item -ItemType File -Path (Join-Path $stage '.nojekyll') -Force | Out-Null
 Push-Location $stage
 git init -q -b gh-pages

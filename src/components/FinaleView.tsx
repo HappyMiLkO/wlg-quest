@@ -12,7 +12,7 @@ import type { Progress } from '../game/types';
 import { ArtifactIcon } from './ArtifactIcon';
 import { HeartIcon, TrophyIcon } from './Icons';
 
-export type SubmitState = 'idle' | 'sending' | 'server' | 'local';
+export type SubmitState = 'idle' | 'sending' | 'server' | 'kept' | 'local';
 
 interface FinaleViewProps {
   progress: Progress;
@@ -65,11 +65,13 @@ export function FinaleView({
       ? 'Отправляем результат в таблицу лидеров…'
       : submitState === 'server'
         ? 'Результат ушёл в общую таблицу лидеров на happymilko.site.'
-        : submitState === 'local'
-          ? 'Сервер недоступен — результат сохранён в локальной таблице этого браузера.'
-          : progress.submittedAt !== null
-            ? 'Результат этого забега уже учтён в таблице лидеров.'
-            : '';
+        : submitState === 'kept'
+          ? 'В общей таблице уже есть твой результат получше — он и остался.'
+          : submitState === 'local'
+            ? 'Сервер недоступен — результат сохранён в локальном зачёте этого браузера (отправим, когда связь появится).'
+            : progress.submittedAt !== null
+              ? 'Результат этого забега уже учтён в таблице лидеров.'
+              : '';
 
   const share = async () => {
     const ok = await copyText(buildShareText(progress, Date.now()));

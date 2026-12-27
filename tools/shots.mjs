@@ -27,11 +27,21 @@ const MIME = {
 
 const mockLeaderboard = new Map();
 
+const rankEntries = (a, b) =>
+  a.timeMs - b.timeMs ||
+  a.hints - b.hints ||
+  a.misses - b.misses ||
+  String(a.date).localeCompare(String(b.date)) ||
+  a.nickname.localeCompare(b.nickname);
+
+const mockNickKey = (nickname) =>
+  String(nickname).toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   if (urlPath === '/api/leaderboard.php') {
     // В статическом предпросмотре PHP нет — мини-заглушка API в памяти,
-    // повторяющая контракт public/api/leaderboard.php (GET/POST, дедуп по id).
+    // повторяющая контракт public/api/leaderboard.php (GET/POST, дедуп по id и нику).
     const json = (status, payload) => {
       res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify(payload));
@@ -52,17 +62,33 @@ const server = http.createServer((req, res) => {
           ) {
             return json(422, { ok: false, error: 'invalid_entry' });
           }
-          if (!mockLeaderboard.has(e.id)) mockLeaderboard.set(e.id, e);
-          return json(200, { ok: true, saved: true, entry: e });
+          if (mockLeaderboard.has(e.id)) {
+            return json(200, {
+              ok: true,
+              saved: true,
+              duplicate: true,
+              keptBetter: false,
+              entry: mockLeaderboard.get(e.id),
+            });
+          }
+          const key = mockNickKey(e.nickname);
+          const entries = [...mockLeaderboard.values()].sort(rankEntries);
+          const sameNick = entries.find((x) => mockNickKey(x.nickname) === key) ?? null;
+          if (sameNick && rankEntries(e, sameNick) >= 0) {
+            return json(200, { ok: true, saved: false, duplicate: false, keptBetter: true, entry: sameNick });
+          }
+          for (const [id, x] of [...mockLeaderboard]) {
+            if (mockNickKey(x.nickname) === key) mockLeaderboard.delete(id);
+          }
+          mockLeaderboard.set(e.id, e);
+          return json(200, { ok: true, saved: true, duplicate: false, keptBetter: false, entry: e });
         } catch {
           return json(400, { ok: false, error: 'invalid_json' });
         }
       });
       return;
     }
-    const entries = [...mockLeaderboard.values()].sort(
-      (a, b) => a.timeMs - b.timeMs || a.hints - b.hints || a.misses - b.misses,
-    );
+    const entries = [...mockLeaderboard.values()].sort(rankEntries);
     return json(200, { ok: true, total: entries.length, entries: entries.slice(0, 50) });
   }
   let file = path.join(dist, urlPath === '/' ? 'index.html' : urlPath);

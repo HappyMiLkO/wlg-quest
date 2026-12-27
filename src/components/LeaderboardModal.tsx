@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getLeaderboard } from '../game/leaderboard';
+import { getLeaderboard, syncLocalEntries } from '../game/leaderboard';
 import type { LeaderboardSource } from '../game/leaderboard';
 import { formatDuration, normalizeNickname } from '../game/logic';
 import type { LeaderboardEntry } from '../game/types';
@@ -14,7 +14,7 @@ interface LeaderboardModalProps {
 
 type State =
   | { status: 'loading' }
-  | { status: 'ready'; entries: LeaderboardEntry[]; source: LeaderboardSource }
+  | { status: 'ready'; entries: LeaderboardEntry[]; source: LeaderboardSource; total: number; synced: number }
   | { status: 'error' };
 
 function formatDate(iso: string): string {
@@ -32,13 +32,23 @@ export function LeaderboardModal({ onClose, nickname, ownId }: LeaderboardModalP
 
   const load = useCallback(() => {
     setState({ status: 'loading' });
-    getLeaderboard()
-      .then((res) => {
-        if (aliveRef.current) setState({ status: 'ready', entries: res.entries, source: res.source });
-      })
-      .catch(() => {
+    void (async () => {
+      // Сначала досылаем результаты, отложенные в офлайне, потом читаем таблицу.
+      let synced = 0;
+      try {
+        synced = await syncLocalEntries();
+      } catch {
+        synced = 0;
+      }
+      try {
+        const res = await getLeaderboard();
+        if (aliveRef.current) {
+          setState({ status: 'ready', entries: res.entries, source: res.source, total: res.total, synced });
+        }
+      } catch {
         if (aliveRef.current) setState({ status: 'error' });
-      });
+      }
+    })();
   }, []);
 
   useEffect(() => {
@@ -54,7 +64,7 @@ export function LeaderboardModal({ onClose, nickname, ownId }: LeaderboardModalP
   const entries = state.status === 'ready' ? state.entries : [];
   let ownIndex = -1;
   if (ownId) ownIndex = entries.findIndex((e) => e.id === ownId);
-  if (ownIndex < 0 && ownNick) ownIndex = entries.findIndex((e) => e.nickname === ownNick);
+  if (ownIndex < 0 && ownNick) ownIndex = entries.findIndex((e) => e.nickname.toLowerCase() === ownNick.toLowerCase());
   const own = ownIndex >= 0 ? entries[ownIndex] : null;
 
   return (
@@ -76,7 +86,8 @@ export function LeaderboardModal({ onClose, nickname, ownId }: LeaderboardModalP
           Кто быстрее спас эфир
         </h2>
         <p className="lb-sub">
-          Лучшие забеги: время, подсказки, промахи. {ownNick ? `Твой ник: ${ownNick}.` : 'Ник появится здесь после входа.'}
+          Лучшие забеги: время, подсказки, промахи. Один ник — один лучший результат.{' '}
+          {ownNick ? `Твой ник: ${ownNick}.` : 'Ник появится здесь после входа.'}
         </p>
 
         {state.status === 'loading' && <p className="lb-state">Загружаем результаты…</p>}
@@ -91,16 +102,22 @@ export function LeaderboardModal({ onClose, nickname, ownId }: LeaderboardModalP
 
         {state.status === 'ready' && (
           <>
+            {state.synced > 0 && (
+              <p className="lb-synced">
+                Отправлено в общую таблицу отложенных результатов: <b>{state.synced}</b>.
+              </p>
+            )}
             {own && (
               <p className="lb-own">
-                Твой результат: <b>{ownIndex + 1}-е место</b> из {entries.length} · {formatDuration(own.timeMs)} · подсказок:{' '}
-                {own.hints} · промахов: {own.misses}
+                Твой лучший результат: <b>{ownIndex + 1}-е место</b> из {entries.length} · {formatDuration(own.timeMs)} ·
+                подсказок: {own.hints} · промахов: {own.misses}
               </p>
             )}
             {entries.length === 0 ? (
               <p className="lb-state">
-                Пока пусто. Пройди игру целиком — и твой забег станет первым в таблице (если сервер недоступен из этой
-                сети, результат сохранится в этом браузере).
+                {state.source === 'server'
+                  ? 'Пока пусто. Пройди игру целиком — и твой забег станет первым в общей таблице.'
+                  : 'Пока пусто. Пройди игру целиком — и твой забег появится в локальной таблице этого браузера.'}
               </p>
             ) : (
               <div className="lb-table-wrap">
@@ -116,24 +133,41 @@ export function LeaderboardModal({ onClose, nickname, ownId }: LeaderboardModalP
                     </tr>
                   </thead>
                   <tbody>
-                    {entries.map((e, i) => (
-                      <tr key={e.id} className={own && e.id === own.id ? 'is-me' : ''}>
-                        <td>{i + 1}</td>
-                        <td className="lb-nick">{e.nickname}</td>
-                        <td>{formatDuration(e.timeMs)}</td>
-                        <td>{e.hints}</td>
-                        <td>{e.misses}</td>
-                        <td className="lb-date">{formatDate(e.date)}</td>
-                      </tr>
-                    ))}
+                    {entries.map((e, i) => {
+                      const isMe = Boolean(own && e.id === own.id);
+                      return (
+                        <tr
+                          key={e.id}
+                          className={`${isMe ? 'is-me' : ''} ${i < 3 ? 'is-top' : ''}`.trim()}
+                        >
+                          <td>{i + 1}</td>
+                          <td className="lb-nick">
+                            <span className="lb-nick-text">{e.nickname}</span>
+                            {isMe && <span className="lb-tag is-me">ты</span>}
+                            {e.local && (
+                              <span
+                                className="lb-tag is-local"
+                                title="Результат сохранён в этом браузере и ещё не ушёл на сервер"
+                              >
+                                локально
+                              </span>
+                            )}
+                          </td>
+                          <td>{formatDuration(e.timeMs)}</td>
+                          <td>{e.hints}</td>
+                          <td>{e.misses}</td>
+                          <td className="lb-date">{formatDate(e.date)}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
             )}
             <p className={`lb-source ${state.source === 'local' ? 'is-local' : ''}`}>
               {state.source === 'server'
-                ? 'Общий зачёт: happymilko.site + результаты этого браузера.'
-                : 'Локальный зачёт: только результаты этого браузера — общий сервер сейчас недоступен.'}
+                ? `Общий зачёт: happymilko.site · участников: ${state.total}${state.total > entries.length ? ` · показан топ-${entries.length}` : ''}`
+                : 'Локальный зачёт: только результаты этого браузера — общий сервер сейчас недоступен. Отправим, когда связь появится.'}
             </p>
           </>
         )}

@@ -313,13 +313,15 @@ export default function App() {
     setSubmitState('sending');
     submitScore(entry)
       .then((res) => {
-        setSubmitState(res.source);
+        setSubmitState(res.source === 'server' ? (res.keptBetter ? 'kept' : 'server') : 'local');
         setOwnEntryId(res.entry.id);
         setProgress((prev) => (prev.submittedAt === null ? { ...prev, submittedAt: Date.now() } : prev));
         playSfx('submit');
         showToast(
           res.source === 'server'
-            ? 'Результат ушёл в общую таблицу лидеров!'
+            ? res.keptBetter
+              ? 'В общей таблице уже был твой результат получше — он и остался.'
+              : 'Результат ушёл в общую таблицу лидеров!'
             : 'Сервер недоступен — результат сохранён в локальной таблице этого браузера.',
         );
       })

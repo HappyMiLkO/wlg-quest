@@ -1,6 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { HUB_MUSIC, TITLE_MUSIC, TOTAL_ITEMS, TOTAL_SCREENS, ZONES } from './data';
-import { getLeaderboard, loadLocalEntries, submitScore } from './leaderboard';
+import {
+  ONLINE_API_URL,
+  getLeaderboard,
+  loadLocalEntries,
+  resolveApiUrl,
+  submitScore,
+  syncLocalEntries,
+} from './leaderboard';
 import {
   ZONE_IDS,
   buildLeaderboardEntry,
@@ -11,6 +18,7 @@ import {
   formatDuration,
   foundInZone,
   isGameComplete,
+  isNicknameBlocked,
   isValidNickname,
   isZoneComplete,
   itemsWord,
@@ -340,10 +348,117 @@ describe('таблица лидеров', () => {
   it('без localStorage и сервера лидерборд работает как локальный fallback', async () => {
     expect(loadLocalEntries()).toEqual([]);
     const res = await getLeaderboard();
-    expect(res).toEqual({ entries: [], source: 'local' });
+    expect(res).toEqual({ entries: [], source: 'local', total: 0 });
     const submitted = await submitScore(base);
     expect(submitted.source).toBe('local');
     expect(submitted.savedLocal).toBe(true);
+    expect(submitted.keptBetter).toBe(false);
     expect(submitted.entry.local).toBe(true);
+  });
+
+  it('адрес API: основной сайт и локальный предпросмотр — относительный, зеркало — общий сервер', () => {
+    expect(
+      resolveApiUrl({ baseURI: 'https://happymilko.site/games/wlgquest/', hostname: 'happymilko.site' }),
+    ).toBe('https://happymilko.site/games/wlgquest/api/leaderboard.php');
+    expect(resolveApiUrl({ baseURI: 'http://127.0.0.1:4173/', hostname: '127.0.0.1' })).toBe(
+      'http://127.0.0.1:4173/api/leaderboard.php',
+    );
+    expect(resolveApiUrl({ baseURI: 'https://happymilko.github.io/wlg-quest/', hostname: 'happymilko.github.io' })).toBe(
+      ONLINE_API_URL,
+    );
+  });
+
+  it('фильтр ников отсекает мат, но не обычные имена', () => {
+    expect(isNicknameBlocked('Дед Мороз')).toBe(false);
+    expect(isValidNickname('Хулиган')).toBe(true);
+    expect(isNicknameBlocked('Блядский ник')).toBe(true);
+    expect(isValidNickname('Блядский ник')).toBe(false);
+  });
+});
+
+describe('онлайн-таблица: сервер и офлайн-очередь', () => {
+  const base: LeaderboardEntry = {
+    id: 'run-10000-130000',
+    nickname: 'Дед Мороз',
+    timeMs: 120_000,
+    hints: 2,
+    misses: 5,
+    found: 36,
+    total: 36,
+    date: '2026-12-30T12:00:00.000Z',
+  };
+  const g = globalThis as Record<string, unknown>;
+  const store = new Map<string, string>();
+  const fakeLocalStorage = {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => {
+      store.set(k, v);
+    },
+    removeItem: (k: string) => {
+      store.delete(k);
+    },
+  };
+  let prev: Record<string, unknown> = {};
+
+  beforeEach(() => {
+    store.clear();
+    prev = { localStorage: g.localStorage, document: g.document, location: g.location, fetch: g.fetch };
+    Object.defineProperty(g, 'localStorage', { value: fakeLocalStorage, configurable: true, writable: true });
+    g.document = { baseURI: 'https://happymilko.site/games/wlgquest/' };
+    g.location = { hostname: 'happymilko.site' };
+  });
+
+  afterEach(() => {
+    for (const key of ['localStorage', 'document', 'location', 'fetch']) {
+      if (prev[key] === undefined) delete g[key];
+      else g[key] = prev[key];
+    }
+  });
+
+  it('офлайн-результат копится локально и досылается при появлении сервера', async () => {
+    g.fetch = async () => {
+      throw new Error('offline');
+    };
+    const offline = await submitScore(base);
+    expect(offline).toMatchObject({ source: 'local', savedLocal: true, keptBetter: false });
+    expect(offline.entry.local).toBe(true);
+    expect(loadLocalEntries()).toHaveLength(1);
+
+    const posted: LeaderboardEntry[] = [];
+    g.fetch = async (_url: unknown, init?: RequestInit) => {
+      const e = JSON.parse(String(init?.body)) as LeaderboardEntry;
+      posted.push(e);
+      return { ok: true, status: 200, json: async () => ({ ok: true, saved: true, keptBetter: false, entry: e }) };
+    };
+    expect(await syncLocalEntries()).toBe(1);
+    expect(posted.map((e) => e.id)).toEqual([base.id]);
+    expect(loadLocalEntries()).toEqual([]);
+  });
+
+  it('если на сервере уже есть результат получше, возвращается он и локально не дублируется', async () => {
+    const better: LeaderboardEntry = { ...base, id: 'run-better-1', timeMs: 90_000 };
+    g.fetch = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ ok: true, saved: false, keptBetter: true, entry: better }),
+    });
+    const res = await submitScore({ ...base, id: 'run-worse-1', timeMs: 200_000 });
+    expect(res.source).toBe('server');
+    expect(res.keptBetter).toBe(true);
+    expect(res.entry.id).toBe(better.id);
+    expect(res.savedLocal).toBe(false);
+    expect(loadLocalEntries()).toEqual([]);
+  });
+
+  it('getLeaderboard берёт общий зачёт с сервера и сообщает число участников', async () => {
+    g.fetch = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ ok: true, total: 7, entries: [base] }),
+    });
+    const res = await getLeaderboard();
+    expect(res.source).toBe('server');
+    expect(res.total).toBe(7);
+    expect(res.entries.map((e) => e.id)).toEqual([base.id]);
   });
 });

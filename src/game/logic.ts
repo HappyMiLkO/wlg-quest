@@ -50,10 +50,26 @@ export function normalizeNickname(raw: unknown): string {
   return Array.from(clean).slice(0, NICK_MAX).join('').trim();
 }
 
+const BLOCKED_NICK_ROOTS = [
+  'хуй', 'хуя', 'хуе', 'пизд', 'бляд', 'блят', 'ебат', 'ебал', 'ебан', 'ебу', 'заеб', 'наеб', 'уеб',
+  'мудак', 'мудил', 'сука', 'долбоеб', 'пидор', 'пидар', 'гандон', 'манда', 'залуп',
+  'fuck', 'shit', 'bitch', 'cunt', 'asshole', 'pussy', 'cock', 'dick',
+];
+
+/** Простейший фильтр мата/оскорблений в нике (как в PHP API). */
+export function isNicknameBlocked(raw: unknown): boolean {
+  const flat = normalizeNickname(raw)
+    .toLowerCase()
+    .replace(/ё/g, 'е')
+    .replace(/[^\p{L}\p{N}]+/gu, '');
+  if (!flat) return false;
+  return BLOCKED_NICK_ROOTS.some((root) => flat.includes(root));
+}
+
 export function isValidNickname(raw: unknown): boolean {
   const nick = normalizeNickname(raw);
   const len = Array.from(nick).length;
-  return len >= NICK_MIN && len <= NICK_MAX;
+  return len >= NICK_MIN && len <= NICK_MAX && !isNicknameBlocked(nick);
 }
 
 /** Приводит произвольные данные из localStorage к валидному Progress. */

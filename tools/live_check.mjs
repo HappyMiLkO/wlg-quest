@@ -1,4 +1,4 @@
-// Быстрый smoke-тест опубликованной игры v7: node tools/live_check.mjs [url]
+// Быстрый smoke-тест опубликованной игры v8: node tools/live_check.mjs [url]
 import { chromium } from 'playwright-core';
 
 const url = process.argv[2] || 'https://happymilko.site/games/wlgquest/';
@@ -17,8 +17,8 @@ page.on('console', (m) => {
   if (m.type() !== 'error') return;
   const text = m.text();
   const loc = m.location?.()?.url || '';
-  // Ожидаемые 422 (невалидный POST) на основном сайте и 405 на статическом GitHub Pages.
-  if (loc.includes('leaderboard.php') && /(422|405)/.test(text)) return;
+  // Ожидаемый 422 (намеренно невалидный POST) — не ошибка игры.
+  if (loc.includes('leaderboard.php') && /422/.test(text)) return;
   problems.push(`console: ${text}`);
 });
 page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
@@ -26,8 +26,8 @@ page.on('response', (r) => {
   const u = r.url();
   const status = r.status();
   if (u.includes('leaderboard.php')) {
-    // Намеренно невалидный POST (422) и статический хостинг без PHP (405 на POST) — не ошибки игры.
-    if (status === 422 || (staticHost && status === 405)) return;
+    // Намеренно невалидный POST (422) — не ошибка игры.
+    if (status === 422) return;
   }
   if (status >= 400 && !/favicon\.ico$/.test(u)) problems.push(`http ${status}: ${u}`);
   if (/\.(mp3|ogg|m4a)(\?|$)/.test(u)) requests.push(`${status} ${u.split('/').pop()}`);
@@ -91,44 +91,53 @@ const lb = await page.evaluate(() => ({
   hasTable: Boolean(document.querySelector('.lb-table')),
 }));
 if (!lb.source) problems.push('leaderboard: не показан источник таблицы');
-if (!staticHost && lb.source.includes('Локальный')) problems.push(`leaderboard: серверный зачёт не загрузился (${lb.source})`);
-if (staticHost && !lb.source.includes('Локальный')) problems.push(`leaderboard: на GitHub Pages ожидался локальный зачёт (${lb.source})`);
+if (lb.source.includes('Локальный')) problems.push(`leaderboard: общий зачёт не загрузился (${lb.source})`);
 if (!lb.hasTable && !lb.state) problems.push('leaderboard: нет ни таблицы, ни статуса');
 await page.screenshot({ path: `${shotsDir}\\live-leaderboard.png` });
 await page.keyboard.press('Escape');
 
 // 5) API напрямую: GET + валидация POST (невалидный запрос не должен создавать запись).
-// На GitHub Pages PHP не исполняется — там игра обязана уйти в локальный зачёт (проверено выше).
-const apiCheck = staticHost
-  ? { skipped: 'static GitHub Pages: PHP API недоступен, используется локальный зачёт' }
-  : await page.evaluate(async () => {
-      const base = new URL('api/leaderboard.php', document.baseURI).toString();
-      const out = {};
-      try {
-        const g = await fetch(`${base}?limit=5`, { cache: 'no-store' });
-        const j = await g.json();
-        out.get = { status: g.status, ok: j.ok === true, entries: Array.isArray(j.entries), total: j.total };
-      } catch (e) {
-        out.get = { error: String(e) };
-      }
-      try {
-        const p = await fetch(base, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id: 'bad', nickname: 'x' }),
-        });
-        out.postInvalid = { status: p.status, body: await p.json().catch(() => null) };
-      } catch (e) {
-        out.postInvalid = { error: String(e) };
-      }
-      return out;
-    });
-if (!staticHost) {
-  if (apiCheck.get.status !== 200 || !apiCheck.get.ok || !apiCheck.get.entries) {
-    problems.push(`api GET: неожиданный ответ ${JSON.stringify(apiCheck.get)}`);
+// На GitHub Pages игра обращается к общему PHP на happymilko.site (CORS).
+const apiCheck = await page.evaluate(async (apiBase) => {
+  const base = apiBase || new URL('api/leaderboard.php', document.baseURI).toString();
+  const out = {};
+  try {
+    const g = await fetch(`${base}?limit=5`, { cache: 'no-store' });
+    const j = await g.json();
+    out.get = { status: g.status, ok: j.ok === true, entries: Array.isArray(j.entries), total: j.total };
+  } catch (e) {
+    out.get = { error: String(e) };
   }
-  if (apiCheck.postInvalid.status !== 422) {
-    problems.push(`api POST invalid: статус ${apiCheck.postInvalid.status}, ожидалось 422`);
+  try {
+    const p = await fetch(base, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: 'bad', nickname: 'x' }),
+    });
+    out.postInvalid = { status: p.status, body: await p.json().catch(() => null) };
+  } catch (e) {
+    out.postInvalid = { error: String(e) };
+  }
+  return out;
+}, staticHost ? 'https://happymilko.site/games/wlgquest/api/leaderboard.php' : null);
+if (apiCheck.get.status !== 200 || !apiCheck.get.ok || !apiCheck.get.entries) {
+  problems.push(`api GET: неожиданный ответ ${JSON.stringify(apiCheck.get)}`);
+}
+if (apiCheck.postInvalid.status !== 422) {
+  problems.push(`api POST invalid: статус ${apiCheck.postInvalid.status}, ожидалось 422`);
+}
+
+// 6) На зеркале GitHub Pages не должно публиковаться PHP-исходником.
+let mirrorPhp = null;
+if (staticHost) {
+  const rel = new URL('api/leaderboard.php', url).toString();
+  try {
+    const r = await fetch(rel, { cache: 'no-store' });
+    const text = await r.text();
+    mirrorPhp = { status: r.status, type: r.headers.get('content-type') || '', php: text.includes('<?php') };
+    if (mirrorPhp.php) problems.push(`gh-pages: ${rel} отдаётся как исходник PHP`);
+  } catch (e) {
+    mirrorPhp = { error: String(e) };
   }
 }
 
@@ -156,6 +165,7 @@ console.log(
       zone,
       leaderboard: lb,
       apiCheck,
+      mirrorPhp,
       api,
       requests: [...new Set(requests)],
       problems: [...new Set(problems)],

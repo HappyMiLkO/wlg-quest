@@ -2229,6 +2229,10 @@ img {
   width: min(720px, 100%);
 }
 
+.leaderboard-modal .kicker {
+  padding-right: 44px;
+}
+
 .lb-sub {
   margin: 0 0 14px;
   font-size: 13.5px;
@@ -2265,6 +2269,21 @@ img {
 
 .lb-own b {
   color: var(--gold);
+}
+
+.lb-synced {
+  margin: 0 0 12px;
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: rgba(84, 214, 150, 0.09);
+  border: 1px solid rgba(84, 214, 150, 0.3);
+  font-size: 13px;
+  line-height: 1.45;
+  color: #c8f3dc;
+}
+
+.lb-synced b {
+  color: #8ff0be;
 }
 
 .lb-table-wrap {
@@ -2318,11 +2337,44 @@ img {
 }
 
 .lb-nick {
-  max-width: 190px;
+  max-width: 240px;
+}
+
+.lb-nick-text {
+  display: inline-block;
+  max-width: 170px;
   overflow: hidden;
   text-overflow: ellipsis;
+  vertical-align: bottom;
   font-weight: 800;
-  color: var(--ink) !important;
+  color: var(--ink);
+}
+
+.lb-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font: 700 9.5px/1.2 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.lb-tag.is-me {
+  background: color-mix(in srgb, var(--gold) 22%, transparent);
+  color: var(--gold);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+.lb-tag.is-local {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.lb-table tr.is-top td:first-child {
+  color: #ffe9a6;
 }
 
 .lb-date {
@@ -2410,7 +2462,17 @@ img {
   }
 
   .lb-nick {
+    max-width: 150px;
+  }
+
+  .lb-nick-text {
     max-width: 96px;
+  }
+
+  .lb-tag {
+    margin-left: 4px;
+    padding: 1px 4px;
+    font-size: 8.5px;
   }
 
   .lb-own {
