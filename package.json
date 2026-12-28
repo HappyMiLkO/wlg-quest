@@ -6,6 +6,7 @@
   "description": "WELOVEGAMES: Квартирный вопрос — браузерный поинт-энд-клик квест",
   "scripts": {
     "dev": "vite",
+    "edit:items": "node tools/item_editor.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run"
