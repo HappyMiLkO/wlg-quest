@@ -6,7 +6,7 @@ import { ambienceFor, playSfx, setAmbience } from '../game/sfx';
 import type { ItemDef, Progress, ZoneDef } from '../game/types';
 import { useStageSize } from '../hooks/useStageSize';
 import { BulbIcon, CheckIcon } from './Icons';
-import { Scene, type Burst, type Hotspot } from './Scene';
+import { Scene, type Burst, type Hotspot, type SceneLayer } from './Scene';
 
 interface ZoneViewProps {
   zone: ZoneDef;
@@ -120,7 +120,15 @@ export function ZoneView({
     [onFind, zone.id],
   );
 
-  const hotspots: Hotspot[] = itemsOnScreen(zone.id, screen.id)
+  const screenItems = itemsOnScreen(zone.id, screen.id);
+  const layers: SceneLayer[] = screenItems.map((item) => ({
+    key: item.id,
+    src: item.artSrc,
+    rect: item.art,
+    blend: item.artBlend,
+  }));
+
+  const hotspots: Hotspot[] = screenItems
     .filter((item) => !isFound(progress, zone.id, item.id))
     .map((item) => ({
       key: item.id,
@@ -147,6 +155,7 @@ export function ZoneView({
           <Scene
             image={screen.image}
             alt={`${zone.title} — ${screen.title}`}
+            layers={layers}
             hotspots={hotspots}
             onMiss={onMiss}
             burst={burst}

@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { itemCropStyle } from '../components/ItemCard';
+import { SceneCrop, type SceneLayer } from '../components/Scene';
 import { ZONES } from '../game/data';
-import type { Rect } from '../game/types';
+import type { ArtBlend, Rect } from '../game/types';
 
 type RectTuple = [number, number, number, number];
-type Field = 'hotspot' | 'crop';
+type Field = 'art' | 'hotspot' | 'crop';
 type Handle = 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w';
 type DragHandle = Handle | 'move';
 
@@ -13,10 +13,19 @@ interface LayoutItem {
   scene: string;
   hotspot: RectTuple;
   crop: RectTuple;
+  art: RectTuple;
+  artSrc: string;
+  artBlend: ArtBlend;
+}
+
+interface LayoutDefaults {
+  art: RectTuple;
+  artBlend: ArtBlend;
 }
 
 interface LayoutData {
   items: Record<string, LayoutItem>;
+  itemDefaults?: Record<string, LayoutDefaults>;
   [key: string]: unknown;
 }
 
@@ -52,6 +61,12 @@ interface EditorMessage {
 const MIN_SIZE = 1;
 const HANDLES: Handle[] = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
 const SAVE_FLASH_KEY = 'wlg-editor-save-flash';
+const MAX_ART_BYTES = 8 * 1024 * 1024;
+const BLEND_LABELS: Record<ArtBlend, string> = {
+  normal: 'обычное',
+  screen: 'экран (screen)',
+  multiply: 'умножение (multiply)',
+};
 
 const clamp = (v: number, min: number, max: number): number => Math.min(max, Math.max(min, v));
 const round1 = (v: number): number => Math.round(v * 10) / 10;
@@ -72,6 +87,32 @@ function fmtRect(r: RectTuple): string {
 
 function toRect(r: RectTuple): Rect {
   return { x: r[0], y: r[1], w: r[2], h: r[3] };
+}
+
+function artUrl(src: string): string {
+  if (/^(https?:|blob:|data:)/.test(src)) return src;
+  return `/${src.replace(/^\/+/, '')}`;
+}
+
+function defaultArtSrc(id: string): string {
+  return `assets/items/${id}.webp`;
+}
+
+/** Вписывает новую картинку в текущую рамку art с сохранением её пропорций (сцена 16:9). */
+function fitAspectInRect(rect: RectTuple, imageW: number, imageH: number): RectTuple {
+  const [x, y, w, h] = rect;
+  const rectAspect = (w * 16) / (h * 9);
+  const imgAspect = imageW / imageH;
+  let nw = w;
+  let nh = h;
+  if (imgAspect > rectAspect) {
+    nh = ((w * 16) / imgAspect) / 9;
+  } else {
+    nw = (h * 9 * imgAspect) / 16;
+  }
+  const nx = x + (w - nw) / 2;
+  const ny = y + (h - nh) / 2;
+  return normalizeRect([nx, ny, nw, nh]);
 }
 
 function buildRooms(): RoomInfo[] {
@@ -101,15 +142,15 @@ const ROOMS = buildRooms();
 
 function coordsMarkdown(layout: LayoutData): string {
   const lines: string[] = [
-    '| Локация | Комната | Предмет | id | hotspot x, y, w, h | crop x, y, w, h |',
-    '|---|---|---|---|---|---|',
+    '| Локация | Комната | Предмет | id | art x, y, w, h | hotspot x, y, w, h | crop x, y, w, h |',
+    '|---|---|---|---|---|---|---|',
   ];
   for (const room of ROOMS) {
     for (const item of room.items) {
       const li = layout.items[item.id];
       if (!li) continue;
       lines.push(
-        `| ${room.zoneShort} | ${room.screenTitle} | ${item.name} | \`${item.id}\` | ${fmtRect(li.hotspot)} | ${fmtRect(li.crop)} |`,
+        `| ${room.zoneShort} | ${room.screenTitle} | ${item.name} | \`${item.id}\` | ${fmtRect(li.art)} | ${fmtRect(li.hotspot)} | ${fmtRect(li.crop)} |`,
       );
     }
   }
@@ -189,11 +230,12 @@ export function ItemEditor() {
     }
     return ROOMS[0].key;
   });
-  const [tool, setTool] = useState<Field>('hotspot');
+  const [tool, setTool] = useState<Field>('art');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showGrid, setShowGrid] = useState(true);
   const [showRects, setShowRects] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState<EditorMessage | null>(() => {
     try {
       const text = sessionStorage.getItem(SAVE_FLASH_KEY);
@@ -210,6 +252,7 @@ export function ItemEditor() {
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<DragState | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -221,6 +264,11 @@ export function ItemEditor() {
       .then((data) => {
         if (!alive) return;
         if (!data.layout || typeof data.layout.items !== 'object') throw new Error('Некорректный ответ сервера');
+        for (const [id, item] of Object.entries(data.layout.items)) {
+          if (!Array.isArray(item.art) || !item.artSrc || !item.artBlend) {
+            throw new Error(`В layout.json у предмета ${id} нет art/artSrc/artBlend — запусти python tools/artgen/build_item_layers.py`);
+          }
+        }
         setLayout(data.layout);
         setSavedItems(JSON.stringify(data.layout.items));
       })
@@ -259,19 +307,26 @@ export function ItemEditor() {
     }
   }, [layout, savedItems]);
 
-  const updateRect = useCallback(
-    (id: string, field: Field, rect: RectTuple) => {
-      setLayout((prev) => {
-        if (!prev || !prev.items[id]) return prev;
-        const clean = normalizeRect(rect);
-        return {
-          ...prev,
-          items: { ...prev.items, [id]: { ...prev.items[id], [field]: clean } },
-        };
-      });
-    },
-    [],
-  );
+  const updateRect = useCallback((id: string, field: Field, rect: RectTuple) => {
+    setLayout((prev) => {
+      if (!prev || !prev.items[id]) return prev;
+      const clean = normalizeRect(rect);
+      return {
+        ...prev,
+        items: { ...prev.items, [id]: { ...prev.items[id], [field]: clean } },
+      };
+    });
+  }, []);
+
+  const updateItem = useCallback((id: string, patch: Partial<LayoutItem>) => {
+    setLayout((prev) => {
+      if (!prev || !prev.items[id]) return prev;
+      return {
+        ...prev,
+        items: { ...prev.items, [id]: { ...prev.items[id], ...patch } },
+      };
+    });
+  }, []);
 
   const pctFromEvent = useCallback((clientX: number, clientY: number): { x: number; y: number } => {
     const el = stageRef.current;
@@ -401,6 +456,78 @@ export function ItemEditor() {
     }
   }, [layout, savedItems, selectedId]);
 
+  const resetArt = useCallback(() => {
+    if (!layout || !selectedId) return;
+    const def = layout.itemDefaults?.[selectedId];
+    updateItem(selectedId, {
+      artSrc: defaultArtSrc(selectedId),
+      artBlend: def?.artBlend ?? 'normal',
+      ...(def ? { art: [...def.art] as RectTuple } : {}),
+    });
+    setMessage({ kind: 'info', text: 'Возвращён исходный рисунок и его исходное положение.' });
+  }, [layout, selectedId, updateItem]);
+
+  const fitHotspotToArt = useCallback(() => {
+    if (!layout || !selectedId) return;
+    const art = layout.items[selectedId].art;
+    updateRect(selectedId, 'hotspot', [...art] as RectTuple);
+  }, [layout, selectedId, updateRect]);
+
+  const fitCropToArt = useCallback(() => {
+    if (!layout || !selectedId) return;
+    const [x, y, w, h] = layout.items[selectedId].art;
+    const m = 4;
+    updateRect(selectedId, 'crop', [x - m, y - m, w + m * 2, h + m * 2]);
+  }, [layout, selectedId, updateRect]);
+
+  const replaceArt = useCallback(
+    async (id: string, file: File) => {
+      if (!layout) return;
+      if (file.size > MAX_ART_BYTES) {
+        setMessage({ kind: 'err', text: `Файл слишком большой (${Math.round(file.size / 1024 / 1024)} МБ, лимит 8 МБ).` });
+        return;
+      }
+      const typeOk = /^image\/(png|webp|jpeg)$/i.test(file.type) || /\.(png|webp|jpe?g)$/i.test(file.name);
+      if (!typeOk) {
+        setMessage({ kind: 'err', text: 'Нужна картинка PNG, WebP или JPG.' });
+        return;
+      }
+      setUploading(true);
+      setMessage(null);
+      try {
+        let width = 0;
+        let height = 0;
+        try {
+          const bmp = await createImageBitmap(file);
+          width = bmp.width;
+          height = bmp.height;
+          bmp.close();
+        } catch {
+          throw new Error('не удалось прочитать картинку');
+        }
+        const res = await fetch(`/__editor/art?item=${encodeURIComponent(id)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': file.type || 'application/octet-stream' },
+          body: file,
+        });
+        const data = (await res.json().catch(() => null)) as { ok?: boolean; url?: string; error?: string } | null;
+        if (!res.ok || !data?.ok || !data.url) throw new Error(data?.error || `HTTP ${res.status}`);
+        const cur = layout.items[id];
+        const nextArt = fitAspectInRect(cur.art, width, height);
+        updateItem(id, { artSrc: data.url, art: nextArt, artBlend: 'normal' });
+        setMessage({
+          kind: 'info',
+          text: `Рисунок заменён (${width}×${height}) — поправь рамку «Предмет», при желании зону клика и кадр, затем «Сохранить».`,
+        });
+      } catch (e) {
+        setMessage({ kind: 'err', text: `Не удалось заменить рисунок: ${e instanceof Error ? e.message : String(e)}` });
+      } finally {
+        setUploading(false);
+      }
+    },
+    [layout, updateItem],
+  );
+
   const copyTable = useCallback(async () => {
     if (!layout) return;
     const text = coordsMarkdown(layout);
@@ -438,7 +565,12 @@ export function ItemEditor() {
       const item = layout.items[selectedId];
       if (!item) return;
       const [x, y, w, h] = item[tool];
-      updateRect(selectedId, tool, [clamp(round1(x + dir[0] * step), 0, 100 - w), clamp(round1(y + dir[1] * step), 0, 100 - h), w, h]);
+      updateRect(selectedId, tool, [
+        clamp(round1(x + dir[0] * step), 0, 100 - w),
+        clamp(round1(y + dir[1] * step), 0, 100 - h),
+        w,
+        h,
+      ]);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -470,6 +602,12 @@ export function ItemEditor() {
   const selectedItem = selectedId ? layout.items[selectedId] : null;
   const selectedMeta = selectedId ? roomItems.find((i) => i.id === selectedId) ?? null : null;
   const selectedIndex = selectedId ? room.items.findIndex((i) => i.id === selectedId) : -1;
+  const roomLayers: SceneLayer[] = roomItems.map((item) => ({
+    key: item.id,
+    src: artUrl(item.layout.artSrc),
+    rect: toRect(item.layout.art),
+    blend: item.layout.artBlend,
+  }));
 
   const renderRect = (
     id: string,
@@ -542,20 +680,32 @@ export function ItemEditor() {
     );
 
   const selectedFieldRect = selectedItem && selectedItem[tool];
-  let cropPreviewStyle: React.CSSProperties | undefined;
+
+  let cropPreviewWidth: number | undefined;
   if (selectedItem) {
     const cropAspect = (16 * selectedItem.crop[2]) / (9 * selectedItem.crop[3]);
     const frameW = 132;
     const frameH = 92;
-    const previewW = cropAspect >= frameW / frameH ? frameW : frameH * cropAspect;
-    const previewH = previewW / cropAspect;
-    cropPreviewStyle = {
-      ...itemCropStyle(room.image, toRect(selectedItem.crop)),
-      width: `${previewW}px`,
-      height: `${previewH}px`,
-      aspectRatio: 'auto',
-    };
+    cropPreviewWidth = cropAspect >= frameW / frameH ? frameW : frameH * cropAspect;
   }
+
+  const artDefaults = selectedId ? layout.itemDefaults?.[selectedId] : undefined;
+  const isDefaultArt =
+    Boolean(selectedItem) &&
+    selectedItem?.artSrc === (selectedId ? defaultArtSrc(selectedId) : '') &&
+    selectedItem?.artBlend === (artDefaults?.artBlend ?? 'normal') &&
+    (!artDefaults || selectedItem?.art.every((v, i) => v === artDefaults.art[i]));
+
+  const modeButton = (field: Field, label: string, dotClass: string, title: string) => (
+    <button
+      type="button"
+      className={tool === field ? 'is-active' : ''}
+      onClick={() => setTool(field)}
+      title={title}
+    >
+      <i className={`ed-dot ${dotClass}`} /> {label}
+    </button>
+  );
 
   return (
     <div className="ed-app">
@@ -571,22 +721,9 @@ export function ItemEditor() {
         </div>
 
         <div className="ed-modes" role="group" aria-label="Что двигаем">
-          <button
-            type="button"
-            className={tool === 'hotspot' ? 'is-active' : ''}
-            onClick={() => setTool('hotspot')}
-            title="Жёлтая рамка — область клика в игре"
-          >
-            <i className="ed-dot ed-dot--hot" /> Зона клика
-          </button>
-          <button
-            type="button"
-            className={tool === 'crop' ? 'is-active' : ''}
-            onClick={() => setTool('crop')}
-            title="Голубая рамка — кадр для карточки предмета"
-          >
-            <i className="ed-dot ed-dot--crop" /> Кадр карточки
-          </button>
+          {modeButton('art', 'Предмет', 'ed-dot--art', 'Картинка предмета поверх фона: двигай, меняй размер и заменяй файл')}
+          {modeButton('hotspot', 'Зона клика', 'ed-dot--hot', 'Жёлтая рамка — область клика в игре')}
+          {modeButton('crop', 'Кадр карточки', 'ed-dot--crop', 'Голубая рамка — кадр для карточки предмета')}
         </div>
 
         <label className="ed-check">
@@ -683,6 +820,25 @@ export function ItemEditor() {
             >
               <img className="ed-stage-img" src={room.image} alt={`${room.zoneTitle} — ${room.screenTitle}`} draggable={false} />
 
+              {roomItems.map((item) => (
+                <img
+                  key={`art:${item.id}`}
+                  className="ed-art-layer"
+                  src={artUrl(item.layout.artSrc)}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                  style={{
+                    left: `${item.layout.art[0]}%`,
+                    top: `${item.layout.art[1]}%`,
+                    width: `${item.layout.art[2]}%`,
+                    height: `${item.layout.art[3]}%`,
+                    mixBlendMode:
+                      item.layout.artBlend && item.layout.artBlend !== 'normal' ? item.layout.artBlend : undefined,
+                  }}
+                />
+              ))}
+
               {showGrid && (
                 <div className="ed-grid" aria-hidden="true">
                   {Array.from({ length: 9 }, (_, i) => i + 1).map((n) => (
@@ -704,18 +860,27 @@ export function ItemEditor() {
                 </div>
               )}
 
-              {showRects &&
-                (tool === 'hotspot' ? (
-                  <>
-                    <div className="ed-layer ed-layer--passive">{paintLayer('crop', false)}</div>
-                    <div className="ed-layer">{paintLayer('hotspot', true)}</div>
-                  </>
-                ) : (
-                  <>
-                    <div className="ed-layer ed-layer--passive">{paintLayer('hotspot', false)}</div>
-                    <div className="ed-layer">{paintLayer('crop', true)}</div>
-                  </>
-                ))}
+              {showRects && tool === 'art' && (
+                <>
+                  <div className="ed-layer ed-layer--passive">{paintLayer('hotspot', false)}</div>
+                  <div className="ed-layer ed-layer--passive">{paintLayer('crop', false)}</div>
+                  <div className="ed-layer">{paintLayer('art', true)}</div>
+                </>
+              )}
+              {showRects && tool === 'hotspot' && (
+                <>
+                  <div className="ed-layer ed-layer--passive">{paintLayer('art', false)}</div>
+                  <div className="ed-layer ed-layer--passive">{paintLayer('crop', false)}</div>
+                  <div className="ed-layer">{paintLayer('hotspot', true)}</div>
+                </>
+              )}
+              {showRects && tool === 'crop' && (
+                <>
+                  <div className="ed-layer ed-layer--passive">{paintLayer('art', false)}</div>
+                  <div className="ed-layer ed-layer--passive">{paintLayer('hotspot', false)}</div>
+                  <div className="ed-layer">{paintLayer('crop', true)}</div>
+                </>
+              )}
             </div>
           </div>
 
@@ -745,13 +910,102 @@ export function ItemEditor() {
                       {selectedMeta.name} <code>{selectedMeta.id}</code>
                     </strong>
                     <span className="ed-coords">
-                      {tool === 'hotspot' ? 'зона клика' : 'кадр карточки'}: {fmtRect(selectedFieldRect)}
+                      {tool === 'art' ? 'предмет' : tool === 'hotspot' ? 'зона клика' : 'кадр карточки'}:{' '}
+                      {fmtRect(selectedFieldRect)}
                     </span>
                     <button type="button" className="ed-mini-btn" onClick={revertOne} title="Вернуть этот предмет к сохранённому">
                       Сбросить предмет
                     </button>
                   </div>
+
+                  <div className="ed-art-bar">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/png,image/webp,image/jpeg,.png,.webp,.jpg,.jpeg"
+                      className="ed-file-hidden"
+                      aria-label="Файл картинки предмета"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        e.target.value = '';
+                        if (file && selectedId) void replaceArt(selectedId, file);
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="ed-btn ed-btn--art"
+                      disabled={uploading}
+                      onClick={() => fileInputRef.current?.click()}
+                      title="Загрузить свою картинку (PNG/WebP/JPG с прозрачностью или без) — она заменит рисунок предмета"
+                    >
+                      {uploading ? 'Загружаю…' : 'Заменить рисунок…'}
+                    </button>
+                    <button
+                      type="button"
+                      className="ed-mini-btn"
+                      onClick={resetArt}
+                      disabled={isDefaultArt}
+                      title="Вернуть исходный рисунок и его исходное положение"
+                    >
+                      Исходный рисунок
+                    </button>
+                    <label className="ed-blend">
+                      <span>Наложение</span>
+                      <select
+                        value={selectedItem.artBlend}
+                        onChange={(e) => updateItem(selectedMeta.id, { artBlend: e.target.value as ArtBlend })}
+                        title="Как картинка предмета смешивается с фоном комнаты"
+                      >
+                        {(Object.keys(BLEND_LABELS) as ArtBlend[]).map((b) => (
+                          <option key={b} value={b}>
+                            {BLEND_LABELS[b]}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <button
+                      type="button"
+                      className="ed-mini-btn"
+                      onClick={fitHotspotToArt}
+                      title="Поставить зону клика ровно по картинке предмета"
+                    >
+                      Hotspot по предмету
+                    </button>
+                    <button
+                      type="button"
+                      className="ed-mini-btn"
+                      onClick={fitCropToArt}
+                      title="Поставить кадр карточки по картинке предмета с полями"
+                    >
+                      Кадр по предмету
+                    </button>
+                    <span className="ed-art-src" title={selectedItem.artSrc}>
+                      {selectedItem.artSrc.replace(/^assets\/items\//, '')}
+                    </span>
+                  </div>
+
                   <div className="ed-input-groups">
+                    <div className="ed-input-group">
+                      <span className="ed-input-title">
+                        <i className="ed-dot ed-dot--art" /> Предмет (картинка)
+                      </span>
+                      <div className="ed-nums">
+                        {(['x', 'y', 'w', 'h'] as const).map((key, idx) => (
+                          <NumberField
+                            key={key}
+                            label={key}
+                            value={selectedItem.art[idx]}
+                            min={idx < 2 ? 0 : 1}
+                            max={100}
+                            onChange={(v) => {
+                              const next = [...selectedItem.art] as RectTuple;
+                              next[idx] = v;
+                              updateRect(selectedMeta.id, 'art', next);
+                            }}
+                          />
+                        ))}
+                      </div>
+                    </div>
                     <div className="ed-input-group">
                       <span className="ed-input-title">
                         <i className="ed-dot ed-dot--hot" /> Hotspot (клик)
@@ -763,7 +1017,7 @@ export function ItemEditor() {
                             label={key}
                             value={selectedItem.hotspot[idx]}
                             min={idx < 2 ? 0 : 1}
-                            max={idx < 2 ? 100 : 100}
+                            max={100}
                             onChange={(v) => {
                               const next = [...selectedItem.hotspot] as RectTuple;
                               next[idx] = v;
@@ -800,12 +1054,9 @@ export function ItemEditor() {
                 <div className="ed-crop-preview">
                   <span className="ed-label">Карточка предмета</span>
                   <div className="ed-crop-frame">
-                    <div
-                      className="ed-crop-img"
-                      style={cropPreviewStyle}
-                      role="img"
-                      aria-label={`Кадр карточки: ${selectedMeta.name}`}
-                    />
+                    <div className="ed-crop-shot" style={{ width: `${cropPreviewWidth}px` }}>
+                      <SceneCrop image={room.image} layers={roomLayers} crop={toRect(selectedItem.crop)} />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -814,7 +1065,8 @@ export function ItemEditor() {
             )}
 
             <p className="ed-help">
-              Тяни рамку мышью, за уголки/стороны меняй размер. Шаг — 0.5%, Alt — свободно, стрелки — сдвиг на 0.5% (Shift —
+              «Предмет» — сама картинка поверх чистого фона: тяни рамку мышью, меняй размер за уголки/стороны, кнопкой
+              «Заменить рисунок…» подставь свой файл. Шаг — 0.5%, <b>Alt</b> — свободно, стрелки — сдвиг на 0.5% (<b>Shift</b> —
               2%). <b>Ctrl+S</b> — сохранить. Жёлтая рамка — куда кликать в игре, голубая — что попадёт в карточку находки.
               {selectedIndex >= 0 && roomItems.length > 0 && (
                 <>

@@ -8,6 +8,9 @@ export interface Rect {
   h: number;
 }
 
+/** Режим наложения слоя предмета на фон комнаты. */
+export type ArtBlend = 'normal' | 'screen' | 'multiply';
+
 export interface ItemDef {
   id: string;
   name: string;
@@ -19,6 +22,12 @@ export interface ItemDef {
   hotspot: Rect;
   /** Кадрирование сцены для карточки предмета (в процентах сцены) */
   crop: Rect;
+  /** Прямоугольник картинки предмета (отдельный слой поверх чистого фона комнаты), % сцены */
+  art: Rect;
+  /** Путь к картинке предмета (webp/png с прозрачностью) */
+  artSrc: string;
+  /** Как слой предмета смешивается с фоном */
+  artBlend: ArtBlend;
 }
 
 export interface ScreenDef {

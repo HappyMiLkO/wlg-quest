@@ -102,7 +102,9 @@ describe('контент игры v8', () => {
         ids.add(item.id);
         allIds.add(item.id);
         expect(item.lore.length).toBeGreaterThan(30);
-        for (const rect of [item.hotspot, item.crop]) {
+        expect(item.artSrc).toMatch(/^assets\/items\/[a-z0-9._/-]+$/);
+        expect(['normal', 'screen', 'multiply']).toContain(item.artBlend);
+        for (const rect of [item.hotspot, item.crop, item.art]) {
           expect(rect.x).toBeGreaterThanOrEqual(0);
           expect(rect.y).toBeGreaterThanOrEqual(0);
           expect(rect.w).toBeGreaterThan(0);

@@ -160,6 +160,17 @@
 - [x] Проверка: `npx tsc -b`, `npm test -- --run` (29/29), `npx vite build` (в `dist/` нет `editor.html` и редактора),
       e2e в headless Chrome: перетаскивание/ресайз/числовой ввод/сохранение/перезагрузка/откат, HMR игры.
 
+## Раунд v8.3: слои предметов, перемещение и замена рисунка (сделано)
+
+- [x] `tools/artgen/build_item_layers.py`: чистые фоны 22 комнат из `T:\wlg_art\out8` → `public/assets/zones/...jpg` (JPEG q86); 36 слоёв предметов из `props8/cut` с обработкой `composite_props.py` (цветокор, поворот, squash, opacity, soft, тень, blend) и обрезкой прозрачных краёв → `public/assets/items/<id>.webp` (WebP q90). `mold-stain` — `multiply`, `neon-heart` — `screen`, остальные — `normal`; сверка с эталонными композитами `final8` — MAE 1.2–2.4/255 (на уровне JPEG-фона).
+- [x] `layout.json` расширен полями `art`, `artSrc`, `artBlend` у каждого предмета и блоком `itemDefaults` (`art`, `artBlend`) для кнопки «Исходный рисунок»; `apply_layout.py` синхронно переносит их в `src/game/data.ts`, `--check` совместим.
+- [x] `types.ts`, `data.ts`, `logic.test.ts`: тип `ArtBlend`, поля `ItemDef.art/artSrc/artBlend`, проверки в тестах (29/29).
+- [x] Рендер: `Scene`/`ZoneView` рисуют предметы комнаты отдельными слоями (`SceneLayers`, `mix-blend-mode`, под hotspot-кнопками); `SceneCrop` собирает карточку находки из фона и всех слоёв комнаты; `ItemCard` и превью редактора используют его же.
+- [x] Редактор `npm run edit:items`: режим «Предмет» по умолчанию (фиолетовая рамка `art`: перетаскивание, ресайз, числовой ввод), «Зона клика», «Кадр карточки»; загрузка PNG/WebP/JPG (`POST /__editor/art` → `public/assets/items/custom/<id>-<timestamp>.<ext>`, проверка сигнатуры, лимит 8 МБ), вписывание в рамку с сохранением пропорций, выбор наложения, «Исходный рисунок», «Hotspot по предмету», «Кадр по предмету», миниатюра карточки.
+- [x] Сервер редактора: валидация `artSrc`/`artBlend` при сохранении, очистка неиспользуемых файлов `custom/`, watcher игнорирует `custom/` (нет полной перезагрузки), dev-отдача `custom/` собственным middleware (Vite не видит файлы, добавленные в `public/` после старта); в production-сборке нет `editor.html`/`__editor`, `assets/items` копируются в `dist`.
+- [x] Документация: `docs/item-positions.md` (колонка `art`), README (слои, замена рисунка, пайплайн), план.
+- [x] Проверка: `npx tsc -b`, `npm test -- --run` (29/29), `npx vite build`, `apply_layout.py --check`; e2e в headless Chrome (drag/resize/числа, загрузка PNG/WebP/JPG, blend, сохранение в layout.json/data.ts, HMR, игра и карточка с custom-слоем, reload, «Исходный рисунок», очистка `custom/`, восстановление исходных файлов), скриншоты редактора/игры/карточки.
+
 ## Открытые вопросы (не блокеры)
 
 - [ ] Логотип WLG и разрешение на использование ника/фото — по договорённости с каналом.

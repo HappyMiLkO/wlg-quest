@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
-import type { Rect } from '../game/types';
+import type { CSSProperties } from 'react';
+import type { ArtBlend, Rect } from '../game/types';
 
 export interface Hotspot {
   key: string;
@@ -16,9 +17,18 @@ export interface Burst {
   y: number;
 }
 
+/** Слой предмета поверх чистого фона комнаты. */
+export interface SceneLayer {
+  key: string;
+  src: string;
+  rect: Rect;
+  blend?: ArtBlend;
+}
+
 interface SceneProps {
   image: string;
   alt: string;
+  layers?: SceneLayer[];
   hotspots: Hotspot[];
   onMiss?: (xPct: number, yPct: number) => void;
   burst?: Burst | null;
@@ -32,7 +42,62 @@ interface Ripple {
 
 let rippleSeq = 0;
 
-export function Scene({ image, alt, hotspots, onMiss, burst }: SceneProps) {
+function layerStyle(rect: Rect, blend?: ArtBlend): CSSProperties {
+  return {
+    left: `${rect.x}%`,
+    top: `${rect.y}%`,
+    width: `${rect.w}%`,
+    height: `${rect.h}%`,
+    mixBlendMode: blend && blend !== 'normal' ? blend : undefined,
+  };
+}
+
+/** Слои предметов в координатах сцены (родитель должен быть position: relative). */
+export function SceneLayers({ layers }: { layers: SceneLayer[] }) {
+  return (
+    <>
+      {layers.map((l) => (
+        <img
+          key={l.key}
+          className="scene-layer"
+          src={l.src}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          style={layerStyle(l.rect, l.blend)}
+        />
+      ))}
+    </>
+  );
+}
+
+const clamp = (v: number, min: number, max: number): number => Math.min(max, Math.max(min, v));
+
+/** Вырезает из сцены (фон + слои предметов) прямоугольник crop — для карточки находки. */
+export function SceneCrop({ image, layers, crop }: { image: string; layers: SceneLayer[]; crop: Rect }) {
+  const w = clamp(crop.w, 1, 100);
+  const h = clamp(crop.h, 1, 100);
+  const x = clamp(crop.x, 0, 100 - w);
+  const y = clamp(crop.y, 0, 100 - h);
+  return (
+    <div className="scene-crop" style={{ aspectRatio: `${16 * w} / ${9 * h}` }}>
+      <div
+        className="scene-crop-inner"
+        style={{
+          width: `${10000 / w}%`,
+          height: `${10000 / h}%`,
+          left: `${(-x / w) * 100}%`,
+          top: `${(-y / h) * 100}%`,
+        }}
+      >
+        <img className="scene-crop-bg" src={image} alt="" draggable={false} />
+        <SceneLayers layers={layers} />
+      </div>
+    </div>
+  );
+}
+
+export function Scene({ image, alt, layers = [], hotspots, onMiss, burst }: SceneProps) {
   const [ripples, setRipples] = useState<Ripple[]>([]);
   const [loaded, setLoaded] = useState(false);
   const lastMissRef = useRef(0);
@@ -72,6 +137,7 @@ export function Scene({ image, alt, hotspots, onMiss, burst }: SceneProps) {
           <span />
         </div>
       )}
+      <SceneLayers layers={layers} />
       {hotspots.map((h) => (
         <button
           key={h.key}

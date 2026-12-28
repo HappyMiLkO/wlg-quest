@@ -8,6 +8,7 @@
   --muted: #9c95b8;
   --gold: #ffd45a;
   --cyan: #59d7ff;
+  --magenta: #ff7ad9;
   --green: #57d68b;
   --red: #ff6f7d;
   --accent: #ffd45a;
@@ -161,6 +162,11 @@ code {
   height: 9px;
   border-radius: 3px;
   flex: 0 0 auto;
+}
+
+.ed-dot--art {
+  background: var(--magenta);
+  box-shadow: 0 0 8px rgba(255, 122, 217, 0.5);
 }
 
 .ed-dot--hot {
@@ -480,6 +486,7 @@ code {
   touch-action: none;
   user-select: none;
   flex: 0 0 auto;
+  isolation: isolate;
 }
 
 .ed-stage.is-dragging {
@@ -494,6 +501,17 @@ code {
   object-fit: fill;
   display: block;
   pointer-events: none;
+}
+
+/* Картинки предметов поверх чистого фона (как в игре). */
+.ed-art-layer {
+  position: absolute;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  z-index: 1;
 }
 
 /* grid */
@@ -571,6 +589,12 @@ code {
   transition: box-shadow 0.12s;
 }
 
+.ed-rect--art {
+  border: 2px solid var(--magenta);
+  background: rgba(255, 122, 217, 0.06);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 0 16px rgba(255, 122, 217, 0.16);
+}
+
 .ed-rect--hotspot {
   border: 2px solid var(--gold);
   background: rgba(255, 212, 90, 0.13);
@@ -598,6 +622,13 @@ code {
 
 .ed-rect.is-interactive.is-tool:hover {
   filter: brightness(1.12);
+}
+
+.ed-rect--art.is-selected {
+  border-color: #ffd0f3;
+  background: rgba(255, 122, 217, 0.12);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(255, 122, 217, 0.6),
+    0 0 24px rgba(255, 122, 217, 0.28);
 }
 
 .ed-rect--hotspot.is-selected {
@@ -647,6 +678,10 @@ code {
   flex: 0 0 auto;
 }
 
+.ed-rect--art .ed-rect-label b {
+  color: #ffd0f3;
+}
+
 .ed-rect--hotspot .ed-rect-label b {
   color: #ffe59a;
 }
@@ -672,6 +707,10 @@ code {
 .ed-handle:hover {
   background: var(--gold);
   transform: scale(1.15);
+}
+
+.ed-rect--art .ed-handle:hover {
+  background: var(--magenta);
 }
 
 .ed-rect--crop .ed-handle:hover {
@@ -822,9 +861,71 @@ code {
   cursor: pointer;
 }
 
-.ed-mini-btn:hover {
+.ed-mini-btn:hover:not(:disabled) {
   color: var(--text);
   border-color: rgba(255, 255, 255, 0.25);
+}
+
+.ed-mini-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ed-art-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.ed-file-hidden {
+  display: none;
+}
+
+.ed-btn--art {
+  border-color: rgba(255, 122, 217, 0.5);
+  background: linear-gradient(180deg, rgba(255, 122, 217, 0.24), rgba(255, 122, 217, 0.12));
+  color: #ffe0f7;
+}
+
+.ed-btn--art:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(255, 122, 217, 0.36), rgba(255, 122, 217, 0.2));
+  border-color: rgba(255, 122, 217, 0.78);
+}
+
+.ed-blend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ed-blend select {
+  padding: 3px 6px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.ed-art-src {
+  margin-left: auto;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10.5px;
+  color: var(--muted);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
 }
 
 .ed-input-groups {
@@ -917,14 +1018,48 @@ code {
   overflow: hidden;
 }
 
-.ed-crop-img {
-  max-width: 100%;
-  max-height: 100%;
+.ed-crop-shot {
   flex: 0 0 auto;
-  border-radius: 4px;
-  background-repeat: no-repeat;
+  max-width: 100%;
+  border-radius: 5px;
   border: 1px solid rgba(89, 215, 255, 0.55);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Кроп сцены (SceneCrop) в предпросмотре карточки — те же правила, что в styles.css игры. */
+.ed-crop-shot .scene-crop {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0;
+  background: #0c0a15;
+}
+
+.ed-crop-shot .scene-crop-inner {
+  position: absolute;
+  isolation: isolate;
+}
+
+.ed-crop-shot .scene-crop-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ed-crop-shot .scene-layer {
+  position: absolute;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .ed-empty {

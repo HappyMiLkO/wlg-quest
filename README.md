@@ -37,19 +37,27 @@ npm run build      # tsc -b + vite build -> dist/
 npm run preview    # предпросмотр собранной версии
 ```
 
-## Проверка и правка расположения предметов
+## Проверка и правка расположения предметов и рисунков
 
-Все 36 предметов расставлены по сетке 0–100% сцены: `hotspot` (`x, y, w, h`) — зона клика в игре, `crop` — кадр для карточки находки. Текущие координаты всех предметов сведены в таблицу [`docs/item-positions.md`](docs/item-positions.md), а актуальные значения хранятся в `tools/artgen/layout.json` и `src/game/data.ts`.
+Все 36 предметов расставлены по сетке 0–100% сцены. У каждого предмета три прямоугольника (`x, y, w, h`):
 
-Чтобы подвинуть предметы самостоятельно, запусти `npm run edit:items` — откроется локальный визуальный редактор (`http://localhost:5180/editor.html`, порт может сдвинуться, если 5180 занят):
+- `art` — картинка предмета отдельным слоем поверх чистого фона комнаты (`public/assets/items/<id>.webp`); именно её двигают в редакторе;
+- `hotspot` — зона клика в игре;
+- `crop` — кадр для карточки находки (вырезается из сцены вместе со слоями всех предметов комнаты).
 
-- слева все 6 локаций и 22 комнаты; на сцене — сетка 10% и рамки предметов;
-- жёлтая рамка (`Зона клика`) — область, по которой кликает игрок; голубая (`Кадр карточки`) — что показывается в карточке после находки;
-- рамку можно тянуть мышью, менять за уголки/стороны (шаг 0.5%, `Alt` — свободно), координаты можно вводить числами; стрелки сдвигают выбранную рамку, `Shift` — шаг 2%, `Ctrl+S` — сохранить;
-- кнопка **Сохранить** записывает изменения в `tools/artgen/layout.json` и `src/game/data.ts`; игра на `http://localhost:5180/` (кнопка «Открыть игру ↗») автоматически перезагружается и после обновления страницы показывает новые координаты во всех комнатах;
+Плюс `artSrc` — путь к картинке (по умолчанию `assets/items/<id>.webp`, после замены — `assets/items/custom/...`) и `artBlend` — режим наложения слоя (`normal`, `screen` для неона, `multiply` для плесени). Текущие координаты всех предметов сведены в таблицу [`docs/item-positions.md`](docs/item-positions.md), а актуальные значения хранятся в `tools/artgen/layout.json` и `src/game/data.ts`.
+
+Чтобы подвинуть предметы или заменить рисунок, запусти `npm run edit:items` — откроется локальный визуальный редактор (`http://localhost:5180/editor.html`, порт может сдвинуться, если 5180 занят):
+
+- слева все 6 локаций и 22 комнаты; на сцене — сетка 10%, рамки предметов и сами слои поверх чистого фона;
+- режимы сверху: «Предмет» (фиолетовая рамка — сама картинка, по умолчанию), «Зона клика» (жёлтая — область клика в игре), «Кадр карточки» (голубая — что попадёт в карточку находки);
+- активную рамку можно тянуть мышью, менять за уголки/стороны (шаг 0.5%, `Alt` — свободно), координаты можно вводить числами; стрелки сдвигают выбранную рамку, `Shift` — шаг 2%, `Ctrl+S` — сохранить;
+- «Заменить рисунок…» загружает свою картинку PNG, WebP или JPG (до 8 МБ): файл сохраняется в `public/assets/items/custom/`, рисунок вписывается в текущую рамку с сохранением пропорций, наложение сбрасывается на обычное; рядом можно выбрать «Наложение» (`normal`/`screen`/`multiply`), вернуть «Исходный рисунок» и подогнать «Hotspot по предмету» / «Кадр по предмету»;
+- предпросмотр «Карточка предмета» показывает будущий кадр со всеми слоями комнаты;
+- кнопка **Сохранить** записывает изменения в `tools/artgen/layout.json` и `src/game/data.ts` (неиспользуемые файлы из `public/assets/items/custom/` при этом удаляются); игра на `http://localhost:5180/` (кнопка «Открыть игру ↗») подхватывает правки через HMR, а после обновления страницы показывает новые координаты и рисунки во всех комнатах;
 - «Отменить правки» возвращает несохранённые изменения, «Сбросить предмет» — выбранный предмет к последнему сохранению; «Таблица» копирует координаты всех 36 предметов в буфер обмена.
 
-Редактор и его локальные эндпоинты существуют только в dev-режиме (`tools/item_editor.mjs`); `editor.html` не входит в production-сборку `dist/` и на сайт не публикуется. Правки сохраняются в исходники — после проверки их нужно закоммитить и задеплоить обычным способом (см. «Публикация»).
+Редактор и его локальные эндпоинты существуют только в dev-режиме (`tools/item_editor.mjs`); `editor.html` не входит в production-сборку `dist/` и на сайт не публикуется. Свежезагруженные картинки из `custom/` dev-сервер отдаёт сам (Vite не видит файлы, добавленные после старта, а watcher для `custom/` отключён, чтобы загрузка не перезагружала страницу). Правки и загруженные файлы сохраняются в исходники — после проверки их нужно закоммитить и задеплоить обычным способом (см. «Публикация»).
 
 Сборка использует `base: './'`, поэтому `dist/` можно положить в любую папку статического хостинга. Для общей таблицы лидеров нужен PHP 8.1+ на том же домене: `api/leaderboard.php` хранит JSON в `dirname(__DIR__, 5) . '/private/wlgquest/leaderboard.json'` (на `happymilko.site` это `/var/www/u3675425/data/private/wlgquest/leaderboard.json`, вне веб-корня; туда же — файлы лимита запросов). Без PHP игра работает, лидерборд переходит на локальный зачёт. API отдаёт CORS-заголовки для `https://happymilko.github.io` и локальной разработки, поэтому зеркало на GitHub Pages использует тот же общий зачёт; сам `.php` в `gh-pages` не публикуется.
 
@@ -58,15 +66,17 @@ npm run preview    # предпросмотр собранной версии
 ```
 index.html                       точка входа, meta/OG-теги (6 локаций, 36 предметов)
 public/assets/hub.jpg            хаб — реальное рабочее место WLG Universe (пост 39531)
-public/assets/zones/...          22 сцены (6 локаций × 3–4 комнаты)
+public/assets/zones/...          22 чистых фона комнат (6 локаций × 3–4 комнаты, JPEG)
+public/assets/items/...          36 слоёв предметов (WebP с прозрачностью); custom/ — картинки, загруженные через редактор
 public/assets/music/...          8 треков: 5 фрагментов нейро-песен канала + 3 оригинальные темы (mp3)
 public/assets/archive/...        реальные фото из Telegram для пасхалок (stream-*, retro-* и др.)
 public/api/leaderboard.php       PHP API таблицы лидеров (GET топ-50, POST с валидацией, лучший результат на ник, лимит запросов, CORS для зеркала)
-src/game/data.ts                 весь контент: локации, комнаты, предметы, лор, координаты, музыка
-src/editor/                      локальный визуальный редактор hotspot/crop (dev-only, в сборку не попадает)
+src/game/data.ts                 весь контент: локации, комнаты, предметы, лор, art/artSrc/artBlend, hotspot/crop, музыка
+src/editor/                      локальный визуальный редактор слоёв/рисунков, hotspot и crop (dev-only, в сборку не попадает)
 editor.html                      dev-страница редактора (не входит в production dist/)
-tools/item_editor.mjs            запуск редактора + сохранение в layout.json и data.ts
-docs/item-positions.md           таблица координат всех 36 предметов (снимок)
+tools/item_editor.mjs            запуск редактора, загрузка картинок, сохранение в layout.json и data.ts
+tools/artgen/build_item_layers.py  чистые фоны комнат + 36 слоёв предметов из props8/cut и правка art-полей в layout.json
+docs/item-positions.md           таблица координат всех 36 предметов: art, hotspot, crop (снимок)
 src/game/logic.ts                чистая логика (прогресс, подсказки, ник, лидерборд, шаринг)
 src/game/leaderboard.ts          клиент таблицы лидеров: PHP API (с зеркала — абсолютный URL), офлайн-очередь и локальный fallback
 src/game/storage.ts              сохранение в localStorage (wlg-quest-v1)
@@ -76,7 +86,7 @@ src/game/types.ts                типы
 src/components/                  экраны и модальные окна (React), в т.ч. NicknameModal, LeaderboardModal
 src/hooks/useStageSize.ts        вписывание сцены 16:9 в любой экран
 src/styles.css                   тёмная кинематографичная тема, адаптив
-tools/artgen/                    пайплайн генерации сцен (SDXL + Lightning, сцены v8 — scenes_v8.py)
+tools/artgen/                    пайплайн генерации сцен и слоёв (SDXL + Lightning, сцены v8 — scenes_v8.py; build_item_layers.py)
 tools/music/gen_music.py         синтез оригинальных тем (numpy → wav → mp3 через ffmpeg)
 tools/shots.mjs                  smoke-тест и скриншоты в headless Chrome (playwright-core)
 tools/live_check.mjs             smoke-тест опубликованной версии (живые ассеты, API, музыка)
@@ -88,8 +98,8 @@ docs/plan.md                     план и журнал работ
 ## Как сделаны сцены и звук
 
 - Гибрид: 22 фона комнат — реалистичные современные интерьеры под факты из постов, сгенерированы локально моделью **Stable Diffusion XL base + SDXL-Lightning 8-step LoRA** (fp16, `1024×576`, 8 шагов, guidance 1.5). В v8 локации ужаты до 3–4 комнат: 8 сцен сохранились из v6/v7 (`scenes_v8.py`), 14 новых сгенерированы по промптам из `tools/artgen/scenes_v8.py` (импортирует `STYLE`/`NEG`/`SCENES` из `scenes_v6.py`/`scenes_v7.py`, реэкспортируется в `scenes.py`; прошлые итерации — `scenes_v2.py`…`scenes_v7.py`). Хаб — реальное фото рабочего места из поста 39531, апскейл до `1024×576` (`tools/artgen/hub_from_photo.py`).
-- Ключевые предметы-улики — фотореалистичные пропсы: `generate_props.py` берёт векторные формы `tools/props/src/*.svg` → `tools/props/out/*.png`, перерисовывает их через SDXL img2img и вырезает фон `rembg` (u2net); белые и тонкие пропсы (торт на белой тарелке, гирлянда-леи) режутся без rembg заливкой белого фона от краёв (`cut_white_bg`, виды `whitebg`/`cutw`), а `brevno-gingerbread` доводится `make_brevno_plaque.py` (rembg isnet + розовая плашка «Я БРЕВНО»). Капли на «мокром» мониторе рисует процедурно `make_wet_glass.py` (RGBA-слой конденсата, ложится обычным alpha поверх экрана), неон — `make_neon_heart.py` (розово-белое сердце на чёрном, `screen`), плесень — `make_mold_stain.py` (`multiply`). `composite_props.py` вклеивает пропсы в сцену с мягкой тенью, масштабом, «сплющиванием» лежащих предметов, поворотом и цветокоррекцией по координатам `tools/artgen/layout.json` (36 предметов, 36 пропсов, 6 порталов, 5 пасхалок). После композита обязателен `postprocess.py`.
-- Хотспоты, кропы, порталы и пасхалки выставлены вручную в `tools/artgen/layout.json`, затем `apply_layout.py` переносит их в `src/game/data.ts`, `annotate.py` рисует разметку для проверки. Для правок мышью есть локальный редактор `npm run edit:items` (`src/editor/`, `tools/item_editor.mjs`): он сохраняет hotspot/crop сразу в `layout.json` и `data.ts`.
+- Ключевые предметы-улики — фотореалистичные пропсы: `generate_props.py` берёт векторные формы `tools/props/src/*.svg` → `tools/props/out/*.png`, перерисовывает их через SDXL img2img и вырезает фон `rembg` (u2net); белые и тонкие пропсы (торт на белой тарелке, гирлянда-леи) режутся без rembg заливкой белого фона от краёв (`cut_white_bg`, виды `whitebg`/`cutw`), а `brevno-gingerbread` доводится `make_brevno_plaque.py` (rembg isnet + розовая плашка «Я БРЕВНО»). Капли на «мокром» мониторе рисует процедурно `make_wet_glass.py` (RGBA-слой конденсата, ложится обычным alpha поверх экрана), неон — `make_neon_heart.py` (розово-белое сердце на чёрном, `screen`), плесень — `make_mold_stain.py` (`multiply`). В игре пропсы больше не вклеены в фон: `build_item_layers.py` переносит чистые сцены из `T:\wlg_art\out8` в `public/assets/zones/...jpg` (JPEG q86), применяет к пропсам из `T:\wlg_art\props8\cut` ту же обработку, что `composite_props.py` (цветокор, поворот, squash, opacity, soft, тень, blend), обрезает прозрачные края и сохраняет 36 слоёв `public/assets/items/<id>.webp` (WebP q90). `composite_props.py` и `postprocess.py` остаются для эталонных композитов `T:\wlg_art\final8`, сверки и `og.jpg`.
+- Хотспоты, кропы, art-рамки, `artSrc`/`artBlend`, порталы и пасхалки выставлены вручную в `tools/artgen/layout.json`, затем `apply_layout.py` переносит их в `src/game/data.ts`, `annotate.py` рисует разметку для проверки. Для правок мышью есть локальный редактор `npm run edit:items` (`src/editor/`, `tools/item_editor.mjs`): он сохраняет art/hotspot/crop/artSrc/artBlend сразу в `layout.json` и `data.ts`, а загруженные картинки — в `public/assets/items/custom/` (неиспользуемые файлы оттуда чистятся при сохранении).
 - Реальные фотографии из Telegram-канала (`@welovegames`, в т.ч. посты 31014, 33784, 33811, 34268, 34279, 34283, 34361, 36968, 36970, 37056, 38549, 39531, 39537) используются в архивных блоках; единственное исключение — фото рабочего места из поста 39531, которое по просьбе автора стало сценой хаба.
 - Звук: 5 старых треков вырезаны из реальных роликов канала (ffmpeg); 3 новые оригинальные темы (`title.mp3`, `stream.mp3`, `retro.mp3`) синтезированы `tools/music/gen_music.py` на numpy (без сэмплов чужих треков) и закодированы в mp3; SFX и эмбиент синтезируются в браузере через WebAudio. Иконки — inline SVG, шрифты `Unbounded` и `Manrope` собраны локально через `@fontsource`.
 
@@ -106,8 +116,10 @@ python tools/artgen/make_wet_glass.py                                           
 python tools/artgen/make_mold_stain.py                                          # плесень -> T:\wlg_art\props8\cut\mold-stain.png
 python tools/artgen/make_neon_heart.py                                          # неон-сердце -> T:\wlg_art\props8\cut\neon-heart.png
 Copy-Item T:\wlg_art\props8\cut_src\*.png T:\wlg_art\props8\cut\ -Force         # не удаляет процедурные пропсы в cut
-& 'T:\HelperPC-AI\venv\Scripts\python.exe' tools/artgen/composite_props.py     # вклеить пропсы -> T:\wlg_art\final8
-& 'T:\HelperPC-AI\venv\Scripts\python.exe' tools/artgen/postprocess.py         # PNG -> JPEG для public/assets + og.jpg
+& 'T:\HelperPC-AI\venv\Scripts\python.exe' tools/artgen/composite_props.py     # эталон: вклеить пропсы -> T:\wlg_art\final8
+& 'T:\HelperPC-AI\venv\Scripts\python.exe' tools/artgen/postprocess.py         # старый пайплайн: final8 -> JPEG + og.jpg
+python tools/artgen/build_item_layers.py                                       # чистые фоны + 36 слоёв -> public/assets, art/artSrc/artBlend в layout.json
+python tools/artgen/apply_layout.py                                            # координаты и art-поля -> src/game/data.ts
 python tools/music/gen_music.py                                                # оригинальные темы (numpy + ffmpeg)
 ```
 
