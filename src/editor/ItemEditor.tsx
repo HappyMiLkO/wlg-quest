@@ -3,6 +3,7 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import { SceneCrop, type SceneLayer } from '../components/Scene';
 import { ZONES } from '../game/data';
 import type { ArtBlend, Rect } from '../game/types';
+import { prepareArtFile } from './cutBackground';
 
 type RectTuple = [number, number, number, number];
 type Field = 'art' | 'hotspot' | 'crop';
@@ -98,20 +99,25 @@ function defaultArtSrc(id: string): string {
   return `assets/items/${id}.webp`;
 }
 
-/** Вписывает новую картинку в текущую рамку art с сохранением её пропорций (сцена 16:9). */
+/**
+ * Вписывает новую картинку в текущую рамку art с сохранением её пропорций (сцена 16:9):
+ * центр рамки сохраняется, площадь остаётся прежней (чтобы повторные замены
+ * картинок с разными пропорциями не сжимали предмет раз за разом).
+ */
 function fitAspectInRect(rect: RectTuple, imageW: number, imageH: number): RectTuple {
   const [x, y, w, h] = rect;
-  const rectAspect = (w * 16) / (h * 9);
-  const imgAspect = imageW / imageH;
-  let nw = w;
-  let nh = h;
-  if (imgAspect > rectAspect) {
-    nh = ((w * 16) / imgAspect) / 9;
-  } else {
-    nw = (h * 9 * imgAspect) / 16;
-  }
-  const nx = x + (w - nw) / 2;
-  const ny = y + (h - nh) / 2;
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+  const imgAspect = Math.max(0.01, imageW / imageH);
+  // (nw * 16) / (nh * 9) = imgAspect  =>  nw / nh = imgAspect * 9 / 16
+  const k = (imgAspect * 9) / 16;
+  let nw = Math.sqrt(w * h * k);
+  let nh = Math.sqrt((w * h) / k);
+  const down = Math.min(1, 100 / nw, 100 / nh);
+  nw = Math.max(1, nw * down);
+  nh = Math.max(1, nh * down);
+  const nx = clamp(cx - nw / 2, 0, 100 - nw);
+  const ny = clamp(cy - nh / 2, 0, 100 - nh);
   return normalizeRect([nx, ny, nw, nh]);
 }
 
@@ -236,6 +242,7 @@ export function ItemEditor() {
   const [showRects, setShowRects] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [cutBackground, setCutBackground] = useState(true);
   const [message, setMessage] = useState<EditorMessage | null>(() => {
     try {
       const text = sessionStorage.getItem(SAVE_FLASH_KEY);
@@ -495,29 +502,20 @@ export function ItemEditor() {
       setUploading(true);
       setMessage(null);
       try {
-        let width = 0;
-        let height = 0;
-        try {
-          const bmp = await createImageBitmap(file);
-          width = bmp.width;
-          height = bmp.height;
-          bmp.close();
-        } catch {
-          throw new Error('не удалось прочитать картинку');
-        }
+        const prepared = await prepareArtFile(file, cutBackground);
         const res = await fetch(`/__editor/art?item=${encodeURIComponent(id)}`, {
           method: 'POST',
-          headers: { 'Content-Type': file.type || 'application/octet-stream' },
-          body: file,
+          headers: { 'Content-Type': prepared.blob.type || 'application/octet-stream' },
+          body: prepared.blob,
         });
         const data = (await res.json().catch(() => null)) as { ok?: boolean; url?: string; error?: string } | null;
         if (!res.ok || !data?.ok || !data.url) throw new Error(data?.error || `HTTP ${res.status}`);
         const cur = layout.items[id];
-        const nextArt = fitAspectInRect(cur.art, width, height);
+        const nextArt = fitAspectInRect(cur.art, prepared.width, prepared.height);
         updateItem(id, { artSrc: data.url, art: nextArt, artBlend: 'normal' });
         setMessage({
           kind: 'info',
-          text: `Рисунок заменён (${width}×${height}) — поправь рамку «Предмет», при желании зону клика и кадр, затем «Сохранить».`,
+          text: `Рисунок заменён (${prepared.width}×${prepared.height}, ${prepared.note}) — поправь рамку «Предмет», при желании зону клика и кадр, затем «Сохранить».`,
         });
       } catch (e) {
         setMessage({ kind: 'err', text: `Не удалось заменить рисунок: ${e instanceof Error ? e.message : String(e)}` });
@@ -525,7 +523,7 @@ export function ItemEditor() {
         setUploading(false);
       }
     },
-    [layout, updateItem],
+    [cutBackground, layout, updateItem],
   );
 
   const copyTable = useCallback(async () => {
@@ -940,6 +938,18 @@ export function ItemEditor() {
                     >
                       {uploading ? 'Загружаю…' : 'Заменить рисунок…'}
                     </button>
+                    <label
+                      className="ed-check ed-cut-bg"
+                      title="Автоматически вырезать однотонный фон или «шахматку» у непрозрачных PNG/JPG; картинки с настоящей прозрачностью загружаются как есть"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={cutBackground}
+                        disabled={uploading}
+                        onChange={(e) => setCutBackground(e.target.checked)}
+                      />
+                      Убирать фон
+                    </label>
                     <button
                       type="button"
                       className="ed-mini-btn"
@@ -1066,8 +1076,10 @@ export function ItemEditor() {
 
             <p className="ed-help">
               «Предмет» — сама картинка поверх чистого фона: тяни рамку мышью, меняй размер за уголки/стороны, кнопкой
-              «Заменить рисунок…» подставь свой файл. Шаг — 0.5%, <b>Alt</b> — свободно, стрелки — сдвиг на 0.5% (<b>Shift</b> —
-              2%). <b>Ctrl+S</b> — сохранить. Жёлтая рамка — куда кликать в игре, голубая — что попадёт в карточку находки.
+              «Заменить рисунок…» подставь свой файл. Если у картинки нет прозрачности, фон автоматически вырезается:
+              однотонный или «шахматка» (как у PNG без фона), лишние поля обрезаются. Шаг — 0.5%, <b>Alt</b> — свободно,
+              стрелки — сдвиг на 0.5% (<b>Shift</b> — 2%). <b>Ctrl+S</b> — сохранить. Жёлтая рамка — куда кликать в игре,
+              голубая — что попадёт в карточку находки.
               {selectedIndex >= 0 && roomItems.length > 0 && (
                 <>
                   {' '}
